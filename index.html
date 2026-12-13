@@ -7,7 +7,6 @@
 <meta name="theme-color" content="#080906">
 <meta name="description" content="DZ BET — Plataforma visual demonstrativa premium.">
 <title>DZ BET | Plataforma Premium</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -44,8 +43,9 @@ a{text-decoration:none;color:inherit}
 .balance-icon{display:none}
 .balance-info small{display:block;font-size:8px;color:var(--muted);letter-spacing:1px}
 .balance-info strong{display:block;font-size:15px;color:var(--gold2);margin-top:2px}
-.deposit-button,.account-button{border-radius:20px;padding:10px 13px;font-size:10px;font-weight:1000;white-space:nowrap}
+.deposit-button,.account-button,.withdraw-button{border-radius:20px;padding:10px 13px;font-size:10px;font-weight:1000;white-space:nowrap}
 .deposit-button{border:0;background:linear-gradient(135deg,#ffe16b,#e4a900);color:#1b1300}
+.withdraw-button{border:1px solid var(--gold);background:#17140b;color:var(--gold2)}
 .account-button{background:transparent;color:var(--gold2);border:1px solid #65501f}
 .account-button.logged{background:#28200c;border-color:var(--gold)}
 
@@ -135,7 +135,7 @@ a{text-decoration:none;color:inherit}
 footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:#8e846f;font-size:10px}
 footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
 
-/* MODAL GERAL */
+/* MODAIS */
 .modal{display:none;position:fixed;inset:0;z-index:100;background:#000d;align-items:center;justify-content:center;padding:18px}
 .modal.show{display:flex}
 .modal-box{width:100%;max-width:380px;padding:25px;border:1px solid var(--gold);border-radius:14px;background:#13130d;text-align:center;box-shadow:0 20px 70px #000}
@@ -143,47 +143,22 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
 .modal-box p{color:#c5b99f;font-size:12px;line-height:1.7}
 .modal-box button{margin-top:20px;padding:12px 25px;border:0;border-radius:25px;background:var(--gold);color:#171006;font-weight:bold}
 
-/* MODAL DE DESBLOQUEIO */
-.unlock-modal{
- display:none;position:fixed;inset:0;z-index:110;
- background:#000e;align-items:center;justify-content:center;
- padding:18px;overflow-y:auto;
-}
+/* DESBLOQUEIO */
+.unlock-modal{display:none;position:fixed;inset:0;z-index:110;background:#000e;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
 .unlock-modal.show{display:flex}
-.unlock-box{
- width:100%;max-width:390px;padding:28px 24px;
- border:1px solid var(--gold);border-radius:16px;
- background:linear-gradient(160deg,#1b190f,#0d0e09 75%);
- box-shadow:0 20px 80px #000;text-align:center;
-}
-.unlock-symbol{
- width:65px;height:65px;margin:0 auto 17px;
- display:flex;align-items:center;justify-content:center;
- border:1px solid var(--gold3);border-radius:50%;
- background:#29200d;color:var(--gold2);font-size:29px;
-}
+.unlock-box{width:100%;max-width:390px;padding:28px 24px;border:1px solid var(--gold);border-radius:16px;background:linear-gradient(160deg,#1b190f,#0d0e09 75%);box-shadow:0 20px 80px #000;text-align:center}
+.unlock-symbol{width:65px;height:65px;margin:0 auto 17px;display:flex;align-items:center;justify-content:center;border:1px solid var(--gold3);border-radius:50%;background:#29200d;color:var(--gold2);font-size:29px}
 .unlock-label{font-size:9px;letter-spacing:3px;color:var(--gold3);font-weight:bold}
 .unlock-box h2{font-size:23px;color:var(--gold2);margin:12px 0}
 .unlock-game-name{font-size:13px;color:#e7dcc5;margin-bottom:18px}
-.unlock-price{
- font-size:36px;font-weight:1000;color:var(--gold2);
- margin:15px 0 5px;
-}
+.unlock-price{font-size:36px;font-weight:1000;color:var(--gold2);margin:15px 0 5px}
 .unlock-caption{font-size:10px;color:#a99e87}
 .unlock-description{font-size:12px;line-height:1.7;color:#c5b99f;margin:20px 0}
-.unlock-button{
- width:100%;padding:15px;border:0;border-radius:25px;
- background:linear-gradient(135deg,#ffe16b,#dca000);
- color:#1b1300;font-weight:1000;font-size:11px;
-}
-.unlock-close{
- width:100%;margin-top:12px;padding:12px;
- border:1px solid #65501f;border-radius:25px;
- background:transparent;color:#d9cba9;font-weight:bold;font-size:11px;
-}
+.unlock-button{width:100%;padding:15px;border:0;border-radius:25px;background:linear-gradient(135deg,#ffe16b,#dca000);color:#1b1300;font-weight:1000;font-size:11px}
+.unlock-close{width:100%;margin-top:12px;padding:12px;border:1px solid #65501f;border-radius:25px;background:transparent;color:#d9cba9;font-weight:bold;font-size:11px}
 .unlock-notice{font-size:9px;color:#8f856f;line-height:1.6;margin-top:17px}
 
-/* MODAL DE CONTA */
+/* CONTA */
 .account-modal{display:none;position:fixed;inset:0;z-index:120;background:#000e;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
 .account-modal.show{display:flex}
 .account-box{width:100%;max-width:410px;background:#11120c;border:1px solid var(--gold);border-radius:15px;padding:25px;box-shadow:0 20px 70px #000;position:relative}
@@ -207,6 +182,26 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
 .account-user p{font-size:12px;color:#bdb29a;overflow-wrap:anywhere}
 .logout-button{width:100%;margin-top:22px;padding:13px;border:1px solid #76501d;border-radius:25px;background:#24170c;color:#ffcf9c;font-weight:bold}
 
+/* MODAL DE SAQUE DEMONSTRATIVO */
+.withdraw-modal{display:none;position:fixed;inset:0;z-index:130;background:#000e;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.withdraw-modal.show{display:flex}
+.withdraw-box{width:100%;max-width:420px;padding:25px 22px;border:1px solid var(--gold);border-radius:15px;background:linear-gradient(160deg,#1b190f,#0d0e09);box-shadow:0 20px 70px #000}
+.withdraw-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.withdraw-top h2{font-size:22px;color:var(--gold2)}
+.withdraw-close{background:none;border:0;color:#fff;font-size:27px}
+.withdraw-description{font-size:12px;color:#c5b99f;line-height:1.6;margin-bottom:17px}
+.withdraw-box label{display:block;color:var(--gold2);font-size:11px;font-weight:bold;margin:14px 0 7px}
+.withdraw-box input,.withdraw-box select{width:100%;height:47px;padding:0 13px;border:1px solid #59451d;border-radius:7px;background:#090a07;color:white;outline:none;font-size:13px}
+.withdraw-box input:focus,.withdraw-box select:focus{border-color:var(--gold)}
+.withdraw-action{width:100%;padding:14px;margin-top:17px;border:0;border-radius:25px;background:linear-gradient(135deg,#ffe16b,#dca000);color:#1b1300;font-size:12px;font-weight:1000}
+.withdraw-secondary{width:100%;padding:12px;margin-top:10px;border:1px solid #65501f;border-radius:25px;background:transparent;color:#d9cba9;font-size:11px;font-weight:bold}
+.withdraw-message{min-height:18px;margin-top:13px;text-align:center;font-size:12px;line-height:1.6;color:var(--gold2)}
+.pix-registration{display:none;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pix-registration.show{display:block}
+.pix-registration h3{font-size:16px;color:var(--gold2);margin-bottom:8px}
+.pix-registration p{font-size:11px;color:#bdb29a;line-height:1.6;margin-bottom:12px}
+.withdraw-notice{font-size:9px;color:#8f856f;line-height:1.6;margin-top:16px;text-align:center}
+
 /* NAVEGAÇÃO MOBILE */
 .mobile-nav{display:none}
 
@@ -222,11 +217,11 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
  .menu-button{width:25px;flex-shrink:0}
  .menu-button span{width:21px}
  .logo{font-size:21px;letter-spacing:-1.5px}
- .header-right{gap:5px}
+ .header-right{gap:4px}
  .balance{min-width:0;padding:4px 2px}
  .balance-info small{font-size:6px;letter-spacing:.3px}
  .balance-info strong{font-size:11px}
- .deposit-button,.account-button{padding:8px 7px;font-size:8px;border-radius:15px}
+ .deposit-button,.account-button,.withdraw-button{padding:8px 6px;font-size:7px;border-radius:15px}
  .account-button .desktop-label{display:none}
  .account-button .mobile-label{display:inline}
  .main{padding:11px}
@@ -269,17 +264,18 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
  .mobile-nav b{font-size:20px}
  .mobile-nav a:first-child{color:var(--gold2)}
  .unlock-box{padding:25px 19px}
+ .withdraw-box{padding:22px 17px}
 }
 @media(min-width:601px){
  .account-button .mobile-label{display:none}
 }
 @media(max-width:360px){
- .logo{font-size:19px}
- .header{padding:0 5px;gap:3px}
- .header-right{gap:3px}
+ .logo{font-size:18px}
+ .header{padding:0 4px;gap:2px}
+ .header-right{gap:2px}
  .balance-info small{font-size:5px}
- .balance-info strong{font-size:10px}
- .deposit-button,.account-button{padding:8px 5px;font-size:7px}
+ .balance-info strong{font-size:9px}
+ .deposit-button,.account-button,.withdraw-button{padding:8px 4px;font-size:6px}
  .games{gap:6px}
  .game-info h3{font-size:8px}
 }
@@ -305,6 +301,7 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
    <span class="mobile-label">CONTA</span>
   </button>
   <button class="deposit-button" onclick="abrirDeposito()">DEPOSITAR</button>
+  <button class="withdraw-button" onclick="abrirSaque()">SACAR</button>
  </div>
 </header>
 
@@ -421,32 +418,19 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
  </div>
 </div>
 
-<!-- MODAL DE DESBLOQUEIO DOS JOGOS -->
+<!-- MODAL DE DESBLOQUEIO -->
 <div class="unlock-modal" id="unlock-modal" onclick="fecharDesbloqueioFora(event)">
  <div class="unlock-box">
   <div class="unlock-symbol">♛</div>
   <div class="unlock-label">DZ BET · ACESSO DEMONSTRATIVO</div>
   <h2>JOGO BLOQUEADO</h2>
   <p class="unlock-game-name" id="unlock-game-name">Nome do jogo</p>
-
   <div class="unlock-price">R$ 20,00</div>
   <div class="unlock-caption">VALOR ILUSTRATIVO DE DESBLOQUEIO</div>
-
-  <p class="unlock-description">
-   Este jogo está bloqueado nesta demonstração. O valor exibido é fictício e serve apenas para apresentar o visual da plataforma.
-  </p>
-
-  <button class="unlock-button" onclick="confirmarDesbloqueioDemo()">
-   DESBLOQUEAR · DEMONSTRAÇÃO
-  </button>
-
-  <button class="unlock-close" onclick="fecharDesbloqueio()">
-   VOLTAR AOS JOGOS
-  </button>
-
-  <p class="unlock-notice">
-   Nenhum pagamento é solicitado ou realizado. Esta versão não recebe depósitos nem movimenta dinheiro real.
-  </p>
+  <p class="unlock-description">Este jogo está bloqueado nesta demonstração. O valor exibido é fictício e serve apenas para apresentar o visual da plataforma.</p>
+  <button class="unlock-button" onclick="confirmarDesbloqueioDemo()">DESBLOQUEAR · DEMONSTRAÇÃO</button>
+  <button class="unlock-close" onclick="fecharDesbloqueio()">VOLTAR AOS JOGOS</button>
+  <p class="unlock-notice">Nenhum pagamento é solicitado ou realizado. Esta versão não recebe depósitos nem movimenta dinheiro real.</p>
  </div>
 </div>
 
@@ -460,7 +444,6 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
 
   <div id="account-auth">
    <p class="account-description">Entre na sua conta ou crie seu cadastro para acessar sua área pessoal demonstrativa.</p>
-
    <div class="account-tabs">
     <button id="tab-login" class="active" onclick="mostrarFormulario('login')">ENTRAR</button>
     <button id="tab-register" onclick="mostrarFormulario('register')">CRIAR CONTA</button>
@@ -469,26 +452,20 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
    <form id="login-form" class="account-form active">
     <label for="login-email">E-MAIL</label>
     <input id="login-email" type="email" placeholder="Seu e-mail" autocomplete="email" required>
-
     <label for="login-password">SENHA</label>
     <input id="login-password" type="password" placeholder="Sua senha" autocomplete="current-password" required minlength="6">
-
     <button class="account-submit" id="login-submit" type="submit">ENTRAR NA CONTA</button>
    </form>
 
    <form id="register-form" class="account-form">
     <label for="register-name">NOME</label>
     <input id="register-name" type="text" placeholder="Seu nome" autocomplete="name" required maxlength="80">
-
     <label for="register-email">E-MAIL</label>
     <input id="register-email" type="email" placeholder="Seu e-mail" autocomplete="email" required>
-
     <label for="register-password">CRIAR SENHA</label>
     <input id="register-password" type="password" placeholder="Mínimo de 6 caracteres" autocomplete="new-password" required minlength="6">
-
     <button class="account-submit" id="register-submit" type="submit">CRIAR MINHA CONTA</button>
    </form>
-
    <div class="account-message" id="account-message" role="status"></div>
   </div>
 
@@ -502,6 +479,56 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
    <button class="logout-button" id="logout-button" onclick="sairDaConta()">SAIR DA CONTA</button>
    <div class="account-message" id="profile-message"></div>
   </div>
+ </div>
+</div>
+
+<!-- MODAL DE SAQUE DEMONSTRATIVO -->
+<div class="withdraw-modal" id="withdraw-modal" onclick="fecharSaqueFora(event)">
+ <div class="withdraw-box">
+  <div class="withdraw-top">
+   <h2>SACAR · DZ BET</h2>
+   <button class="withdraw-close" onclick="fecharSaque()">×</button>
+  </div>
+
+  <p class="withdraw-description">
+   Informe um valor a partir de R$ 10,00 para visualizar a etapa demonstrativa de cadastro da conta PIX.
+  </p>
+
+  <div id="withdraw-step-amount">
+   <label for="withdraw-amount">VALOR DO SAQUE (R$)</label>
+   <input id="withdraw-amount" type="number" min="10" step="0.01" inputmode="decimal" placeholder="Mínimo R$ 10,00">
+   <button class="withdraw-action" type="button" onclick="continuarSaque()">CONTINUAR</button>
+   <div class="withdraw-message" id="withdraw-amount-message" role="status"></div>
+  </div>
+
+  <div class="pix-registration" id="pix-registration">
+   <h3>CADASTRAR CONTA PIX</h3>
+   <p>Preencha os campos abaixo para visualizar o cadastro demonstrativo. Não utilize dados bancários verdadeiros nesta versão.</p>
+
+   <form id="pix-form">
+    <label for="pix-fullname">NOME COMPLETO</label>
+    <input id="pix-fullname" type="text" placeholder="Digite seu nome completo" maxlength="100" required>
+
+    <label for="pix-type">TIPO DE CHAVE PIX</label>
+    <select id="pix-type" required>
+     <option value="">Selecione o tipo de chave</option>
+     <option value="E-mail">E-mail</option>
+     <option value="CPF">CPF</option>
+     <option value="Telefone">Número de telefone</option>
+    </select>
+
+    <label for="pix-key">CHAVE PIX</label>
+    <input id="pix-key" type="text" placeholder="Digite uma chave fictícia" maxlength="120" required>
+
+    <button class="withdraw-action" type="submit">SALVAR CADASTRO DEMONSTRATIVO</button>
+   </form>
+   <div class="withdraw-message" id="pix-message" role="status"></div>
+  </div>
+
+  <p class="withdraw-notice">
+   Demonstração visual: nenhum saque será solicitado ou processado. Os dados digitados não são salvos nem enviados.
+  </p>
+  <button class="withdraw-secondary" onclick="fecharSaque()">FECHAR</button>
  </div>
 </div>
 
@@ -562,10 +589,8 @@ function renderizarJogos(){
  filtrados.forEach(jogo=>{
   const article=document.createElement("article");
   article.className="game";
-
   const cover=document.createElement("div");
   cover.className="game-cover";
-
   const img=document.createElement("img");
   img.src=jogo.imagem||"";
   img.alt=jogo.nome||"Jogo demonstrativo";
@@ -582,17 +607,13 @@ function renderizarJogos(){
 
   const info=document.createElement("div");
   info.className="game-info";
-
   const nome=document.createElement("h3");
   nome.textContent=jogo.nome||"Jogo demonstrativo";
-
   const fornecedorNome=document.createElement("p");
   fornecedorNome.textContent=jogo.fornecedor||"DZ BET";
-
   const botao=document.createElement("button");
   botao.textContent="JOGAR ▶";
   botao.onclick=()=>abrirAvisoJogo(jogo.nome||"Jogo demonstrativo");
-
   info.append(nome,fornecedorNome,botao);
   article.append(cover,info);
   container.appendChild(article);
@@ -656,7 +677,76 @@ function abrirDeposito(){
  );
 }
 
-/* ABRIR TELA DE DESBLOQUEIO DO JOGO */
+/* SAQUE APENAS DEMONSTRATIVO */
+function abrirSaque(){
+ document.getElementById("withdraw-modal").classList.add("show");
+ document.getElementById("withdraw-step-amount").style.display="block";
+ document.getElementById("pix-registration").classList.remove("show");
+ document.getElementById("withdraw-amount").value="";
+ document.getElementById("withdraw-amount-message").textContent="";
+ document.getElementById("pix-message").textContent="";
+ document.getElementById("pix-form").reset();
+}
+
+function fecharSaque(){
+ document.getElementById("withdraw-modal").classList.remove("show");
+}
+
+function fecharSaqueFora(event){
+ if(event.target===document.getElementById("withdraw-modal")){
+  fecharSaque();
+ }
+}
+
+function continuarSaque(){
+ const campo=document.getElementById("withdraw-amount");
+ const mensagem=document.getElementById("withdraw-amount-message");
+ const valor=Number(campo.value);
+
+ if(!campo.value||!Number.isFinite(valor)||valor<=0){
+  mensagem.textContent="Digite um valor válido.";
+  mensagem.style.color="#ff9b86";
+  return;
+ }
+
+ if(valor<10){
+  mensagem.textContent="O valor mínimo demonstrativo é R$ 10,00.";
+  mensagem.style.color="#ff9b86";
+  return;
+ }
+
+ mensagem.textContent="Valor aceito na demonstração. Preencha o cadastro PIX fictício abaixo.";
+ mensagem.style.color="#ffdc70";
+ document.getElementById("pix-registration").classList.add("show");
+ document.getElementById("pix-registration").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+document.getElementById("pix-form").addEventListener("submit",function(event){
+ event.preventDefault();
+
+ const nome=document.getElementById("pix-fullname").value.trim();
+ const tipo=document.getElementById("pix-type").value;
+ const chave=document.getElementById("pix-key").value.trim();
+ const mensagem=document.getElementById("pix-message");
+
+ if(nome.split(/\s+/).length<2){
+  mensagem.textContent="Informe nome e sobrenome para continuar.";
+  mensagem.style.color="#ff9b86";
+  return;
+ }
+
+ if(!tipo||!chave){
+  mensagem.textContent="Preencha todos os campos.";
+  mensagem.style.color="#ff9b86";
+  return;
+ }
+
+ mensagem.textContent="Cadastro demonstrativo concluído! Nenhum dado foi salvo ou enviado e nenhum saque foi realizado.";
+ mensagem.style.color="#ffdc70";
+ document.getElementById("pix-form").reset();
+});
+
+/* DESBLOQUEIO DOS JOGOS */
 function abrirAvisoJogo(nome){
  document.getElementById("unlock-game-name").textContent=nome;
  document.getElementById("unlock-modal").classList.add("show");
@@ -680,6 +770,7 @@ function confirmarDesbloqueioDemo(){
  );
 }
 
+/* CONTA */
 function abrirConta(){
  document.getElementById("account-modal").classList.add("show");
  atualizarInterfaceConta();
@@ -841,14 +932,12 @@ async function sairDaConta(){
 
 function traduzirErro(mensagem){
  const texto=(mensagem||"").toLowerCase();
-
  if(texto.includes("invalid login credentials"))return "E-mail ou senha incorretos.";
  if(texto.includes("user already registered"))return "Este e-mail já possui uma conta. Tente entrar.";
  if(texto.includes("password should be"))return "A senha não atende aos requisitos mínimos.";
  if(texto.includes("unable to validate email"))return "Digite um endereço de e-mail válido.";
  if(texto.includes("email not confirmed"))return "Confirme seu e-mail antes de entrar.";
  if(texto.includes("rate limit"))return "Muitas tentativas. Aguarde um pouco e tente novamente.";
-
  return mensagem||"Ocorreu um erro. Tente novamente.";
 }
 
