@@ -8,96 +8,66 @@
 <meta name="description" content="DZ BET — Plataforma visual demonstrativa premium.">
 <title>DZ BET | Plataforma Premium</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{
- --bg:#080906;
- --panel:#11130e;
- --panel2:#191a13;
- --gold:#e6b934;
- --gold2:#ffdc70;
- --gold3:#9e7620;
- --text:#fffaf0;
- --muted:#aaa18d;
- --line:#493817;
+ --bg:#080906;--panel:#11130e;--panel2:#191a13;
+ --gold:#e6b934;--gold2:#ffdc70;--gold3:#9e7620;
+ --text:#fffaf0;--muted:#aaa18d;--line:#493817;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
- background:var(--bg);
- color:var(--text);
- font-family:Arial,Helvetica,sans-serif;
- padding-bottom:78px;
-}
+body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;padding-bottom:78px}
 button,input,select{font-family:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
 
 /* CABEÇALHO */
 .header{
- height:76px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:15px;
- padding:0 22px;
- background:linear-gradient(180deg,#11120b,#080906);
- border-bottom:1px solid var(--gold3);
- position:sticky;
- top:0;
- z-index:50;
+ height:76px;display:flex;align-items:center;justify-content:space-between;
+ gap:15px;padding:0 22px;background:linear-gradient(180deg,#11120b,#080906);
+ border-bottom:1px solid var(--gold3);position:sticky;top:0;z-index:50;
  box-shadow:0 5px 25px #000b;
 }
 .menu-button{
  width:42px;height:42px;border:0;background:transparent;
  display:flex;flex-direction:column;justify-content:center;gap:6px;
 }
-.menu-button span{
- width:29px;height:4px;border-radius:5px;background:var(--gold);
-}
-.logo{
- font-size:34px;font-weight:1000;letter-spacing:-2px;
- white-space:nowrap;color:#fff;
-}
+.menu-button span{width:29px;height:4px;border-radius:5px;background:var(--gold)}
+.logo{font-size:34px;font-weight:1000;letter-spacing:-2px;white-space:nowrap;color:#fff}
 .logo span{color:var(--gold)}
 .logo small{color:var(--gold2);font-size:13px;vertical-align:top}
 .header-right{display:flex;align-items:center;gap:12px}
 .balance{
  display:flex;align-items:center;gap:10px;padding:9px 18px;
- border:2px solid var(--gold);border-radius:30px;
- background:#11120c;min-width:170px;justify-content:center;
+ border:2px solid var(--gold);border-radius:30px;background:#11120c;
+ min-width:170px;justify-content:center;
 }
 .balance-icon{font-size:22px;color:var(--gold)}
 .balance-info small{display:block;font-size:8px;color:var(--muted);letter-spacing:1px}
 .balance-info strong{display:block;font-size:17px;color:var(--gold2);margin-top:2px}
-.deposit-button{
- border:0;border-radius:30px;padding:14px 23px;
+.deposit-button,.account-button{
+ border:0;border-radius:30px;padding:14px 18px;
  background:linear-gradient(135deg,#ffe16b,#e4a900);
- color:#1b1300;font-size:12px;font-weight:1000;
+ color:#1b1300;font-size:11px;font-weight:1000;
+ white-space:nowrap;
 }
+.account-button{background:#17150d;color:var(--gold2);border:1px solid var(--gold3)}
+.account-button.logged{background:#28200c;border-color:var(--gold)}
 
 /* MENU */
-.menu-overlay{
- display:none;position:fixed;inset:0;background:#000b;z-index:80;
-}
+.menu-overlay{display:none;position:fixed;inset:0;background:#000b;z-index:80}
 .menu-overlay.show{display:block}
 .side-menu{
  width:280px;max-width:85%;height:100%;background:#10110b;
  border-right:1px solid var(--gold3);padding:22px 16px;
 }
-.side-menu-top{
- display:flex;justify-content:space-between;align-items:center;
- padding-bottom:20px;border-bottom:1px solid var(--line);
-}
+.side-menu-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line)}
 .side-menu-top strong{font-size:22px;color:var(--gold)}
 .side-menu-top button{background:none;color:white;border:0;font-size:25px}
-.menu-label{
- color:var(--gold3);font-size:10px;letter-spacing:2px;
- font-weight:bold;margin:23px 8px 10px;
-}
-.menu-link{
- display:block;padding:13px 12px;border-radius:7px;
- color:#ddd2b9;font-size:13px;margin-bottom:5px;
-}
+.menu-label{color:var(--gold3);font-size:10px;letter-spacing:2px;font-weight:bold;margin:23px 8px 10px}
+.menu-link{display:block;padding:13px 12px;border-radius:7px;color:#ddd2b9;font-size:13px;margin-bottom:5px}
 .menu-link:hover{background:#292113;color:var(--gold2)}
 
 /* CONTEÚDO */
@@ -105,11 +75,9 @@ a{text-decoration:none;color:inherit}
 
 /* BANNER */
 .hero{
- height:350px;border:1px solid var(--gold);border-radius:17px;
- overflow:hidden;position:relative;display:flex;align-items:center;
- padding:35px;
- background:
- linear-gradient(90deg,#080906 0%,#080906e8 30%,#08090635 75%,#08090620),
+ height:350px;border:1px solid var(--gold);border-radius:17px;overflow:hidden;
+ position:relative;display:flex;align-items:center;padding:35px;
+ background:linear-gradient(90deg,#080906 0%,#080906e8 30%,#08090635 75%,#08090620),
  url("https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=1600") center/cover;
  box-shadow:0 10px 35px #0009;
 }
@@ -126,10 +94,7 @@ a{text-decoration:none;color:inherit}
 
 /* ESTATÍSTICAS */
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:18px}
-.stat{
- background:linear-gradient(120deg,#191a13,#10110c);
- border:1px solid #40351e;border-radius:13px;padding:17px 20px;
-}
+.stat{background:linear-gradient(120deg,#191a13,#10110c);border:1px solid #40351e;border-radius:13px;padding:17px 20px}
 .stat-top{display:flex;justify-content:space-between;align-items:center}
 .stat strong{font-size:25px;color:var(--gold)}
 .stat small{background:var(--gold);color:#1c1400;padding:5px 10px;border-radius:20px;font-size:9px;font-weight:1000}
@@ -144,9 +109,7 @@ a{text-decoration:none;color:inherit}
  margin:0 auto 9px;display:flex;align-items:center;justify-content:center;
  font-size:31px;color:var(--gold);background:radial-gradient(circle,#33250d,#11110c 75%);
 }
-.category:hover .category-icon,.category.active .category-icon{
- border-color:var(--gold2);background:radial-gradient(circle,#63440d,#15120a 75%);
-}
+.category:hover .category-icon,.category.active .category-icon{border-color:var(--gold2);background:radial-gradient(circle,#63440d,#15120a 75%)}
 .category span{font-size:11px;font-weight:bold;white-space:nowrap}
 
 /* BUSCA */
@@ -172,35 +135,20 @@ a{text-decoration:none;color:inherit}
 .section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:24px 0 15px}
 .section-title h2{font-size:20px;display:flex;align-items:center;gap:10px}
 .section-title h2:before{content:"";display:block;width:5px;height:28px;background:var(--gold);border-radius:5px}
-.section-title button{
- border:1px solid var(--gold3);border-radius:25px;padding:10px 15px;
- background:#11110b;color:var(--gold2);font-size:10px;font-weight:bold;
-}
+.section-title button{border:1px solid var(--gold3);border-radius:25px;padding:10px 15px;background:#11110b;color:var(--gold2);font-size:10px;font-weight:bold}
 
 /* JOGOS */
 .games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.game{
- min-width:0;overflow:hidden;border:1px solid #40351e;
- border-radius:12px;background:linear-gradient(160deg,#191a13,#0e0f0a);
- transition:.25s;
-}
+.game{min-width:0;overflow:hidden;border:1px solid #40351e;border-radius:12px;background:linear-gradient(160deg,#191a13,#0e0f0a);transition:.25s}
 .game:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 10px 25px #0009}
 .game-cover{aspect-ratio:3/4;width:100%;position:relative;overflow:hidden;background:#211b10}
 .game-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
 .game:hover .game-cover img{transform:scale(1.06)}
-.game-tag{
- position:absolute;top:8px;left:7px;padding:5px 7px;border-radius:4px;
- background:linear-gradient(135deg,#ffe16b,#d69c13);
- color:#1c1300;font-size:8px;font-weight:1000;
-}
+.game-tag{position:absolute;top:8px;left:7px;padding:5px 7px;border-radius:4px;background:linear-gradient(135deg,#ffe16b,#d69c13);color:#1c1300;font-size:8px;font-weight:1000}
 .game-info{padding:11px}
 .game-info h3{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .game-info p{margin-top:5px;font-size:10px;color:var(--muted)}
-.game-info button{
- width:100%;margin-top:11px;padding:11px 5px;border:0;border-radius:25px;
- background:linear-gradient(135deg,#ffe16b,#dca000);
- color:#1b1300;font-weight:1000;font-size:10px;
-}
+.game-info button{width:100%;margin-top:11px;padding:11px 5px;border:0;border-radius:25px;background:linear-gradient(135deg,#ffe16b,#dca000);color:#1b1300;font-weight:1000;font-size:10px}
 .empty-state{display:none;padding:35px 10px;text-align:center;border:1px dashed var(--gold3);border-radius:8px;color:var(--muted);font-size:13px}
 
 /* DESTAQUE */
@@ -226,7 +174,7 @@ a{text-decoration:none;color:inherit}
 footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:#8e846f;font-size:10px}
 footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
 
-/* MODAL */
+/* MODAL DEMONSTRATIVO */
 .modal{
  display:none;position:fixed;inset:0;z-index:100;background:#000d;
  align-items:center;justify-content:center;padding:18px;
@@ -240,6 +188,55 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
 .modal-box p{color:#c5b99f;font-size:12px;line-height:1.7}
 .modal-box button{margin-top:20px;padding:12px 25px;border:0;border-radius:25px;background:var(--gold);color:#171006;font-weight:bold}
 
+/* MODAL DE CONTA */
+.account-modal{
+ display:none;position:fixed;inset:0;z-index:120;background:#000e;
+ align-items:center;justify-content:center;padding:16px;overflow-y:auto;
+}
+.account-modal.show{display:flex}
+.account-box{
+ width:100%;max-width:410px;background:#11120c;border:1px solid var(--gold);
+ border-radius:15px;padding:25px;box-shadow:0 20px 70px #000;
+ position:relative;
+}
+.account-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.account-top h2{color:var(--gold2);font-size:23px}
+.account-close{background:none;border:0;color:#fff;font-size:27px}
+.account-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.account-tabs button{
+ padding:12px;border:1px solid var(--gold3);border-radius:7px;
+ background:#191a13;color:#bdb29a;font-size:11px;font-weight:bold;
+}
+.account-tabs button.active{background:var(--gold);color:#171006;border-color:var(--gold)}
+.account-form{display:none}
+.account-form.active{display:block}
+.account-form label{display:block;color:var(--gold2);font-size:11px;margin:13px 0 7px}
+.account-form input{
+ width:100%;height:46px;padding:0 13px;border-radius:7px;
+ border:1px solid #59451d;background:#090a07;color:white;outline:none;
+ font-size:13px;
+}
+.account-form input:focus{border-color:var(--gold)}
+.account-submit{
+ width:100%;margin-top:20px;padding:14px;border:0;border-radius:25px;
+ background:linear-gradient(135deg,#ffe16b,#dca000);
+ color:#1b1300;font-size:12px;font-weight:1000;
+}
+.account-message{font-size:12px;line-height:1.6;margin-top:14px;text-align:center;min-height:18px;color:var(--gold2)}
+.account-description{font-size:11px;line-height:1.6;color:#bdb29a;margin-bottom:15px}
+.account-user{text-align:center;padding:12px 0}
+.account-avatar{
+ width:65px;height:65px;border-radius:50%;border:2px solid var(--gold);
+ display:flex;align-items:center;justify-content:center;margin:0 auto 13px;
+ color:var(--gold2);font-size:27px;background:#25200f;
+}
+.account-user h3{font-size:19px;color:var(--gold2);margin-bottom:7px}
+.account-user p{font-size:12px;color:#bdb29a;overflow-wrap:anywhere}
+.logout-button{
+ width:100%;margin-top:22px;padding:13px;border:1px solid #76501d;
+ border-radius:25px;background:#24170c;color:#ffcf9c;font-weight:bold;
+}
+
 /* NAVEGAÇÃO MOBILE */
 .mobile-nav{display:none}
 
@@ -251,16 +248,17 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
 }
 @media(max-width:600px){
  body{padding-bottom:75px}
- .header{height:67px;padding:0 11px;gap:8px}
- .menu-button{width:32px}
- .menu-button span{width:25px}
- .logo{font-size:25px;letter-spacing:-1.5px}
- .header-right{gap:6px}
- .balance{min-width:105px;padding:7px 9px;gap:5px}
- .balance-icon{font-size:17px}
- .balance-info small{font-size:7px}
- .balance-info strong{font-size:13px}
- .deposit-button{padding:12px 11px;font-size:9px}
+ .header{height:67px;padding:0 9px;gap:6px}
+ .menu-button{width:28px}
+ .menu-button span{width:23px}
+ .logo{font-size:23px;letter-spacing:-1.5px}
+ .header-right{gap:5px}
+ .balance{min-width:88px;padding:7px 6px;gap:4px}
+ .balance-icon{font-size:15px}
+ .balance-info small{font-size:6px}
+ .balance-info strong{font-size:12px}
+ .deposit-button{display:none}
+ .account-button{padding:11px 10px;font-size:9px}
  .main{padding:11px}
  .hero{height:235px;padding:17px;background-position:60% center;border-radius:13px}
  .hero-label{font-size:9px;letter-spacing:2px}
@@ -311,8 +309,8 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
 }
 @media(max-width:360px){
  .logo{font-size:21px}
- .balance{min-width:91px}
- .deposit-button{padding:11px 8px;font-size:8px}
+ .balance{min-width:82px}
+ .account-button{padding:10px 7px;font-size:8px}
  .games{gap:6px}
  .game-info h3{font-size:8px}
 }
@@ -334,6 +332,7 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
     <strong>R$ 0,00</strong>
    </div>
   </div>
+  <button class="account-button" id="account-button" onclick="abrirConta()">MINHA CONTA</button>
   <button class="deposit-button" onclick="abrirDeposito()">▣ DEMONSTRAÇÃO</button>
  </div>
 </header>
@@ -434,7 +433,7 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
  <a href="#categorias"><b>▦</b>Categorias</a>
  <a href="#jogos"><b>🎮</b>Jogos</a>
  <a href="#destaque"><b>♛</b>Destaques</a>
- <button onclick="compartilharLink()"><b>↗</b>Compartilhar</button>
+ <button onclick="abrirConta()"><b>♙</b>Conta</button>
 </nav>
 
 <footer id="suporte">
@@ -442,6 +441,7 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
  Plataforma visual demonstrativa · © 2026
 </footer>
 
+<!-- MODAL DE DEMONSTRAÇÃO -->
 <div class="modal" id="demo-modal" onclick="fecharModal(event)">
  <div class="modal-box">
   <h2 id="modal-title">DZ BET · DEMONSTRAÇÃO</h2>
@@ -450,9 +450,79 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
  </div>
 </div>
 
+<!-- MODAL DE CADASTRO E LOGIN -->
+<div class="account-modal" id="account-modal" onclick="fecharContaFora(event)">
+ <div class="account-box">
+  <div class="account-top">
+   <h2>DZ BET ♛</h2>
+   <button class="account-close" onclick="fecharConta()">×</button>
+  </div>
+
+  <div id="account-auth">
+   <p class="account-description">Entre na sua conta ou crie seu cadastro para acessar sua área pessoal demonstrativa.</p>
+
+   <div class="account-tabs">
+    <button id="tab-login" class="active" onclick="mostrarFormulario('login')">ENTRAR</button>
+    <button id="tab-register" onclick="mostrarFormulario('register')">CRIAR CONTA</button>
+   </div>
+
+   <form id="login-form" class="account-form active">
+    <label for="login-email">E-MAIL</label>
+    <input id="login-email" type="email" placeholder="Seu e-mail" autocomplete="email" required>
+
+    <label for="login-password">SENHA</label>
+    <input id="login-password" type="password" placeholder="Sua senha" autocomplete="current-password" required minlength="6">
+
+    <button class="account-submit" id="login-submit" type="submit">ENTRAR NA CONTA</button>
+   </form>
+
+   <form id="register-form" class="account-form">
+    <label for="register-name">NOME</label>
+    <input id="register-name" type="text" placeholder="Seu nome" autocomplete="name" required maxlength="80">
+
+    <label for="register-email">E-MAIL</label>
+    <input id="register-email" type="email" placeholder="Seu e-mail" autocomplete="email" required>
+
+    <label for="register-password">CRIAR SENHA</label>
+    <input id="register-password" type="password" placeholder="Mínimo de 6 caracteres" autocomplete="new-password" required minlength="6">
+
+    <button class="account-submit" id="register-submit" type="submit">CRIAR MINHA CONTA</button>
+   </form>
+
+   <div class="account-message" id="account-message" role="status"></div>
+  </div>
+
+  <div id="account-profile" style="display:none">
+   <div class="account-user">
+    <div class="account-avatar">♙</div>
+    <h3 id="profile-name">Usuário</h3>
+    <p id="profile-email"></p>
+    <p style="margin-top:13px;color:#d7bd75">Conta demonstrativa conectada</p>
+   </div>
+   <button class="logout-button" id="logout-button" onclick="sairDaConta()">SAIR DA CONTA</button>
+   <div class="account-message" id="profile-message"></div>
+  </div>
+ </div>
+</div>
+
 <script>
 "use strict";
 
+/* CONEXÃO SUPABASE */
+const SUPABASE_URL = "https://ygnfcfouwkgwjlptulrf.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_WsaT0QZfysb3Zyj-l8M6ZA_jx4CX7WT";
+
+let supabaseClient = null;
+let usuarioAtual = null;
+
+if(window.supabase && window.supabase.createClient){
+ supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+ );
+}
+
+/* JOGOS */
 const jogosIniciais=[
  {id:1,nome:"4 Pots Riches",categoria:"Slots",fornecedor:"Playson",tag:"POPULAR",imagem:"https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=600"},
  {id:2,nome:"3 Lucky Rainbows",categoria:"Premium",fornecedor:"Spinplay",tag:"EXCLUSIVO",imagem:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600"},
@@ -598,6 +668,212 @@ function abrirAvisoJogo(nome){
  );
 }
 
+/* CONTA: ABRIR E FECHAR */
+function abrirConta(){
+ document.getElementById("account-modal").classList.add("show");
+ atualizarInterfaceConta();
+}
+
+function fecharConta(){
+ document.getElementById("account-modal").classList.remove("show");
+}
+
+function fecharContaFora(event){
+ if(event.target===document.getElementById("account-modal"))fecharConta();
+}
+
+function mostrarFormulario(tipo){
+ document.getElementById("login-form").classList.toggle("active",tipo==="login");
+ document.getElementById("register-form").classList.toggle("active",tipo==="register");
+ document.getElementById("tab-login").classList.toggle("active",tipo==="login");
+ document.getElementById("tab-register").classList.toggle("active",tipo==="register");
+ mostrarMensagem("");
+}
+
+function mostrarMensagem(texto,erro=false){
+ const elemento=document.getElementById("account-message");
+ elemento.textContent=texto;
+ elemento.style.color=erro?"#ff9b86":"#ffdc70";
+}
+
+function atualizarInterfaceConta(){
+ const auth=document.getElementById("account-auth");
+ const profile=document.getElementById("account-profile");
+ const botao=document.getElementById("account-button");
+
+ if(usuarioAtual){
+  auth.style.display="none";
+  profile.style.display="block";
+
+  const nome=usuarioAtual.user_metadata?.nome||usuarioAtual.email?.split("@")[0]||"Usuário";
+  document.getElementById("profile-name").textContent=nome;
+  document.getElementById("profile-email").textContent=usuarioAtual.email||"";
+  botao.textContent="MINHA CONTA";
+  botao.classList.add("logged");
+ }else{
+  auth.style.display="block";
+  profile.style.display="none";
+  botao.textContent="MINHA CONTA";
+  botao.classList.remove("logged");
+ }
+}
+
+/* CADASTRO */
+document.getElementById("register-form").addEventListener("submit",async function(event){
+ event.preventDefault();
+
+ if(!supabaseClient){
+  mostrarMensagem("Não foi possível carregar a conexão com o Supabase.",true);
+  return;
+ }
+
+ const nome=document.getElementById("register-name").value.trim();
+ const email=document.getElementById("register-email").value.trim();
+ const senha=document.getElementById("register-password").value;
+ const botao=document.getElementById("register-submit");
+
+ if(nome.length<2){
+  mostrarMensagem("Digite seu nome completo ou um nome com pelo menos 2 caracteres.",true);
+  return;
+ }
+
+ if(senha.length<6){
+  mostrarMensagem("A senha precisa ter pelo menos 6 caracteres.",true);
+  return;
+ }
+
+ botao.disabled=true;
+ botao.textContent="CRIANDO CONTA...";
+ mostrarMensagem("Estamos criando sua conta...");
+
+ try{
+  const {data,error}=await supabaseClient.auth.signUp({
+   email:email,
+   password:senha,
+   options:{
+    data:{nome:nome}
+   }
+  });
+
+  if(error)throw error;
+
+  if(data.session){
+   usuarioAtual=data.user;
+   atualizarInterfaceConta();
+   document.getElementById("register-form").reset();
+   document.getElementById("profile-message").textContent="Sua conta foi criada com sucesso!";
+   mostrarMensagem("");
+  }else{
+   mostrarMensagem("Cadastro realizado! Verifique seu e-mail para confirmar a conta antes de entrar.");
+   document.getElementById("register-form").reset();
+  }
+ }catch(error){
+  mostrarMensagem(traduzirErro(error.message),true);
+ }finally{
+  botao.disabled=false;
+  botao.textContent="CRIAR MINHA CONTA";
+ }
+});
+
+/* LOGIN */
+document.getElementById("login-form").addEventListener("submit",async function(event){
+ event.preventDefault();
+
+ if(!supabaseClient){
+  mostrarMensagem("Não foi possível carregar a conexão com o Supabase.",true);
+  return;
+ }
+
+ const email=document.getElementById("login-email").value.trim();
+ const senha=document.getElementById("login-password").value;
+ const botao=document.getElementById("login-submit");
+
+ botao.disabled=true;
+ botao.textContent="ENTRANDO...";
+ mostrarMensagem("Verificando seus dados...");
+
+ try{
+  const {data,error}=await supabaseClient.auth.signInWithPassword({
+   email:email,
+   password:senha
+  });
+
+  if(error)throw error;
+
+  usuarioAtual=data.user;
+  atualizarInterfaceConta();
+  document.getElementById("login-form").reset();
+  document.getElementById("profile-message").textContent="Login realizado com sucesso!";
+ }catch(error){
+  mostrarMensagem(traduzirErro(error.message),true);
+ }finally{
+  botao.disabled=false;
+  botao.textContent="ENTRAR NA CONTA";
+ }
+});
+
+/* SAIR */
+async function sairDaConta(){
+ if(!supabaseClient)return;
+
+ const botao=document.getElementById("logout-button");
+ botao.disabled=true;
+ botao.textContent="SAINDO...";
+
+ try{
+  const {error}=await supabaseClient.auth.signOut();
+  if(error)throw error;
+
+  usuarioAtual=null;
+  atualizarInterfaceConta();
+  mostrarFormulario("login");
+  mostrarMensagem("Você saiu da sua conta.");
+ }catch(error){
+  document.getElementById("profile-message").textContent="Não foi possível sair: "+error.message;
+ }finally{
+  botao.disabled=false;
+  botao.textContent="SAIR DA CONTA";
+ }
+}
+
+/* TRADUÇÃO DE ERROS COMUNS */
+function traduzirErro(mensagem){
+ const texto=(mensagem||"").toLowerCase();
+
+ if(texto.includes("invalid login credentials"))return "E-mail ou senha incorretos.";
+ if(texto.includes("user already registered"))return "Este e-mail já possui uma conta. Tente entrar.";
+ if(texto.includes("password should be"))return "A senha não atende aos requisitos mínimos.";
+ if(texto.includes("unable to validate email"))return "Digite um endereço de e-mail válido.";
+ if(texto.includes("email not confirmed"))return "Confirme seu e-mail antes de entrar.";
+ if(texto.includes("rate limit"))return "Muitas tentativas. Aguarde um pouco e tente novamente.";
+
+ return mensagem||"Ocorreu um erro. Tente novamente.";
+}
+
+/* RESTAURAR SESSÃO E ACOMPANHAR LOGIN */
+async function iniciarAutenticacao(){
+ if(!supabaseClient){
+  document.getElementById("account-button").textContent="CONTA INDISPONÍVEL";
+  return;
+ }
+
+ try{
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error)throw error;
+
+  usuarioAtual=data.session?.user||null;
+  atualizarInterfaceConta();
+
+  supabaseClient.auth.onAuthStateChange((evento,sessao)=>{
+   usuarioAtual=sessao?.user||null;
+   atualizarInterfaceConta();
+  });
+ }catch(error){
+  console.error("Erro ao iniciar autenticação:",error);
+ }
+}
+
+/* COMPARTILHAR */
 async function compartilharLink(){
  const link=window.location.href;
  if(navigator.share){
@@ -621,7 +897,9 @@ async function copiarLink(link){
  }
 }
 
+/* INICIALIZAÇÃO */
 carregarJogos();
+iniciarAutenticacao();
 </script>
 
 </body>
