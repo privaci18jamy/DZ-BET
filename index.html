@@ -1,0 +1,1088 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080906">
+<meta name="description" content="DZ BET — Plataforma visual demonstrativa premium.">
+<title>DZ BET | Plataforma Premium</title>
+
+<style>
+:root{
+ --bg:#080906;
+ --panel:#11130e;
+ --panel2:#191a13;
+ --gold:#e6b934;
+ --gold2:#ffdc70;
+ --gold3:#9e7620;
+ --green:#087d25;
+ --text:#fffaf0;
+ --muted:#aaa18d;
+ --line:#493817;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ padding-bottom:78px;
+}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+/* CABEÇALHO */
+.header{
+ height:76px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ padding:0 22px;
+ background:linear-gradient(180deg,#11120b,#080906);
+ border-bottom:1px solid var(--gold3);
+ position:sticky;
+ top:0;
+ z-index:50;
+ box-shadow:0 5px 25px #000b;
+}
+.menu-button{
+ width:42px;
+ height:42px;
+ border:0;
+ background:transparent;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ gap:6px;
+}
+.menu-button span{
+ width:29px;
+ height:4px;
+ border-radius:5px;
+ background:var(--gold);
+}
+.logo{
+ font-size:34px;
+ font-weight:1000;
+ letter-spacing:-2px;
+ white-space:nowrap;
+ color:#fff;
+ text-shadow:0 2px 15px #e6b93445;
+}
+.logo span{color:var(--gold)}
+.logo small{
+ color:var(--gold2);
+ font-size:13px;
+ vertical-align:top;
+}
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.balance{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:9px 18px;
+ border:2px solid var(--gold);
+ border-radius:30px;
+ background:#11120c;
+ min-width:170px;
+ justify-content:center;
+}
+.balance-icon{font-size:22px;color:var(--gold)}
+.balance-info small{
+ display:block;
+ font-size:8px;
+ color:var(--muted);
+ letter-spacing:1px;
+}
+.balance-info strong{
+ display:block;
+ font-size:17px;
+ color:var(--gold2);
+ margin-top:2px;
+}
+.deposit-button{
+ border:0;
+ border-radius:30px;
+ padding:14px 23px;
+ background:linear-gradient(135deg,#ffe16b,#e4a900);
+ color:#1b1300;
+ font-size:12px;
+ font-weight:1000;
+ box-shadow:0 4px 18px #e6b93435;
+}
+.deposit-button:hover{filter:brightness(1.12)}
+
+/* MENU LATERAL */
+.menu-overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000b;
+ z-index:80;
+}
+.menu-overlay.show{display:block}
+.side-menu{
+ width:280px;
+ max-width:85%;
+ height:100%;
+ background:#10110b;
+ border-right:1px solid var(--gold3);
+ padding:22px 16px;
+ box-shadow:15px 0 40px #0009;
+}
+.side-menu-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding-bottom:20px;
+ border-bottom:1px solid var(--line);
+}
+.side-menu-top strong{font-size:22px;color:var(--gold)}
+.side-menu-top button{
+ background:none;
+ color:white;
+ border:0;
+ font-size:25px;
+}
+.menu-label{
+ color:var(--gold3);
+ font-size:10px;
+ letter-spacing:2px;
+ font-weight:bold;
+ margin:23px 8px 10px;
+}
+.menu-link{
+ display:block;
+ padding:13px 12px;
+ border-radius:7px;
+ color:#ddd2b9;
+ font-size:13px;
+ margin-bottom:5px;
+}
+.menu-link:hover{
+ background:#292113;
+ color:var(--gold2);
+}
+
+/* CONTEÚDO */
+.main{
+ max-width:1500px;
+ margin:auto;
+ padding:17px 20px;
+}
+
+/* BANNER */
+.hero{
+ height:350px;
+ border:1px solid var(--gold);
+ border-radius:17px;
+ overflow:hidden;
+ position:relative;
+ display:flex;
+ align-items:center;
+ padding:35px;
+ background:
+ linear-gradient(90deg,#080906 0%,#080906e8 30%,#08090635 75%,#08090620),
+ url("https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=1600")
+ center/cover;
+ box-shadow:0 10px 35px #0009;
+}
+.hero:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ background:linear-gradient(120deg,transparent 50%,#e6b93422);
+}
+.hero-content{
+ position:relative;
+ z-index:2;
+ max-width:520px;
+}
+.hero-label{
+ color:var(--gold2);
+ font-size:11px;
+ font-weight:bold;
+ letter-spacing:3px;
+}
+.hero h1{
+ font-size:clamp(38px,5vw,65px);
+ line-height:.98;
+ margin:15px 0;
+ letter-spacing:-2px;
+}
+.hero h1 span{
+ color:var(--gold);
+ text-shadow:0 0 25px #e6b93455;
+}
+.hero p{
+ max-width:390px;
+ color:#e0d5bd;
+ font-size:13px;
+ line-height:1.7;
+}
+.hero-button{
+ margin-top:22px;
+ padding:14px 28px;
+ border:0;
+ border-radius:30px;
+ background:linear-gradient(135deg,#ffe16b,#dca000);
+ color:#1b1300;
+ font-weight:1000;
+ font-size:12px;
+ box-shadow:0 5px 20px #e6b93440;
+}
+
+/* ESTATÍSTICAS DEMONSTRATIVAS */
+.stats{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;
+ margin-top:18px;
+}
+.stat{
+ background:linear-gradient(120deg,#191a13,#10110c);
+ border:1px solid #40351e;
+ border-radius:13px;
+ padding:17px 20px;
+ position:relative;
+}
+.stat-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.stat strong{
+ font-size:25px;
+ color:var(--gold);
+}
+.stat small{
+ background:var(--gold);
+ color:#1c1400;
+ padding:5px 10px;
+ border-radius:20px;
+ font-size:9px;
+ font-weight:1000;
+}
+.stat p{
+ margin-top:7px;
+ font-size:12px;
+ color:#d5cbb8;
+}
+
+/* CATEGORIAS */
+.categories{
+ display:flex;
+ gap:14px;
+ overflow-x:auto;
+ padding:20px 2px 12px;
+ scrollbar-width:none;
+}
+.categories::-webkit-scrollbar{display:none}
+.category{
+ flex:1;
+ min-width:100px;
+ text-align:center;
+ cursor:pointer;
+ color:#e4dcc9;
+ transition:.2s;
+}
+.category-icon{
+ width:75px;
+ height:75px;
+ border:2px solid #77591b;
+ border-radius:50%;
+ margin:0 auto 9px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:31px;
+ color:var(--gold);
+ background:radial-gradient(circle,#33250d,#11110c 75%);
+ box-shadow:0 0 15px #e6b93415;
+}
+.category:hover .category-icon,
+.category.active .category-icon{
+ border-color:var(--gold2);
+ box-shadow:0 0 20px #e6b93445;
+ background:radial-gradient(circle,#63440d,#15120a 75%);
+}
+.category span{
+ font-size:11px;
+ font-weight:bold;
+ white-space:nowrap;
+}
+
+/* BUSCA E FORNECEDORES */
+.tools{
+ display:flex;
+ gap:12px;
+ align-items:center;
+ margin:8px 0 28px;
+}
+.provider-select{
+ flex:1;
+ min-width:0;
+ height:52px;
+ border:2px solid var(--gold3);
+ border-radius:30px;
+ background:#11120d;
+ color:var(--gold2);
+ font-size:13px;
+ font-weight:bold;
+ text-align:center;
+ outline:none;
+ padding:0 15px;
+}
+.search-button{
+ width:52px;
+ height:52px;
+ flex-shrink:0;
+ border:2px solid var(--gold);
+ border-radius:50%;
+ background:linear-gradient(145deg,#30240c,#11110b);
+ color:var(--gold);
+ font-size:22px;
+}
+.search-box{
+ display:none;
+ width:100%;
+ margin-bottom:20px;
+ padding:14px;
+ border:1px solid var(--gold3);
+ border-radius:8px;
+ background:#15150f;
+ color:white;
+ outline:none;
+}
+.search-box.show{display:block}
+.search-box:focus{border-color:var(--gold2)}
+
+/* TÍTULOS */
+.section-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin:24px 0 15px;
+}
+.section-title h2{
+ font-size:20px;
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+.section-title h2:before{
+ content:"";
+ display:block;
+ width:5px;
+ height:28px;
+ background:var(--gold);
+ border-radius:5px;
+}
+.section-title button{
+ border:1px solid var(--gold3);
+ border-radius:25px;
+ padding:10px 15px;
+ background:#11110b;
+ color:var(--gold2);
+ font-size:10px;
+ font-weight:bold;
+ white-space:nowrap;
+}
+
+/* JOGOS */
+.games{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:15px;
+}
+.game{
+ min-width:0;
+ overflow:hidden;
+ border:1px solid #40351e;
+ border-radius:12px;
+ background:linear-gradient(160deg,#191a13,#0e0f0a);
+ transition:.25s;
+}
+.game:hover{
+ transform:translateY(-4px);
+ border-color:var(--gold);
+ box-shadow:0 10px 25px #0009;
+}
+.game-cover{
+ aspect-ratio:1/1;
+ width:100%;
+ position:relative;
+ overflow:hidden;
+ background:#211b10;
+}
+.game-cover img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+ transition:transform .35s;
+}
+.game:hover .game-cover img{transform:scale(1.06)}
+.game-tag{
+ position:absolute;
+ top:8px;
+ left:7px;
+ padding:5px 7px;
+ border-radius:4px;
+ background:linear-gradient(135deg,#ffe16b,#d69c13);
+ color:#1c1300;
+ font-size:8px;
+ font-weight:1000;
+}
+.game-info{padding:11px}
+.game-info h3{
+ font-size:12px;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+.game-info p{
+ margin-top:5px;
+ font-size:10px;
+ color:var(--muted);
+}
+.game-info button{
+ width:100%;
+ margin-top:11px;
+ padding:11px 5px;
+ border:0;
+ border-radius:25px;
+ background:linear-gradient(135deg,#ffe16b,#dca000);
+ color:#1b1300;
+ font-weight:1000;
+ font-size:10px;
+}
+.empty-state{
+ display:none;
+ padding:35px 10px;
+ text-align:center;
+ border:1px dashed var(--gold3);
+ border-radius:8px;
+ color:var(--muted);
+ font-size:13px;
+}
+
+/* BANNER INFERIOR */
+.feature{
+ margin-top:30px;
+ min-height:145px;
+ padding:25px;
+ border:1px solid var(--gold);
+ border-radius:13px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+ background:
+ radial-gradient(circle at 90% 30%,#8b611d55,transparent 35%),
+ linear-gradient(110deg,#30220b,#11110b 65%,#34240c);
+}
+.feature h2{
+ color:var(--gold2);
+ font-size:25px;
+}
+.feature p{
+ color:#d0c2a3;
+ font-size:12px;
+ margin-top:8px;
+ line-height:1.7;
+ max-width:480px;
+}
+.feature-icon{
+ font-size:65px;
+ color:var(--gold);
+}
+.disclaimer{
+ margin:23px 0;
+ color:#a69b83;
+ font-size:10px;
+ line-height:1.8;
+ text-align:center;
+}
+
+/* COMPARTILHAR */
+.share-section{
+ display:flex;
+ justify-content:center;
+ margin:18px 0 25px;
+}
+.share-button{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ width:100%;
+ max-width:340px;
+ padding:15px 22px;
+ border:1px solid var(--gold);
+ border-radius:30px;
+ background:linear-gradient(135deg,#29200d,#11110b);
+ color:var(--gold2);
+ font-size:11px;
+ font-weight:1000;
+ letter-spacing:1px;
+ box-shadow:0 5px 18px #0006;
+ transition:.2s;
+}
+.share-button:hover{
+ background:linear-gradient(135deg,#473510,#1b160b);
+ border-color:var(--gold2);
+ transform:translateY(-2px);
+}
+.share-button span{font-size:19px}
+
+footer{
+ border-top:1px solid var(--line);
+ padding:25px;
+ text-align:center;
+ color:#8e846f;
+ font-size:10px;
+}
+footer strong{
+ color:var(--gold2);
+ font-size:17px;
+ letter-spacing:2px;
+}
+
+/* MODAL DEMONSTRATIVO */
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:100;
+ background:#000d;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+}
+.modal.show{display:flex}
+.modal-box{
+ width:100%;
+ max-width:380px;
+ padding:25px;
+ border:1px solid var(--gold);
+ border-radius:14px;
+ background:#13130d;
+ text-align:center;
+ box-shadow:0 20px 70px #000;
+}
+.modal-box h2{
+ color:var(--gold2);
+ font-size:21px;
+ margin-bottom:12px;
+}
+.modal-box p{
+ color:#c5b99f;
+ font-size:12px;
+ line-height:1.7;
+}
+.modal-box button{
+ margin-top:20px;
+ padding:12px 25px;
+ border:0;
+ border-radius:25px;
+ background:var(--gold);
+ color:#171006;
+ font-weight:bold;
+}
+
+/* NAVEGAÇÃO MOBILE */
+.mobile-nav{display:none}
+
+/* RESPONSIVO */
+@media(max-width:900px){
+ .hero{height:300px}
+ .main{padding:14px}
+ .games{gap:11px}
+}
+@media(max-width:600px){
+ body{padding-bottom:75px}
+ .header{
+  height:67px;
+  padding:0 11px;
+  gap:8px;
+ }
+ .menu-button{width:32px}
+ .menu-button span{width:25px}
+ .logo{font-size:25px;letter-spacing:-1.5px}
+ .header-right{gap:6px}
+ .balance{
+  min-width:105px;
+  padding:7px 9px;
+  gap:5px;
+ }
+ .balance-icon{font-size:17px}
+ .balance-info small{font-size:7px}
+ .balance-info strong{font-size:13px}
+ .deposit-button{
+  padding:12px 11px;
+  font-size:9px;
+ }
+ .main{padding:11px}
+ .hero{
+  height:235px;
+  padding:17px;
+  background-position:60% center;
+  border-radius:13px;
+ }
+ .hero-label{font-size:9px;letter-spacing:2px}
+ .hero h1{font-size:35px;margin:12px 0}
+ .hero p{font-size:10px;max-width:220px}
+ .hero-button{padding:12px 17px;font-size:10px}
+ .stats{gap:9px;margin-top:12px}
+ .stat{padding:12px 10px;border-radius:12px}
+ .stat strong{font-size:17px}
+ .stat small{font-size:7px;padding:4px 6px}
+ .stat p{font-size:9px;line-height:1.4}
+ .categories{gap:13px;padding-top:17px}
+ .category{min-width:83px}
+ .category-icon{width:62px;height:62px;font-size:25px}
+ .category span{font-size:9px}
+ .tools{gap:9px;margin:7px 0 22px}
+ .provider-select{height:47px;font-size:11px}
+ .search-button{width:47px;height:47px}
+ .section-title{margin:22px 0 12px}
+ .section-title h2{font-size:15px;gap:7px}
+ .section-title h2:before{height:23px}
+ .section-title button{padding:9px 10px;font-size:8px}
+ .games{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .game{border-radius:9px}
+ .game-info{padding:8px 5px}
+ .game-info h3{font-size:9px}
+ .game-info p{font-size:8px}
+ .game-info button{padding:9px 2px;font-size:8px;margin-top:8px}
+ .game-tag{font-size:6px;padding:4px}
+ .feature{padding:17px;min-height:110px}
+ .feature h2{font-size:17px}
+ .feature p{font-size:10px}
+ .feature-icon{font-size:40px}
+ .share-section{margin:15px 0 20px}
+ .share-button{max-width:100%;padding:14px;font-size:10px}
+ .mobile-nav{
+  display:flex;
+  height:68px;
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  z-index:60;
+  align-items:center;
+  justify-content:space-around;
+  background:#0c0d08;
+  border-top:1px solid var(--gold3);
+  box-shadow:0 -7px 25px #000b;
+ }
+ .mobile-nav a,
+ .mobile-nav button{
+  flex:1;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:4px;
+  color:#a99d82;
+  font-size:8px;
+  background:transparent;
+  border:0;
+ }
+ .mobile-nav b{font-size:20px}
+ .mobile-nav a:first-child{color:var(--gold2)}
+}
+@media(max-width:360px){
+ .logo{font-size:21px}
+ .balance{min-width:91px}
+ .deposit-button{padding:11px 8px;font-size:8px}
+ .games{gap:6px}
+ .game-info h3{font-size:8px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+ <button class="menu-button" onclick="abrirMenu()" aria-label="Abrir menu">
+  <span></span><span></span><span></span>
+ </button>
+
+ <div class="logo">DZ<span>BET</span><small>♛</small></div>
+
+ <div class="header-right">
+  <div class="balance">
+   <span class="balance-icon">⟳</span>
+   <div class="balance-info">
+    <small>SALDO DEMONSTRATIVO</small>
+    <strong>R$ 0,00</strong>
+   </div>
+  </div>
+  <button class="deposit-button" onclick="abrirDeposito()">▣ DEPOSITAR</button>
+ </div>
+</header>
+
+<!-- MENU LATERAL -->
+<div class="menu-overlay" id="menu-overlay" onclick="fecharMenu(event)">
+ <aside class="side-menu">
+  <div class="side-menu-top">
+   <strong>DZ BET ♛</strong>
+   <button onclick="fecharMenu()">×</button>
+  </div>
+
+  <div class="menu-label">MENU PRINCIPAL</div>
+  <a class="menu-link" href="#inicio" onclick="fecharMenu()">⌂ &nbsp; Início</a>
+  <a class="menu-link" href="#categorias" onclick="fecharMenu()">▦ &nbsp; Categorias</a>
+  <a class="menu-link" href="#jogos" onclick="fecharMenu()">🎮 &nbsp; Todos os jogos</a>
+  <a class="menu-link" href="#jogos" onclick="fecharMenu()">🔥 &nbsp; Populares</a>
+
+  <div class="menu-label">EXPERIÊNCIA</div>
+  <a class="menu-link" href="#destaque" onclick="fecharMenu()">♛ &nbsp; DZ Premium</a>
+  <a class="menu-link" href="#suporte" onclick="fecharMenu()">◉ &nbsp; Suporte</a>
+ </aside>
+</div>
+
+<main class="main" id="inicio">
+
+ <section class="hero">
+  <div class="hero-content">
+   <div class="hero-label">♛ &nbsp; BEM-VINDO À DZ BET</div>
+   <h1>SUA PLATAFORMA<br><span>PREMIUM.</span></h1>
+   <p>Explore uma experiência visual exclusiva, com jogos demonstrativos e uma identidade feita para impressionar.</p>
+   <button class="hero-button" onclick="irParaJogos()">EXPLORAR JOGOS &nbsp; ▶</button>
+  </div>
+ </section>
+
+ <section class="stats">
+  <div class="stat">
+   <div class="stat-top">
+    <strong>23.894.358 R$</strong>
+    <small>7D</small>
+   </div>
+   <p>Exemplo demonstrativo de movimentação</p>
+  </div>
+
+  <div class="stat">
+   <div class="stat-top">
+    <strong>62.602</strong>
+    <small>DEMO</small>
+   </div>
+   <p>Indicador ilustrativo de usuários</p>
+  </div>
+ </section>
+
+ <section id="categorias">
+  <div class="categories">
+   <div class="category active" data-category="Todos" onclick="filtrarCategoria(this,'Todos')">
+    <div class="category-icon">✦</div>
+    <span>TODOS</span>
+   </div>
+   <div class="category" data-category="Slots" onclick="filtrarCategoria(this,'Slots')">
+    <div class="category-icon">🎰</div>
+    <span>SLOTS</span>
+   </div>
+   <div class="category" data-category="Roleta" onclick="filtrarCategoria(this,'Roleta')">
+    <div class="category-icon">🎡</div>
+    <span>ROLETA</span>
+   </div>
+   <div class="category" data-category="Cartas" onclick="filtrarCategoria(this,'Cartas')">
+    <div class="category-icon">🃏</div>
+    <span>CARTAS</span>
+   </div>
+   <div class="category" data-category="Premium" onclick="filtrarCategoria(this,'Premium')">
+    <div class="category-icon">💎</div>
+    <span>PREMIUM</span>
+   </div>
+   <div class="category" data-category="Populares" onclick="filtrarCategoria(this,'Populares')">
+    <div class="category-icon">🔥</div>
+    <span>POPULARES</span>
+   </div>
+  </div>
+ </section>
+
+ <div class="tools">
+  <select class="provider-select" id="provider-select" onchange="renderizarJogos()">
+   <option value="Todos">FORNECEDORES · TODOS</option>
+   <option value="Pragmatic">Pragmatic</option>
+   <option value="Spinplay">Spinplay</option>
+   <option value="Playson">Playson</option>
+   <option value="DZ BET">DZ BET</option>
+  </select>
+  <button class="search-button" onclick="alternarBusca()" aria-label="Pesquisar">⌕</button>
+ </div>
+
+ <input
+  class="search-box"
+  id="game-search"
+  placeholder="Pesquisar jogos demonstrativos..."
+  oninput="renderizarJogos()"
+ >
+
+ <section id="jogos">
+  <div class="section-title">
+   <h2>♛ &nbsp; SELEÇÃO DA DZ BET</h2>
+   <button onclick="mostrarTodos()">MOSTRAR MAIS →</button>
+  </div>
+
+  <div class="games" id="games-container"></div>
+  <div class="empty-state" id="empty-state">
+   Nenhum título encontrado nesta categoria.
+  </div>
+ </section>
+
+ <section class="feature" id="destaque">
+  <div>
+   <h2>DZ BET PREMIUM ♛</h2>
+   <p>Uma plataforma demonstrativa com identidade visual exclusiva, catálogo organizado e uma experiência digital diferenciada.</p>
+  </div>
+  <div class="feature-icon">🏆</div>
+ </section>
+
+ <p class="disclaimer">
+  DZ BET — PROJETO DEMONSTRATIVO. O saldo, os indicadores e os jogos são ilustrativos.
+  Não há apostas, depósitos, saques, prêmios ou movimentação de dinheiro real.
+ </p>
+
+ <div class="share-section">
+  <button class="share-button" onclick="compartilharLink()">
+   <span>↗</span> COMPARTILHAR LINK DA DZ BET
+  </button>
+ </div>
+
+</main>
+
+<nav class="mobile-nav">
+ <a href="#inicio"><b>⌂</b>Início</a>
+ <a href="#categorias"><b>▦</b>Categorias</a>
+ <a href="#jogos"><b>🎮</b>Jogos</a>
+ <a href="#destaque"><b>♛</b>Destaques</a>
+ <button onclick="compartilharLink()"><b>↗</b>Compartilhar</button>
+</nav>
+
+<footer id="suporte">
+ <strong>DZ BET ♛</strong><br><br>
+ Plataforma visual demonstrativa · © 2026
+</footer>
+
+<div class="modal" id="demo-modal" onclick="fecharModal(event)">
+ <div class="modal-box">
+  <h2 id="modal-title">DZ BET · DEMONSTRAÇÃO</h2>
+  <p id="modal-text">
+   Esta função faz parte de uma demonstração visual.
+   Não são realizadas transações financeiras.
+  </p>
+  <button onclick="fecharModal()">ENTENDI</button>
+ </div>
+</div>
+
+<script>
+const jogosIniciais=[
+ {id:1,nome:"4 Pots Riches",categoria:"Slots",fornecedor:"Playson",tag:"POPULAR",imagem:"https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=600"},
+ {id:2,nome:"3 Lucky Rainbows",categoria:"Premium",fornecedor:"Spinplay",tag:"EXCLUSIVO",imagem:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600"},
+ {id:3,nome:"Gates of Olympus",categoria:"Slots",fornecedor:"Pragmatic",tag:"DESTAQUE",imagem:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600"},
+ {id:4,nome:"Royal Cards",categoria:"Cartas",fornecedor:"DZ BET",tag:"",imagem:"https://images.unsplash.com/photo-1603481546238-487240415921?w=600"},
+ {id:5,nome:"Diamond World",categoria:"Premium",fornecedor:"DZ BET",tag:"NOVO",imagem:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600"},
+ {id:6,nome:"Fire Spin",categoria:"Roleta",fornecedor:"Pragmatic",tag:"",imagem:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600"},
+ {id:7,nome:"Golden Crown",categoria:"Slots",fornecedor:"Playson",tag:"POPULAR",imagem:"https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=600"},
+ {id:8,nome:"Royal Spin",categoria:"Roleta",fornecedor:"Spinplay",tag:"",imagem:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600"},
+ {id:9,nome:"Star World",categoria:"Premium",fornecedor:"DZ BET",tag:"NOVO",imagem:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600"}
+];
+
+let jogos=[];
+let categoriaAtual="Todos";
+
+function carregarJogos(){
+ try{
+  const salvo=localStorage.getItem("dzbet_jogos");
+  const dados=salvo?JSON.parse(salvo):null;
+  jogos=Array.isArray(dados)?dados:jogosIniciais.map(j=>({...j}));
+ }catch(e){
+  jogos=jogosIniciais.map(j=>({...j}));
+ }
+ renderizarJogos();
+}
+
+function renderizarJogos(){
+ const container=document.getElementById("games-container");
+ const busca=document.getElementById("game-search").value.toLowerCase().trim();
+ const fornecedor=document.getElementById("provider-select").value;
+
+ container.replaceChildren();
+
+ const filtrados=jogos.filter(jogo=>{
+  const categoriaOk=
+   categoriaAtual==="Todos"||
+   jogo.categoria===categoriaAtual||
+   (categoriaAtual==="Populares"&&jogo.tag==="POPULAR");
+
+  const buscaOk=(jogo.nome||"").toLowerCase().includes(busca);
+  const fornecedorOk=fornecedor==="Todos"||jogo.fornecedor===fornecedor;
+
+  return categoriaOk&&buscaOk&&fornecedorOk;
+ });
+
+ filtrados.forEach(jogo=>{
+  const article=document.createElement("article");
+  article.className="game";
+
+  const cover=document.createElement("div");
+  cover.className="game-cover";
+
+  const img=document.createElement("img");
+  img.src=jogo.imagem||"";
+  img.alt=jogo.nome||"Jogo demonstrativo";
+  img.loading="lazy";
+  img.onerror=()=>{img.style.opacity=".15"};
+  cover.appendChild(img);
+
+  if(jogo.tag){
+   const tag=document.createElement("span");
+   tag.className="game-tag";
+   tag.textContent=jogo.tag;
+   cover.appendChild(tag);
+  }
+
+  const info=document.createElement("div");
+  info.className="game-info";
+
+  const nome=document.createElement("h3");
+  nome.textContent=jogo.nome;
+
+  const fornecedorNome=document.createElement("p");
+  fornecedorNome.textContent=jogo.fornecedor||"DZ BET";
+
+  const botao=document.createElement("button");
+  botao.textContent="JOGAR ▶";
+  botao.onclick=()=>abrirAvisoJogo(jogo.nome);
+
+  info.append(nome,fornecedorNome,botao);
+  article.append(cover,info);
+  container.appendChild(article);
+ });
+
+ document.getElementById("empty-state").style.display=
+  filtrados.length?"none":"block";
+}
+
+function filtrarCategoria(element,categoria){
+ categoriaAtual=categoria;
+ document.querySelectorAll(".category").forEach(item=>{
+  item.classList.remove("active");
+ });
+ element.classList.add("active");
+ renderizarJogos();
+}
+
+function mostrarTodos(){
+ categoriaAtual="Todos";
+ document.querySelectorAll(".category").forEach(item=>{
+  item.classList.toggle("active",item.dataset.category==="Todos");
+ });
+ document.getElementById("provider-select").value="Todos";
+ document.getElementById("game-search").value="";
+ renderizarJogos();
+ document.getElementById("jogos").scrollIntoView({behavior:"smooth"});
+}
+
+function alternarBusca(){
+ const busca=document.getElementById("game-search");
+ busca.classList.toggle("show");
+ if(busca.classList.contains("show"))busca.focus();
+}
+
+function irParaJogos(){
+ document.getElementById("jogos").scrollIntoView({behavior:"smooth"});
+}
+
+function abrirMenu(){
+ document.getElementById("menu-overlay").classList.add("show");
+}
+
+function fecharMenu(event){
+ if(event&&event.target!==document.getElementById("menu-overlay"))return;
+ document.getElementById("menu-overlay").classList.remove("show");
+}
+
+function abrirModal(titulo,texto){
+ document.getElementById("modal-title").textContent=titulo;
+ document.getElementById("modal-text").textContent=texto;
+ document.getElementById("demo-modal").classList.add("show");
+}
+
+function fecharModal(event){
+ if(event&&event.target!==document.getElementById("demo-modal"))return;
+ document.getElementById("demo-modal").classList.remove("show");
+}
+
+function abrirDeposito(){
+ abrirModal(
+  "DEPÓSITO DEMONSTRATIVO",
+  "Este botão é apenas ilustrativo. A DZ BET está em versão de demonstração e não recebe dinheiro nem processa pagamentos."
+ );
+}
+
+function abrirAvisoJogo(nome){
+ abrirModal(
+  nome.toUpperCase(),
+  "Este título faz parte do catálogo visual demonstrativo. Não existe jogo com dinheiro real, aposta ou premiação nesta versão."
+ );
+}
+
+/* COMPARTILHAR LINK */
+async function compartilharLink(){
+ const link=window.location.href;
+ const dados={
+  title:"DZ BET",
+  text:"Conheça a DZ BET!",
+  url:link
+ };
+
+ if(navigator.share){
+  try{
+   await navigator.share(dados);
+   return;
+  }catch(erro){
+   if(erro.name==="AbortError")return;
+  }
+ }
+
+ copiarLink(link);
+}
+
+async function copiarLink(link){
+ try{
+  if(!navigator.clipboard||!window.isSecureContext){
+   throw new Error("Área de transferência indisponível");
+  }
+
+  await navigator.clipboard.writeText(link);
+
+  abrirModal(
+   "LINK COPIADO!",
+   "O endereço da DZ BET foi copiado. Agora você pode colar e compartilhar com outras pessoas."
+  );
+ }catch(erro){
+  abrirModal(
+   "COMPARTILHAR DZ BET",
+   "Copie o endereço desta página diretamente pela barra do navegador para compartilhar."
+  );
+ }
+}
+
+carregarJogos();
+</script>
+
+</body>
+</html>
