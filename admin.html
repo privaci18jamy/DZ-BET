@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080906">
+<title>DZ BET | Administração</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+  --bg:#080906;
+  --panel:#12130f;
+  --panel2:#191a14;
+  --gold:#d8b45a;
+  --gold2:#f0d58a;
+  --text:#f4f1e8;
+  --muted:#96958b;
+  --border:#29291f;
+  --red:#c94a43;
+  --green:#4da77a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.top{
+  padding:19px 5%;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  background:#0c0d09;
+}
+.logo{
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.logo span{color:var(--gold)}
+.top small{color:var(--muted)}
+.container{
+  width:min(1100px,92%);
+  margin:28px auto;
+}
+h1{font-size:25px;margin:0 0 8px}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:25px}
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:18px;
+}
+.login{
+  width:min(410px,92%);
+  margin:75px auto;
+}
+label{
+  display:block;
+  font-size:13px;
+  color:#c9c5b8;
+  margin:15px 0 7px;
+}
+input,select{
+  width:100%;
+  background:#090a07;
+  color:white;
+  border:1px solid #343428;
+  border-radius:9px;
+  padding:13px;
+  outline:none;
+}
+input:focus,select:focus{border-color:var(--gold)}
+.btn{
+  border:0;
+  border-radius:9px;
+  padding:12px 16px;
+  font-weight:800;
+  background:var(--gold);
+  color:#171309;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn-full{width:100%;margin-top:18px}
+.btn-secondary{
+  background:#25251d;
+  border:1px solid #3a392d;
+  color:white;
+}
+.btn-danger{background:#572522;color:#fff}
+.btn-small{padding:8px 11px;font-size:12px}
+.header-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-bottom:18px;
+}
+.stat{
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:12px;
+}
+.stat strong{display:block;font-size:25px;color:var(--gold)}
+.stat span{font-size:12px;color:var(--muted)}
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 15px;
+}
+.check{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-top:17px;
+  color:#d6d1c4;
+  font-size:14px;
+}
+.check input{width:auto;accent-color:var(--gold)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.game{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+}
+.game:last-child{border-bottom:0}
+.game img{
+  width:58px;
+  height:72px;
+  object-fit:cover;
+  border-radius:7px;
+  background:#24241c;
+}
+.game-info{flex:1;min-width:0}
+.game-info strong{display:block;margin-bottom:5px}
+.game-info small{color:var(--muted);font-size:12px}
+.game-actions{display:flex;gap:7px;flex-wrap:wrap}
+.status{font-size:13px;color:var(--muted);margin-top:12px}
+.hidden{display:none!important}
+.notice{
+  background:#211e13;
+  border:1px solid #554626;
+  color:#e8d49e;
+  padding:12px;
+  border-radius:9px;
+  font-size:12px;
+  line-height:1.5;
+  margin-top:15px;
+}
+.empty{color:var(--muted);text-align:center;padding:25px 5px}
+@media(max-width:600px){
+  .form-grid{grid-template-columns:1fr}
+  .game{align-items:flex-start;flex-wrap:wrap}
+  .game-actions{width:100%;padding-left:71px}
+  .top{padding:16px 4%}
+  .container{margin-top:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+  <div class="logo">DZ <span>BET</span> <small> / ADMIN</small></div>
+  <button id="logoutBtn" class="btn btn-secondary btn-small hidden" onclick="sair()">Sair</button>
+</header>
+
+<section id="loginArea" class="login card">
+  <h1>Área administrativa</h1>
+  <p class="subtitle">Entre com sua conta autorizada.</p>
+
+  <form id="loginForm">
+    <label for="email">E-mail</label>
+    <input id="email" type="email" required autocomplete="username">
+
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" required autocomplete="current-password">
+
+    <button class="btn btn-full" type="submit">Entrar no painel</button>
+  </form>
+  <p id="loginStatus" class="status"></p>
+</section>
+
+<main id="adminArea" class="container hidden">
+  <h1>Painel de controle</h1>
+  <p class="subtitle">Gerencie o catálogo visual de jogos do DZ BET.</p>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="totalJogos">0</strong>
+      <span>Jogos cadastrados</span>
+    </div>
+    <div class="stat">
+      <strong id="totalPopulares">0</strong>
+      <span>Jogos em destaque</span>
+    </div>
+  </div>
+
+  <section class="card" id="formCard">
+    <div class="header-row">
+      <h2 id="formTitle" style="font-size:18px;margin:0">Adicionar jogo</h2>
+      <button class="btn btn-secondary btn-small" onclick="limparFormulario()">Limpar</button>
+    </div>
+
+    <form id="gameForm">
+      <input type="hidden" id="gameId">
+
+      <div class="form-grid">
+        <div>
+          <label for="nome">Nome do jogo</label>
+          <input id="nome" required maxlength="100" placeholder="Ex.: Fortune Tiger">
+        </div>
+        <div>
+          <label for="categoria">Categoria</label>
+          <select id="categoria" required>
+            <option value="Slots">Slots</option>
+            <option value="Cassino">Cassino</option>
+            <option value="Populares">Populares</option>
+            <option value="Outros">Outros</option>
+          </select>
+        </div>
+        <div>
+          <label for="fornecedor">Fornecedor</label>
+          <input id="fornecedor" required maxlength="80" placeholder="Ex.: Demo Games">
+        </div>
+        <div>
+          <label for="tag">Etiqueta</label>
+          <input id="tag" maxlength="40" placeholder="Ex.: NOVO">
+        </div>
+      </div>
+
+      <label for="imagem">URL da imagem</label>
+      <input id="imagem" type="url" placeholder="https://..." required>
+
+      <label class="check">
+        <input type="checkbox" id="destaque">
+        Marcar como jogo em destaque
+      </label>
+
+      <div class="actions">
+        <button type="submit" class="btn" id="saveBtn">Salvar jogo</button>
+        <button type="button" class="btn btn-secondary" onclick="limparFormulario()">Cancelar edição</button>
+      </div>
+      <p id="formStatus" class="status"></p>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="header-row">
+      <h2 style="font-size:18px;margin:0">Catálogo de jogos</h2>
+      <button class="btn btn-secondary btn-small" onclick="carregarJogos()">Atualizar lista</button>
+    </div>
+    <div id="listaJogos" style="margin-top:12px">
+      <p class="empty">Carregando jogos...</p>
+    </div>
+  </section>
+
+  <div class="notice">
+    Este painel gerencia somente o catálogo visual de demonstração. Não realiza apostas, depósitos, saques ou movimentações de dinheiro real.
+  </div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://ygnfcfouwkgwjlptulrf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_WsaT0QZfysb3Zyj-l8M6ZA_jx4CX7WT";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let usuarioAtual = null;
+let jogosCache = [];
+
+const $ = id => document.getElementById(id);
+
+function mostrarStatus(id, mensagem, erro=false){
+  $(id).textContent = mensagem;
+  $(id).style.color = erro ? "#e58b82" : "#a8cfae";
+}
+
+function escapar(valor){
+  return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[caractere]);
+}
+
+async function verificarAdmin(){
+  const {data:{session},error} = await supabase.auth.getSession();
+
+  if(error || !session){
+    mostrarLogin();
+    return;
+  }
+
+  usuarioAtual = session.user;
+
+  const {data,error:adminError} = await supabase
+    .from("administradores")
+    .select("user_id")
+    .eq("user_id",usuarioAtual.id)
+    .maybeSingle();
+
+  if(adminError || !data){
+    await supabase.auth.signOut();
+    usuarioAtual = null;
+    mostrarLogin();
+    mostrarStatus("loginStatus","Esta conta não possui autorização de administrador.",true);
+    return;
+  }
+
+  mostrarPainel();
+}
+
+function mostrarLogin(){
+  $("loginArea").classList.remove("hidden");
+  $("adminArea").classList.add("hidden");
+  $("logoutBtn").classList.add("hidden");
+}
+
+function mostrarPainel(){
+  $("loginArea").classList.add("hidden");
+  $("adminArea").classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
+  carregarJogos();
+}
+
+$("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const email = $("email").value.trim();
+  const senha = $("senha").value;
+
+  mostrarStatus("loginStatus","Verificando acesso...");
+
+  const {data,error} = await supabase.auth.signInWithPassword({
+    email,
+    password:senha
+  });
+
+  if(error){
+    mostrarStatus("loginStatus","Não foi possível entrar. Confira e-mail e senha.",true);
+    return;
+  }
+
+  usuarioAtual = data.user;
+
+  const {data:admin,error:adminError} = await supabase
+    .from("administradores")
+    .select("user_id")
+    .eq("user_id",usuarioAtual.id)
+    .maybeSingle();
+
+  if(adminError || !admin){
+    await supabase.auth.signOut();
+    usuarioAtual = null;
+    mostrarStatus("loginStatus","Conta sem permissão administrativa.",true);
+    return;
+  }
+
+  mostrarPainel();
+});
+
+async function sair(){
+  await supabase.auth.signOut();
+  usuarioAtual = null;
+  jogosCache = [];
+  limparFormulario();
+  mostrarLogin();
+}
+
+async function carregarJogos(){
+  $("listaJogos").innerHTML = '<p class="empty">Carregando jogos...</p>';
+
+  const {data,error} = await supabase
+    .from("jogos")
+    .select("*")
+    .order("id",{ascending:false});
+
+  if(error){
+    $("listaJogos").innerHTML =
+      '<p class="empty">Erro ao carregar. Confira a tabela e as permissões do Supabase.</p>';
+    return;
+  }
+
+  jogosCache = data || [];
+  $("totalJogos").textContent = jogosCache.length;
+  $("totalPopulares").textContent =
+    jogosCache.filter(j=>j.destaque === true || j.tag === "POPULAR").length;
+
+  if(!jogosCache.length){
+    $("listaJogos").innerHTML = '<p class="empty">Nenhum jogo cadastrado ainda.</p>';
+    return;
+  }
+
+  $("listaJogos").innerHTML = jogosCache.map(jogo=>`
+    <div class="game">
+      <img src="${escapar(jogo.imagem)}" alt=""
+        onerror="this.style.visibility='hidden'">
+      <div class="game-info">
+        <strong>${escapar(jogo.nome)}</strong>
+        <small>${escapar(jogo.categoria)} · ${escapar(jogo.fornecedor)}</small>
+        ${jogo.destaque ? '<small style="color:#d8b45a"> · DESTAQUE</small>' : ''}
+      </div>
+      <div class="game-actions">
+        <button class="btn btn-secondary btn-small" onclick="editarJogo(${Number(jogo.id)})">Editar</button>
+        <button class="btn btn-danger btn-small" onclick="excluirJogo(${Number(jogo.id)})">Excluir</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+$("gameForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  if(!usuarioAtual){
+    mostrarStatus("formStatus","Faça login novamente.",true);
+    return;
+  }
+
+  const id = $("gameId").value;
+
+  const jogo = {
+    nome:$("nome").value.trim(),
+    categoria:$("categoria").value,
+    fornecedor:$("fornecedor").value.trim(),
+    tag:$("tag").value.trim(),
+    imagem:$("imagem").value.trim(),
+    destaque:$("destaque").checked,
+    atualizado_em:new Date().toISOString()
+  };
+
+  if(!jogo.nome || !jogo.fornecedor || !jogo.imagem){
+    mostrarStatus("formStatus","Preencha todos os campos obrigatórios.",true);
+    return;
+  }
+
+  $("saveBtn").disabled = true;
+  $("saveBtn").textContent = "Salvando...";
+  mostrarStatus("formStatus","Salvando no Supabase...");
+
+  let resultado;
+
+  if(id){
+    resultado = await supabase
+      .from("jogos")
+      .update(jogo)
+      .eq("id",Number(id));
+  }else{
+    resultado = await supabase
+      .from("jogos")
+      .insert(jogo);
+  }
+
+  $("saveBtn").disabled = false;
+  $("saveBtn").textContent = "Salvar jogo";
+
+  if(resultado.error){
+    mostrarStatus("formStatus","Erro ao salvar: "+resultado.error.message,true);
+    return;
+  }
+
+  limparFormulario();
+  mostrarStatus("formStatus","Jogo salvo com sucesso!");
+  carregarJogos();
+});
+
+function editarJogo(id){
+  const jogo = jogosCache.find(j=>Number(j.id)===Number(id));
+  if(!jogo) return;
+
+  $("gameId").value = jogo.id;
+  $("nome").value = jogo.nome || "";
+  $("categoria").value = jogo.categoria || "Slots";
+  $("fornecedor").value = jogo.fornecedor || "";
+  $("tag").value = jogo.tag || "";
+  $("imagem").value = jogo.imagem || "";
+  $("destaque").checked = jogo.destaque === true;
+  $("formTitle").textContent = "Editar jogo";
+  $("saveBtn").textContent = "Atualizar jogo";
+
+  $("formCard").scrollIntoView({behavior:"smooth"});
+}
+
+async function excluirJogo(id){
+  const jogo = jogosCache.find(j=>Number(j.id)===Number(id));
+  if(!jogo) return;
+
+  if(!confirm("Deseja excluir o jogo "+jogo.nome+"?")) return;
+
+  const {error} = await supabase
+    .from("jogos")
+    .delete()
+    .eq("id",Number(id));
+
+  if(error){
+    alert("Não foi possível excluir: "+error.message);
+    return;
+  }
+
+  if(Number($("gameId").value)===Number(id)){
+    limparFormulario();
+  }
+
+  carregarJogos();
+}
+
+function limparFormulario(){
+  $("gameForm").reset();
+  $("gameId").value = "";
+  $("formTitle").textContent = "Adicionar jogo";
+  $("saveBtn").textContent = "Salvar jogo";
+}
+
+supabase.auth.onAuthStateChange((event,session)=>{
+  if(event === "SIGNED_OUT"){
+    usuarioAtual = null;
+    mostrarLogin();
+  }
+});
+
+verificarAdmin();
+</script>
+</body>
+</html>
