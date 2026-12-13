@@ -21,26 +21,14 @@ body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-ser
 button,input,select{font-family:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
-
-/* CABEÇALHO */
-.header{
- height:76px;display:flex;align-items:center;justify-content:space-between;
- gap:15px;padding:0 22px;background:linear-gradient(180deg,#11120b,#080906);
- border-bottom:1px solid var(--gold3);position:sticky;top:0;z-index:50;
- box-shadow:0 5px 25px #000b;
-}
-.menu-button{
- width:42px;height:42px;border:0;background:transparent;
- display:flex;flex-direction:column;justify-content:center;gap:6px;
- flex-shrink:0;
-}
+.header{height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:0 22px;background:linear-gradient(180deg,#11120b,#080906);border-bottom:1px solid var(--gold3);position:sticky;top:0;z-index:50;box-shadow:0 5px 25px #000b}
+.menu-button{width:42px;height:42px;border:0;background:transparent;display:flex;flex-direction:column;justify-content:center;gap:6px;flex-shrink:0}
 .menu-button span{width:29px;height:4px;border-radius:5px;background:var(--gold)}
 .logo{font-size:34px;font-weight:1000;letter-spacing:-2px;white-space:nowrap;color:#fff}
 .logo span{color:var(--gold)}
 .logo small{color:var(--gold2);font-size:13px;vertical-align:top}
 .header-right{display:flex;align-items:center;gap:10px}
-.balance{display:flex;align-items:center;gap:5px;padding:5px 2px;border:0;border-radius:0;background:transparent;min-width:auto;justify-content:center}
-.balance-icon{display:none}
+.balance{display:flex;align-items:center;gap:5px;padding:5px 2px;border:0;background:transparent;min-width:auto;justify-content:center}
 .balance-info small{display:block;font-size:8px;color:var(--muted);letter-spacing:1px}
 .balance-info strong{display:block;font-size:15px;color:var(--gold2);margin-top:2px}
 .deposit-button,.account-button,.withdraw-button{border-radius:20px;padding:10px 13px;font-size:10px;font-weight:1000;white-space:nowrap}
@@ -48,8 +36,6 @@ a{text-decoration:none;color:inherit}
 .withdraw-button{border:1px solid var(--gold);background:#17140b;color:var(--gold2)}
 .account-button{background:transparent;color:var(--gold2);border:1px solid #65501f}
 .account-button.logged{background:#28200c;border-color:var(--gold)}
-
-/* MENU */
 .menu-overlay{display:none;position:fixed;inset:0;background:#000b;z-index:80}
 .menu-overlay.show{display:block}
 .side-menu{width:280px;max-width:85%;height:100%;background:#10110b;border-right:1px solid var(--gold3);padding:22px 16px}
@@ -59,55 +45,35 @@ a{text-decoration:none;color:inherit}
 .menu-label{color:var(--gold3);font-size:10px;letter-spacing:2px;font-weight:bold;margin:23px 8px 10px}
 .menu-link{display:block;padding:13px 12px;border-radius:7px;color:#ddd2b9;font-size:13px;margin-bottom:5px}
 .menu-link:hover{background:#292113;color:var(--gold2)}
-
-/* CONTEÚDO */
 .main{max-width:1500px;margin:auto;padding:17px 20px}
-
-/* BANNER */
-.hero{
- height:350px;border:1px solid var(--gold);border-radius:17px;overflow:hidden;
- position:relative;display:flex;align-items:center;padding:35px;
- background:linear-gradient(90deg,#080906 0%,#080906e8 30%,#08090635 75%,#08090620),
- url("https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=1600") center/cover;
- box-shadow:0 10px 35px #0009;
-}
+.hero{height:350px;border:1px solid var(--gold);border-radius:17px;overflow:hidden;position:relative;display:flex;align-items:center;padding:35px;background:linear-gradient(90deg,#080906 0%,#080906e8 30%,#08090635 75%,#08090620),url("https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=1600") center/cover;box-shadow:0 10px 35px #0009}
 .hero-content{position:relative;z-index:2;max-width:520px}
 .hero-label{color:var(--gold2);font-size:11px;font-weight:bold;letter-spacing:3px}
 .hero h1{font-size:clamp(38px,5vw,65px);line-height:.98;margin:15px 0;letter-spacing:-2px}
 .hero h1 span{color:var(--gold)}
 .hero p{max-width:390px;color:#e0d5bd;font-size:13px;line-height:1.7}
 .hero-button{margin-top:22px;padding:14px 28px;border:0;border-radius:30px;background:linear-gradient(135deg,#ffe16b,#dca000);color:#1b1300;font-weight:1000;font-size:12px}
-
-/* ESTATÍSTICAS */
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:18px}
 .stat{background:linear-gradient(120deg,#191a13,#10110c);border:1px solid #40351e;border-radius:13px;padding:17px 20px}
 .stat-top{display:flex;justify-content:space-between;align-items:center}
 .stat strong{font-size:25px;color:var(--gold)}
 .stat small{background:var(--gold);color:#1c1400;padding:5px 10px;border-radius:20px;font-size:9px;font-weight:1000}
 .stat p{margin-top:7px;font-size:12px;color:#d5cbb8}
-
-/* CATEGORIAS */
 .categories{display:flex;gap:14px;overflow-x:auto;padding:20px 2px 12px;scrollbar-width:none}
 .categories::-webkit-scrollbar{display:none}
 .category{flex:1;min-width:100px;text-align:center;cursor:pointer;color:#e4dcc9}
 .category-icon{width:75px;height:75px;border:2px solid #77591b;border-radius:50%;margin:0 auto 9px;display:flex;align-items:center;justify-content:center;font-size:31px;color:var(--gold);background:radial-gradient(circle,#33250d,#11110c 75%)}
 .category:hover .category-icon,.category.active .category-icon{border-color:var(--gold2);background:radial-gradient(circle,#63440d,#15120a 75%)}
 .category span{font-size:11px;font-weight:bold;white-space:nowrap}
-
-/* BUSCA */
 .tools{display:flex;gap:12px;align-items:center;margin:8px 0 28px}
 .provider-select{flex:1;min-width:0;height:52px;border:2px solid var(--gold3);border-radius:30px;background:#11120d;color:var(--gold2);font-size:13px;font-weight:bold;text-align:center;outline:none;padding:0 15px}
 .search-button{width:52px;height:52px;flex-shrink:0;border:2px solid var(--gold);border-radius:50%;background:linear-gradient(145deg,#30240c,#11110b);color:var(--gold);font-size:22px}
 .search-box{display:none;width:100%;margin-bottom:20px;padding:14px;border:1px solid var(--gold3);border-radius:8px;background:#15150f;color:white;outline:none}
 .search-box.show{display:block}
-
-/* TÍTULOS */
 .section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:24px 0 15px}
 .section-title h2{font-size:20px;display:flex;align-items:center;gap:10px}
 .section-title h2:before{content:"";display:block;width:5px;height:28px;background:var(--gold);border-radius:5px}
 .section-title button{border:1px solid var(--gold3);border-radius:25px;padding:10px 15px;background:#11110b;color:var(--gold2);font-size:10px;font-weight:bold}
-
-/* JOGOS */
 .games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .game{min-width:0;overflow:hidden;border:1px solid #40351e;border-radius:12px;background:linear-gradient(160deg,#191a13,#0e0f0a);transition:.25s}
 .game:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 10px 25px #0009}
@@ -120,30 +86,22 @@ a{text-decoration:none;color:inherit}
 .game-info p{margin-top:5px;font-size:10px;color:var(--muted)}
 .game-info button{width:100%;margin-top:11px;padding:11px 5px;border:0;border-radius:25px;background:linear-gradient(135deg,#ffe16b,#dca000);color:#1b1300;font-weight:1000;font-size:10px}
 .empty-state{display:none;padding:35px 10px;text-align:center;border:1px dashed var(--gold3);border-radius:8px;color:var(--muted);font-size:13px}
-
-/* DESTAQUE */
 .feature{margin-top:30px;min-height:145px;padding:25px;border:1px solid var(--gold);border-radius:13px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:radial-gradient(circle at 90% 30%,#8b611d55,transparent 35%),linear-gradient(110deg,#30220b,#11110b 65%,#34240c)}
 .feature h2{color:var(--gold2);font-size:25px}
 .feature p{color:#d0c2a3;font-size:12px;margin-top:8px;line-height:1.7;max-width:480px}
 .feature-icon{font-size:65px;color:var(--gold)}
 .disclaimer{margin:23px 0;color:#a69b83;font-size:10px;line-height:1.8;text-align:center}
-
-/* COMPARTILHAR */
 .share-section{display:flex;justify-content:center;margin:18px 0 25px}
 .share-button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;padding:15px 22px;border:1px solid var(--gold);border-radius:30px;background:linear-gradient(135deg,#29200d,#11110b);color:var(--gold2);font-size:11px;font-weight:1000;letter-spacing:1px}
 .share-button span{font-size:19px}
 footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:#8e846f;font-size:10px}
 footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
-
-/* MODAIS */
 .modal{display:none;position:fixed;inset:0;z-index:100;background:#000d;align-items:center;justify-content:center;padding:18px}
 .modal.show{display:flex}
 .modal-box{width:100%;max-width:380px;padding:25px;border:1px solid var(--gold);border-radius:14px;background:#13130d;text-align:center;box-shadow:0 20px 70px #000}
 .modal-box h2{color:var(--gold2);font-size:21px;margin-bottom:12px}
 .modal-box p{color:#c5b99f;font-size:12px;line-height:1.7}
 .modal-box button{margin-top:20px;padding:12px 25px;border:0;border-radius:25px;background:var(--gold);color:#171006;font-weight:bold}
-
-/* DESBLOQUEIO */
 .unlock-modal{display:none;position:fixed;inset:0;z-index:110;background:#000e;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
 .unlock-modal.show{display:flex}
 .unlock-box{width:100%;max-width:390px;padding:28px 24px;border:1px solid var(--gold);border-radius:16px;background:linear-gradient(160deg,#1b190f,#0d0e09 75%);box-shadow:0 20px 80px #000;text-align:center}
@@ -157,8 +115,6 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
 .unlock-button{width:100%;padding:15px;border:0;border-radius:25px;background:linear-gradient(135deg,#ffe16b,#dca000);color:#1b1300;font-weight:1000;font-size:11px}
 .unlock-close{width:100%;margin-top:12px;padding:12px;border:1px solid #65501f;border-radius:25px;background:transparent;color:#d9cba9;font-weight:bold;font-size:11px}
 .unlock-notice{font-size:9px;color:#8f856f;line-height:1.6;margin-top:17px}
-
-/* CONTA */
 .account-modal{display:none;position:fixed;inset:0;z-index:120;background:#000e;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
 .account-modal.show{display:flex}
 .account-box{width:100%;max-width:410px;background:#11120c;border:1px solid var(--gold);border-radius:15px;padding:25px;box-shadow:0 20px 70px #000;position:relative}
@@ -181,8 +137,6 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
 .account-user h3{font-size:19px;color:var(--gold2);margin-bottom:7px}
 .account-user p{font-size:12px;color:#bdb29a;overflow-wrap:anywhere}
 .logout-button{width:100%;margin-top:22px;padding:13px;border:1px solid #76501d;border-radius:25px;background:#24170c;color:#ffcf9c;font-weight:bold}
-
-/* MODAL DE SAQUE DEMONSTRATIVO */
 .withdraw-modal{display:none;position:fixed;inset:0;z-index:130;background:#000e;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
 .withdraw-modal.show{display:flex}
 .withdraw-box{width:100%;max-width:420px;padding:25px 22px;border:1px solid var(--gold);border-radius:15px;background:linear-gradient(160deg,#1b190f,#0d0e09);box-shadow:0 20px 70px #000}
@@ -201,16 +155,8 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
 .pix-registration h3{font-size:16px;color:var(--gold2);margin-bottom:8px}
 .pix-registration p{font-size:11px;color:#bdb29a;line-height:1.6;margin-bottom:12px}
 .withdraw-notice{font-size:9px;color:#8f856f;line-height:1.6;margin-top:16px;text-align:center}
-
-/* NAVEGAÇÃO MOBILE */
 .mobile-nav{display:none}
-
-/* RESPONSIVO */
-@media(max-width:900px){
- .hero{height:300px}
- .main{padding:14px}
- .games{gap:11px}
-}
+@media(max-width:900px){.hero{height:300px}.main{padding:14px}.games{gap:11px}}
 @media(max-width:600px){
  body{padding-bottom:75px}
  .header{height:67px;padding:0 7px;gap:4px}
@@ -266,9 +212,7 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
  .unlock-box{padding:25px 19px}
  .withdraw-box{padding:22px 17px}
 }
-@media(min-width:601px){
- .account-button .mobile-label{display:none}
-}
+@media(min-width:601px){.account-button .mobile-label{display:none}}
 @media(max-width:360px){
  .logo{font-size:18px}
  .header{padding:0 4px;gap:2px}
@@ -281,25 +225,14 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
 }
 </style>
 </head>
-
 <body>
 
 <header class="header">
- <button class="menu-button" onclick="abrirMenu()" aria-label="Abrir menu">
-  <span></span><span></span><span></span>
- </button>
+ <button class="menu-button" onclick="abrirMenu()" aria-label="Abrir menu"><span></span><span></span><span></span></button>
  <div class="logo">DZ<span>BET</span><small>♛</small></div>
  <div class="header-right">
-  <div class="balance">
-   <div class="balance-info">
-    <small>SALDO</small>
-    <strong>R$ 0,00</strong>
-   </div>
-  </div>
-  <button class="account-button" id="account-button" onclick="abrirConta()">
-   <span class="desktop-label">MINHA CONTA</span>
-   <span class="mobile-label">CONTA</span>
-  </button>
+  <div class="balance"><div class="balance-info"><small>SALDO DEMONSTRATIVO</small><strong>R$ 0,00</strong></div></div>
+  <button class="account-button" id="account-button" onclick="abrirConta()"><span class="desktop-label">MINHA CONTA</span><span class="mobile-label">CONTA</span></button>
   <button class="deposit-button" onclick="abrirDeposito()">DEPOSITAR</button>
   <button class="withdraw-button" onclick="abrirSaque()">SACAR</button>
  </div>
@@ -307,10 +240,7 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
 
 <div class="menu-overlay" id="menu-overlay" onclick="fecharMenu(event)">
  <aside class="side-menu">
-  <div class="side-menu-top">
-   <strong>DZ BET ♛</strong>
-   <button onclick="fecharMenu()">×</button>
-  </div>
+  <div class="side-menu-top"><strong>DZ BET ♛</strong><button onclick="fecharMenu()">×</button></div>
   <div class="menu-label">MENU PRINCIPAL</div>
   <a class="menu-link" href="#inicio" onclick="fecharMenu()">⌂ &nbsp; Início</a>
   <a class="menu-link" href="#categorias" onclick="fecharMenu()">▦ &nbsp; Categorias</a>
@@ -333,14 +263,8 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
  </section>
 
  <section class="stats">
-  <div class="stat">
-   <div class="stat-top"><strong>23.894.358 R$</strong><small>7D</small></div>
-   <p>Exemplo demonstrativo de movimentação</p>
-  </div>
-  <div class="stat">
-   <div class="stat-top"><strong>62.602</strong><small>DEMO</small></div>
-   <p>Indicador ilustrativo de usuários</p>
-  </div>
+  <div class="stat"><div class="stat-top"><strong>23.894.358 R$</strong><small>7D</small></div><p>Exemplo demonstrativo de movimentação</p></div>
+  <div class="stat"><div class="stat-top"><strong>62.602</strong><small>DEMO</small></div><p>Indicador ilustrativo de usuários</p></div>
  </section>
 
  <section id="categorias">
@@ -365,69 +289,39 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
   </select>
   <button class="search-button" onclick="alternarBusca()" aria-label="Pesquisar">⌕</button>
  </div>
-
  <input class="search-box" id="game-search" placeholder="Pesquisar jogos demonstrativos..." oninput="renderizarJogos()">
 
  <section id="jogos">
-  <div class="section-title">
-   <h2>♛ &nbsp; SELEÇÃO DA DZ BET</h2>
-   <button onclick="mostrarTodos()">MOSTRAR MAIS →</button>
-  </div>
+  <div class="section-title"><h2>♛ &nbsp; SELEÇÃO DA DZ BET</h2><button onclick="mostrarTodos()">MOSTRAR MAIS →</button></div>
   <div class="games" id="games-container"></div>
   <div class="empty-state" id="empty-state">Nenhum título encontrado nesta categoria.</div>
  </section>
 
  <section class="feature" id="destaque">
-  <div>
-   <h2>DZ BET PREMIUM ♛</h2>
-   <p>Uma plataforma demonstrativa com identidade visual exclusiva, catálogo organizado e uma experiência digital diferenciada.</p>
-  </div>
+  <div><h2>DZ BET PREMIUM ♛</h2><p>Uma plataforma demonstrativa com identidade visual exclusiva, catálogo organizado e uma experiência digital diferenciada.</p></div>
   <div class="feature-icon">🏆</div>
  </section>
 
- <p class="disclaimer">
-  DZ BET — PROJETO DEMONSTRATIVO. O saldo, os indicadores e os jogos são ilustrativos.
-  Não há apostas, depósitos, saques, prêmios ou movimentação de dinheiro real.
- </p>
+ <p class="disclaimer">DZ BET — PROJETO DEMONSTRATIVO. O saldo, os indicadores e os jogos são ilustrativos. Não há apostas, depósitos, saques, prêmios ou movimentação de dinheiro real.</p>
 
- <div class="share-section">
-  <button class="share-button" onclick="compartilharLink()">
-   <span>↗</span> COMPARTILHAR LINK DA DZ BET
-  </button>
- </div>
+ <div class="share-section"><button class="share-button" onclick="compartilharLink()"><span>↗</span> COMPARTILHAR LINK DA DZ BET</button></div>
 </main>
 
 <nav class="mobile-nav">
- <a href="#inicio"><b>⌂</b>Início</a>
- <a href="#categorias"><b>▦</b>Categorias</a>
- <a href="#jogos"><b>🎮</b>Jogos</a>
- <a href="#destaque"><b>♛</b>Destaques</a>
- <button onclick="abrirConta()"><b>♙</b>Conta</button>
+ <a href="#inicio"><b>⌂</b>Início</a><a href="#categorias"><b>▦</b>Categorias</a><a href="#jogos"><b>🎮</b>Jogos</a><a href="#destaque"><b>♛</b>Destaques</a><button onclick="abrirConta()"><b>♙</b>Conta</button>
 </nav>
 
-<footer id="suporte">
- <strong>DZ BET ♛</strong><br><br>
- Plataforma visual demonstrativa · © 2026
-</footer>
+<footer id="suporte"><strong>DZ BET ♛</strong><br><br>Plataforma visual demonstrativa · © 2026</footer>
 
-<!-- MODAL GERAL -->
 <div class="modal" id="demo-modal" onclick="fecharModal(event)">
- <div class="modal-box">
-  <h2 id="modal-title">DZ BET · DEMONSTRAÇÃO</h2>
-  <p id="modal-text">Esta função faz parte de uma demonstração visual. Não são realizadas transações financeiras.</p>
-  <button onclick="fecharModal()">ENTENDI</button>
- </div>
+ <div class="modal-box"><h2 id="modal-title">DZ BET · DEMONSTRAÇÃO</h2><p id="modal-text">Esta função faz parte de uma demonstração visual.</p><button onclick="fecharModal()">ENTENDI</button></div>
 </div>
 
-<!-- MODAL DE DESBLOQUEIO -->
 <div class="unlock-modal" id="unlock-modal" onclick="fecharDesbloqueioFora(event)">
  <div class="unlock-box">
-  <div class="unlock-symbol">♛</div>
-  <div class="unlock-label">DZ BET · ACESSO DEMONSTRATIVO</div>
-  <h2>JOGO BLOQUEADO</h2>
-  <p class="unlock-game-name" id="unlock-game-name">Nome do jogo</p>
-  <div class="unlock-price">R$ 20,00</div>
-  <div class="unlock-caption">VALOR ILUSTRATIVO DE DESBLOQUEIO</div>
+  <div class="unlock-symbol">♛</div><div class="unlock-label">DZ BET · ACESSO DEMONSTRATIVO</div>
+  <h2>JOGO BLOQUEADO</h2><p class="unlock-game-name" id="unlock-game-name">Nome do jogo</p>
+  <div class="unlock-price">R$ 20,00</div><div class="unlock-caption">VALOR ILUSTRATIVO DE DESBLOQUEIO</div>
   <p class="unlock-description">Este jogo está bloqueado nesta demonstração. O valor exibido é fictício e serve apenas para apresentar o visual da plataforma.</p>
   <button class="unlock-button" onclick="confirmarDesbloqueioDemo()">DESBLOQUEAR · DEMONSTRAÇÃO</button>
   <button class="unlock-close" onclick="fecharDesbloqueio()">VOLTAR AOS JOGOS</button>
@@ -435,100 +329,51 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
  </div>
 </div>
 
-<!-- MODAL DE CONTA -->
 <div class="account-modal" id="account-modal" onclick="fecharContaFora(event)">
  <div class="account-box">
-  <div class="account-top">
-   <h2>DZ BET ♛</h2>
-   <button class="account-close" onclick="fecharConta()">×</button>
-  </div>
-
+  <div class="account-top"><h2>DZ BET ♛</h2><button class="account-close" onclick="fecharConta()">×</button></div>
   <div id="account-auth">
    <p class="account-description">Entre na sua conta ou crie seu cadastro para acessar sua área pessoal demonstrativa.</p>
-   <div class="account-tabs">
-    <button id="tab-login" class="active" onclick="mostrarFormulario('login')">ENTRAR</button>
-    <button id="tab-register" onclick="mostrarFormulario('register')">CRIAR CONTA</button>
-   </div>
-
+   <div class="account-tabs"><button id="tab-login" class="active" onclick="mostrarFormulario('login')">ENTRAR</button><button id="tab-register" onclick="mostrarFormulario('register')">CRIAR CONTA</button></div>
    <form id="login-form" class="account-form active">
-    <label for="login-email">E-MAIL</label>
-    <input id="login-email" type="email" placeholder="Seu e-mail" autocomplete="email" required>
-    <label for="login-password">SENHA</label>
-    <input id="login-password" type="password" placeholder="Sua senha" autocomplete="current-password" required minlength="6">
+    <label for="login-email">E-MAIL</label><input id="login-email" type="email" placeholder="Seu e-mail" autocomplete="email" required>
+    <label for="login-password">SENHA</label><input id="login-password" type="password" placeholder="Sua senha" autocomplete="current-password" required minlength="6">
     <button class="account-submit" id="login-submit" type="submit">ENTRAR NA CONTA</button>
    </form>
-
    <form id="register-form" class="account-form">
-    <label for="register-name">NOME</label>
-    <input id="register-name" type="text" placeholder="Seu nome" autocomplete="name" required maxlength="80">
-    <label for="register-email">E-MAIL</label>
-    <input id="register-email" type="email" placeholder="Seu e-mail" autocomplete="email" required>
-    <label for="register-password">CRIAR SENHA</label>
-    <input id="register-password" type="password" placeholder="Mínimo de 6 caracteres" autocomplete="new-password" required minlength="6">
+    <label for="register-name">NOME</label><input id="register-name" type="text" placeholder="Seu nome" autocomplete="name" required maxlength="80">
+    <label for="register-email">E-MAIL</label><input id="register-email" type="email" placeholder="Seu e-mail" autocomplete="email" required>
+    <label for="register-password">CRIAR SENHA</label><input id="register-password" type="password" placeholder="Mínimo de 6 caracteres" autocomplete="new-password" required minlength="6">
     <button class="account-submit" id="register-submit" type="submit">CRIAR MINHA CONTA</button>
    </form>
    <div class="account-message" id="account-message" role="status"></div>
   </div>
-
   <div id="account-profile" style="display:none">
-   <div class="account-user">
-    <div class="account-avatar">♙</div>
-    <h3 id="profile-name">Usuário</h3>
-    <p id="profile-email"></p>
-    <p style="margin-top:13px;color:#d7bd75">Conta demonstrativa conectada</p>
-   </div>
-   <button class="logout-button" id="logout-button" onclick="sairDaConta()">SAIR DA CONTA</button>
-   <div class="account-message" id="profile-message"></div>
+   <div class="account-user"><div class="account-avatar">♙</div><h3 id="profile-name">Usuário</h3><p id="profile-email"></p><p style="margin-top:13px;color:#d7bd75">Conta demonstrativa conectada</p></div>
+   <button class="logout-button" id="logout-button" onclick="sairDaConta()">SAIR DA CONTA</button><div class="account-message" id="profile-message"></div>
   </div>
  </div>
 </div>
 
-<!-- MODAL DE SAQUE DEMONSTRATIVO -->
 <div class="withdraw-modal" id="withdraw-modal" onclick="fecharSaqueFora(event)">
  <div class="withdraw-box">
-  <div class="withdraw-top">
-   <h2>SACAR · DZ BET</h2>
-   <button class="withdraw-close" onclick="fecharSaque()">×</button>
-  </div>
-
-  <p class="withdraw-description">
-   Informe um valor a partir de R$ 10,00 para visualizar a etapa demonstrativa de cadastro da conta PIX.
-  </p>
-
+  <div class="withdraw-top"><h2>SACAR · DZ BET</h2><button class="withdraw-close" onclick="fecharSaque()">×</button></div>
+  <p class="withdraw-description">Informe um valor a partir de R$ 10,00 para visualizar a etapa demonstrativa de cadastro da conta PIX.</p>
   <div id="withdraw-step-amount">
-   <label for="withdraw-amount">VALOR DO SAQUE (R$)</label>
-   <input id="withdraw-amount" type="number" min="10" step="0.01" inputmode="decimal" placeholder="Mínimo R$ 10,00">
-   <button class="withdraw-action" type="button" onclick="continuarSaque()">CONTINUAR</button>
-   <div class="withdraw-message" id="withdraw-amount-message" role="status"></div>
+   <label for="withdraw-amount">VALOR DO SAQUE (R$)</label><input id="withdraw-amount" type="number" min="10" step="0.01" inputmode="decimal" placeholder="Mínimo R$ 10,00">
+   <button class="withdraw-action" type="button" onclick="continuarSaque()">CONTINUAR</button><div class="withdraw-message" id="withdraw-amount-message" role="status"></div>
   </div>
-
   <div class="pix-registration" id="pix-registration">
-   <h3>CADASTRAR CONTA PIX</h3>
-   <p>Preencha os campos abaixo para visualizar o cadastro demonstrativo. Não utilize dados bancários verdadeiros nesta versão.</p>
-
+   <h3>CADASTRAR CONTA PIX</h3><p>Preencha os campos abaixo para visualizar o cadastro demonstrativo. Não utilize dados bancários verdadeiros nesta versão.</p>
    <form id="pix-form">
-    <label for="pix-fullname">NOME COMPLETO</label>
-    <input id="pix-fullname" type="text" placeholder="Digite seu nome completo" maxlength="100" required>
-
-    <label for="pix-type">TIPO DE CHAVE PIX</label>
-    <select id="pix-type" required>
-     <option value="">Selecione o tipo de chave</option>
-     <option value="E-mail">E-mail</option>
-     <option value="CPF">CPF</option>
-     <option value="Telefone">Número de telefone</option>
-    </select>
-
-    <label for="pix-key">CHAVE PIX</label>
-    <input id="pix-key" type="text" placeholder="Digite uma chave fictícia" maxlength="120" required>
-
+    <label for="pix-fullname">NOME COMPLETO</label><input id="pix-fullname" type="text" placeholder="Digite seu nome completo" maxlength="100" required>
+    <label for="pix-type">TIPO DE CHAVE PIX</label><select id="pix-type" required><option value="">Selecione o tipo de chave</option><option value="E-mail">E-mail</option><option value="CPF">CPF</option><option value="Telefone">Número de telefone</option></select>
+    <label for="pix-key">CHAVE PIX</label><input id="pix-key" type="text" placeholder="Digite uma chave fictícia" maxlength="120" required>
     <button class="withdraw-action" type="submit">SALVAR CADASTRO DEMONSTRATIVO</button>
    </form>
    <div class="withdraw-message" id="pix-message" role="status"></div>
   </div>
-
-  <p class="withdraw-notice">
-   Demonstração visual: nenhum saque será solicitado ou processado. Os dados digitados não são salvos nem enviados.
-  </p>
+  <p class="withdraw-notice">Demonstração visual: nenhum saque será solicitado ou processado. Os dados digitados não são salvos nem enviados.</p>
   <button class="withdraw-secondary" onclick="fecharSaque()">FECHAR</button>
  </div>
 </div>
@@ -536,45 +381,93 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
 <script>
 "use strict";
 
-const SUPABASE_URL = "https://ygnfcfouwkgwjlptulrf.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_WsaT0QZfysb3Zyj-l8M6ZA_jx4CX7WT";
+const SUPABASE_URL="https://ygnfcfouwkgwjlptulrf.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_WsaT0QZfysb3Zyj-l8M6ZA_jx4CX7WT";
+const supabaseClient=window.supabase?.createClient
+ ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)
+ : null;
 
-let supabaseClient = null;
-let usuarioAtual = null;
-
-if(window.supabase && window.supabase.createClient){
- supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-}
-
-/* CATÁLOGO DEMONSTRATIVO INICIAL */
-const jogosIniciais=[
- {id:1,nome:"4 Pots Riches",categoria:"Slots",fornecedor:"Playson",tag:"POPULAR",imagem:"https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=600",destaque:true},
- {id:2,nome:"3 Lucky Rainbows",categoria:"Premium",fornecedor:"Spinplay",tag:"EXCLUSIVO",imagem:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600",destaque:false},
- {id:3,nome:"Gates of Olympus",categoria:"Slots",fornecedor:"Pragmatic",tag:"DESTAQUE",imagem:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600",destaque:true},
- {id:4,nome:"Royal Cards",categoria:"Cartas",fornecedor:"DZ BET",tag:"",imagem:"https://images.unsplash.com/photo-1603481546238-487240415921?w=600",destaque:false},
- {id:5,nome:"Diamond World",categoria:"Premium",fornecedor:"DZ BET",tag:"NOVO",imagem:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600",destaque:false},
- {id:6,nome:"Fire Spin",categoria:"Roleta",fornecedor:"Pragmatic",tag:"",imagem:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600",destaque:false},
- {id:7,nome:"Golden Crown",categoria:"Slots",fornecedor:"Playson",tag:"POPULAR",imagem:"https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=600",destaque:true},
- {id:8,nome:"Royal Spin",categoria:"Roleta",fornecedor:"Spinplay",tag:"",imagem:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600",destaque:false},
- {id:9,nome:"Star World",categoria:"Premium",fornecedor:"DZ BET",tag:"NOVO",imagem:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600",destaque:false}
-];
-
+let usuarioAtual=null;
 let jogos=[];
 let categoriaAtual="Todos";
-let catalogoCarregadoDoBanco=false;
+let canalCatalogo=null;
+let carregandoCatalogo=false;
 
-/* CARREGAR JOGOS DO SUPABASE */
-async function carregarJogos(){
+const jogosIniciais=[
+ {id:"demo-1",nome:"4 Pots Riches",categoria:"Slots",fornecedor:"Playson",tag:"POPULAR",imagem:"https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=600",destaque:true},
+ {id:"demo-2",nome:"3 Lucky Rainbows",categoria:"Premium",fornecedor:"Spinplay",tag:"EXCLUSIVO",imagem:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600",destaque:false},
+ {id:"demo-3",nome:"Gates of Olympus",categoria:"Slots",fornecedor:"Pragmatic",tag:"DESTAQUE",imagem:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600",destaque:true},
+ {id:"demo-4",nome:"Royal Cards",categoria:"Cartas",fornecedor:"DZ BET",tag:"",imagem:"https://images.unsplash.com/photo-1603481546238-487240415921?w=600",destaque:false},
+ {id:"demo-5",nome:"Diamond World",categoria:"Premium",fornecedor:"DZ BET",tag:"NOVO",imagem:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600",destaque:false},
+ {id:"demo-6",nome:"Fire Spin",categoria:"Roleta",fornecedor:"Pragmatic",tag:"",imagem:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600",destaque:false},
+ {id:"demo-7",nome:"Golden Crown",categoria:"Slots",fornecedor:"Playson",tag:"POPULAR",imagem:"https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=600",destaque:true},
+ {id:"demo-8",nome:"Royal Spin",categoria:"Roleta",fornecedor:"Spinplay",tag:"",imagem:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600",destaque:false},
+ {id:"demo-9",nome:"Star World",categoria:"Premium",fornecedor:"DZ BET",tag:"NOVO",imagem:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600",destaque:false}
+];
+
+function renderizarJogos(){
  const container=document.getElementById("games-container");
- container.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:25px;color:#aaa18d;font-size:12px">Carregando catálogo...</div>';
+ const busca=document.getElementById("game-search").value.toLowerCase().trim();
+ const fornecedor=document.getElementById("provider-select").value;
+ container.replaceChildren();
 
- if(!supabaseClient){
-  jogos=jogosIniciais.map(j=>({...j}));
-  renderizarJogos();
-  return;
- }
+ const filtrados=jogos.filter(jogo=>{
+  const popular=jogo.destaque===true||String(jogo.tag||"").toUpperCase()==="POPULAR";
+  const categoriaOk=categoriaAtual==="Todos"||
+   jogo.categoria===categoriaAtual||
+   (categoriaAtual==="Populares"&&popular);
+  const buscaOk=(jogo.nome||"").toLowerCase().includes(busca);
+  const fornecedorOk=fornecedor==="Todos"||jogo.fornecedor===fornecedor;
+  return categoriaOk&&buscaOk&&fornecedorOk;
+ });
+
+ filtrados.forEach(jogo=>{
+  const article=document.createElement("article");
+  article.className="game";
+  const cover=document.createElement("div");
+  cover.className="game-cover";
+
+  if(jogo.imagem){
+   const img=document.createElement("img");
+   img.src=jogo.imagem;
+   img.alt=jogo.nome||"Jogo demonstrativo";
+   img.loading="lazy";
+   img.onerror=()=>{img.style.opacity=".15"};
+   cover.appendChild(img);
+  }
+
+  const etiqueta=jogo.tag||(jogo.destaque?"DESTAQUE":"");
+  if(etiqueta){
+   const tag=document.createElement("span");
+   tag.className="game-tag";
+   tag.textContent=etiqueta;
+   cover.appendChild(tag);
+  }
+
+  const info=document.createElement("div");
+  info.className="game-info";
+  const nome=document.createElement("h3");
+  nome.textContent=jogo.nome||"Jogo demonstrativo";
+  const fornecedorNome=document.createElement("p");
+  fornecedorNome.textContent=jogo.fornecedor||"DZ BET";
+  const botao=document.createElement("button");
+  botao.textContent="JOGAR ▶";
+  botao.onclick=()=>abrirAvisoJogo(jogo.nome||"Jogo demonstrativo");
+  info.append(nome,fornecedorNome,botao);
+  article.append(cover,info);
+  container.appendChild(article);
+ });
+
+ document.getElementById("empty-state").style.display=filtrados.length?"none":"block";
+}
+
+async function carregarJogos(){
+ if(carregandoCatalogo)return;
+ carregandoCatalogo=true;
 
  try{
+  if(!supabaseClient)throw new Error("Supabase indisponível");
+
   const {data,error}=await supabaseClient
    .from("jogos")
    .select("id,nome,categoria,fornecedor,tag,imagem,destaque")
@@ -590,97 +483,30 @@ async function carregarJogos(){
     fornecedor:j.fornecedor||"DZ BET",
     tag:j.tag||"",
     imagem:j.imagem||"",
-    destaque:!!j.destaque
+    destaque:j.destaque===true
    }));
-   catalogoCarregadoDoBanco=true;
   }else{
    jogos=jogosIniciais.map(j=>({...j}));
-   catalogoCarregadoDoBanco=false;
   }
-
  }catch(error){
   console.error("Erro ao carregar catálogo:",error);
   jogos=jogosIniciais.map(j=>({...j}));
-  catalogoCarregadoDoBanco=false;
+ }finally{
+  carregandoCatalogo=false;
+  renderizarJogos();
  }
-
- renderizarJogos();
 }
 
-/* ATUALIZAR CATÁLOGO QUANDO HOUVER ALTERAÇÕES */
 function observarCatalogo(){
  if(!supabaseClient)return;
+ if(canalCatalogo)return;
 
- supabaseClient
+ canalCatalogo=supabaseClient
   .channel("dzbet-catalogo-publico")
-  .on(
-   "postgres_changes",
-   {event:"*",schema:"public",table:"jogos"},
-   ()=>carregarJogos()
-  )
+  .on("postgres_changes",{event:"*",schema:"public",table:"jogos"},()=>{
+   carregarJogos();
+  })
   .subscribe();
-}
-
-/* RENDERIZAR JOGOS */
-function renderizarJogos(){
- const container=document.getElementById("games-container");
- const busca=document.getElementById("game-search").value.toLowerCase().trim();
- const fornecedor=document.getElementById("provider-select").value;
- container.replaceChildren();
-
- const filtrados=jogos.filter(jogo=>{
-  const categoriaOk=categoriaAtual==="Todos"||
-   jogo.categoria===categoriaAtual||
-   (categoriaAtual==="Populares"&&(jogo.destaque||jogo.tag==="POPULAR"));
-  const buscaOk=(jogo.nome||"").toLowerCase().includes(busca);
-  const fornecedorOk=fornecedor==="Todos"||jogo.fornecedor===fornecedor;
-  return categoriaOk&&buscaOk&&fornecedorOk;
- });
-
- filtrados.forEach(jogo=>{
-  const article=document.createElement("article");
-  article.className="game";
-
-  const cover=document.createElement("div");
-  cover.className="game-cover";
-
-  if(jogo.imagem){
-   const img=document.createElement("img");
-   img.src=jogo.imagem;
-   img.alt=jogo.nome||"Jogo demonstrativo";
-   img.loading="lazy";
-   img.onerror=()=>{img.style.opacity=".15"};
-   cover.appendChild(img);
-  }
-
-  const etiqueta=jogo.tag||(jogo.destaque?"DESTAQUE":"");
-
-  if(etiqueta){
-   const tag=document.createElement("span");
-   tag.className="game-tag";
-   tag.textContent=etiqueta;
-   cover.appendChild(tag);
-  }
-
-  const info=document.createElement("div");
-  info.className="game-info";
-
-  const nome=document.createElement("h3");
-  nome.textContent=jogo.nome||"Jogo demonstrativo";
-
-  const fornecedorNome=document.createElement("p");
-  fornecedorNome.textContent=jogo.fornecedor||"DZ BET";
-
-  const botao=document.createElement("button");
-  botao.textContent="JOGAR ▶";
-  botao.onclick=()=>abrirAvisoJogo(jogo.nome||"Jogo demonstrativo");
-
-  info.append(nome,fornecedorNome,botao);
-  article.append(cover,info);
-  container.appendChild(article);
- });
-
- document.getElementById("empty-state").style.display=filtrados.length?"none":"block";
 }
 
 function filtrarCategoria(element,categoria){
@@ -689,56 +515,37 @@ function filtrarCategoria(element,categoria){
  element.classList.add("active");
  renderizarJogos();
 }
-
 function mostrarTodos(){
  categoriaAtual="Todos";
- document.querySelectorAll(".category").forEach(item=>{
-  item.classList.toggle("active",item.dataset.category==="Todos");
- });
+ document.querySelectorAll(".category").forEach(item=>item.classList.toggle("active",item.dataset.category==="Todos"));
  document.getElementById("provider-select").value="Todos";
  document.getElementById("game-search").value="";
  renderizarJogos();
  document.getElementById("jogos").scrollIntoView({behavior:"smooth"});
 }
-
 function alternarBusca(){
  const busca=document.getElementById("game-search");
  busca.classList.toggle("show");
  if(busca.classList.contains("show"))busca.focus();
 }
-
-function irParaJogos(){
- document.getElementById("jogos").scrollIntoView({behavior:"smooth"});
-}
-
-function abrirMenu(){
- document.getElementById("menu-overlay").classList.add("show");
-}
-
+function irParaJogos(){document.getElementById("jogos").scrollIntoView({behavior:"smooth"})}
+function abrirMenu(){document.getElementById("menu-overlay").classList.add("show")}
 function fecharMenu(event){
  if(event&&event.target!==document.getElementById("menu-overlay"))return;
  document.getElementById("menu-overlay").classList.remove("show");
 }
-
 function abrirModal(titulo,texto){
  document.getElementById("modal-title").textContent=titulo;
  document.getElementById("modal-text").textContent=texto;
  document.getElementById("demo-modal").classList.add("show");
 }
-
 function fecharModal(event){
  if(event&&event.target!==document.getElementById("demo-modal"))return;
  document.getElementById("demo-modal").classList.remove("show");
 }
-
 function abrirDeposito(){
- abrirModal(
-  "DEPÓSITO · DEMONSTRAÇÃO",
-  "Esta opção é apenas ilustrativa. A DZ BET está em versão de demonstração e não recebe dinheiro nem processa pagamentos."
- );
+ abrirModal("DEPÓSITO · DEMONSTRAÇÃO","Esta opção é apenas ilustrativa. A DZ BET está em versão de demonstração e não recebe dinheiro nem processa pagamentos.");
 }
-
-/* SAQUE APENAS DEMONSTRATIVO */
 function abrirSaque(){
  document.getElementById("withdraw-modal").classList.add("show");
  document.getElementById("withdraw-step-amount").style.display="block";
@@ -748,103 +555,51 @@ function abrirSaque(){
  document.getElementById("pix-message").textContent="";
  document.getElementById("pix-form").reset();
 }
-
-function fecharSaque(){
- document.getElementById("withdraw-modal").classList.remove("show");
-}
-
-function fecharSaqueFora(event){
- if(event.target===document.getElementById("withdraw-modal")){
-  fecharSaque();
- }
-}
-
+function fecharSaque(){document.getElementById("withdraw-modal").classList.remove("show")}
+function fecharSaqueFora(event){if(event.target===document.getElementById("withdraw-modal"))fecharSaque()}
 function continuarSaque(){
  const campo=document.getElementById("withdraw-amount");
  const mensagem=document.getElementById("withdraw-amount-message");
  const valor=Number(campo.value);
-
  if(!campo.value||!Number.isFinite(valor)||valor<=0){
-  mensagem.textContent="Digite um valor válido.";
-  mensagem.style.color="#ff9b86";
-  return;
+  mensagem.textContent="Digite um valor válido.";mensagem.style.color="#ff9b86";return;
  }
-
  if(valor<10){
-  mensagem.textContent="O valor mínimo demonstrativo é R$ 10,00.";
-  mensagem.style.color="#ff9b86";
-  return;
+  mensagem.textContent="O valor mínimo demonstrativo é R$ 10,00.";mensagem.style.color="#ff9b86";return;
  }
-
  mensagem.textContent="Valor aceito na demonstração. Preencha o cadastro PIX fictício abaixo.";
  mensagem.style.color="#ffdc70";
  document.getElementById("pix-registration").classList.add("show");
  document.getElementById("pix-registration").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-
 document.getElementById("pix-form").addEventListener("submit",function(event){
  event.preventDefault();
-
  const nome=document.getElementById("pix-fullname").value.trim();
  const tipo=document.getElementById("pix-type").value;
  const chave=document.getElementById("pix-key").value.trim();
  const mensagem=document.getElementById("pix-message");
-
- if(nome.split(/\s+/).length<2){
-  mensagem.textContent="Informe nome e sobrenome para continuar.";
-  mensagem.style.color="#ff9b86";
-  return;
- }
-
- if(!tipo||!chave){
-  mensagem.textContent="Preencha todos os campos.";
-  mensagem.style.color="#ff9b86";
-  return;
- }
-
+ if(nome.split(/\s+/).length<2){mensagem.textContent="Informe nome e sobrenome para continuar.";mensagem.style.color="#ff9b86";return}
+ if(!tipo||!chave){mensagem.textContent="Preencha todos os campos.";mensagem.style.color="#ff9b86";return}
  mensagem.textContent="Cadastro demonstrativo concluído! Nenhum dado foi salvo ou enviado e nenhum saque foi realizado.";
  mensagem.style.color="#ffdc70";
  document.getElementById("pix-form").reset();
 });
-
-/* DESBLOQUEIO DOS JOGOS */
 function abrirAvisoJogo(nome){
  document.getElementById("unlock-game-name").textContent=nome;
  document.getElementById("unlock-modal").classList.add("show");
 }
-
-function fecharDesbloqueio(){
- document.getElementById("unlock-modal").classList.remove("show");
-}
-
-function fecharDesbloqueioFora(event){
- if(event.target===document.getElementById("unlock-modal")){
-  fecharDesbloqueio();
- }
-}
-
+function fecharDesbloqueio(){document.getElementById("unlock-modal").classList.remove("show")}
+function fecharDesbloqueioFora(event){if(event.target===document.getElementById("unlock-modal"))fecharDesbloqueio()}
 function confirmarDesbloqueioDemo(){
  fecharDesbloqueio();
- abrirModal(
-  "DESBLOQUEIO DEMONSTRATIVO",
-  "Esta é apenas uma simulação visual da DZ BET. Nenhum pagamento de R$ 20,00 foi realizado ou será solicitado. O jogo continua sendo demonstrativo."
- );
+ abrirModal("DESBLOQUEIO DEMONSTRATIVO","Esta é apenas uma simulação visual da DZ BET. Nenhum pagamento foi realizado ou será solicitado. O jogo continua sendo demonstrativo.");
 }
-
-/* CONTA */
 function abrirConta(){
  document.getElementById("account-modal").classList.add("show");
  atualizarInterfaceConta();
 }
-
-function fecharConta(){
- document.getElementById("account-modal").classList.remove("show");
-}
-
-function fecharContaFora(event){
- if(event.target===document.getElementById("account-modal"))fecharConta();
-}
-
+function fecharConta(){document.getElementById("account-modal").classList.remove("show")}
+function fecharContaFora(event){if(event.target===document.getElementById("account-modal"))fecharConta()}
 function mostrarFormulario(tipo){
  document.getElementById("login-form").classList.toggle("active",tipo==="login");
  document.getElementById("register-form").classList.toggle("active",tipo==="register");
@@ -852,145 +607,75 @@ function mostrarFormulario(tipo){
  document.getElementById("tab-register").classList.toggle("active",tipo==="register");
  mostrarMensagem("");
 }
-
 function mostrarMensagem(texto,erro=false){
  const elemento=document.getElementById("account-message");
  elemento.textContent=texto;
  elemento.style.color=erro?"#ff9b86":"#ffdc70";
 }
-
 function atualizarInterfaceConta(){
  const auth=document.getElementById("account-auth");
  const profile=document.getElementById("account-profile");
  const botao=document.getElementById("account-button");
-
  if(usuarioAtual){
-  auth.style.display="none";
-  profile.style.display="block";
+  auth.style.display="none";profile.style.display="block";
   const nome=usuarioAtual.user_metadata?.nome||usuarioAtual.email?.split("@")[0]||"Usuário";
   document.getElementById("profile-name").textContent=nome;
   document.getElementById("profile-email").textContent=usuarioAtual.email||"";
   botao.classList.add("logged");
  }else{
-  auth.style.display="block";
-  profile.style.display="none";
-  botao.classList.remove("logged");
+  auth.style.display="block";profile.style.display="none";botao.classList.remove("logged");
  }
 }
-
 document.getElementById("register-form").addEventListener("submit",async function(event){
  event.preventDefault();
-
- if(!supabaseClient){
-  mostrarMensagem("Não foi possível carregar a conexão com o Supabase.",true);
-  return;
- }
-
+ if(!supabaseClient){mostrarMensagem("Não foi possível carregar a conexão com o Supabase.",true);return}
  const nome=document.getElementById("register-name").value.trim();
  const email=document.getElementById("register-email").value.trim();
  const senha=document.getElementById("register-password").value;
  const botao=document.getElementById("register-submit");
-
- if(nome.length<2){
-  mostrarMensagem("Digite um nome com pelo menos 2 caracteres.",true);
-  return;
- }
-
- if(senha.length<6){
-  mostrarMensagem("A senha precisa ter pelo menos 6 caracteres.",true);
-  return;
- }
-
- botao.disabled=true;
- botao.textContent="CRIANDO CONTA...";
- mostrarMensagem("Estamos criando sua conta...");
-
+ if(nome.length<2){mostrarMensagem("Digite um nome com pelo menos 2 caracteres.",true);return}
+ if(senha.length<6){mostrarMensagem("A senha precisa ter pelo menos 6 caracteres.",true);return}
+ botao.disabled=true;botao.textContent="CRIANDO CONTA...";mostrarMensagem("Estamos criando sua conta...");
  try{
-  const {data,error}=await supabaseClient.auth.signUp({
-   email:email,
-   password:senha,
-   options:{data:{nome:nome}}
-  });
-
+  const {data,error}=await supabaseClient.auth.signUp({email,password:senha,options:{data:{nome}}});
   if(error)throw error;
-
   if(data.session){
-   usuarioAtual=data.user;
-   atualizarInterfaceConta();
-   document.getElementById("register-form").reset();
-   document.getElementById("profile-message").textContent="Sua conta foi criada com sucesso!";
-   mostrarMensagem("");
+   usuarioAtual=data.user;atualizarInterfaceConta();document.getElementById("register-form").reset();
+   document.getElementById("profile-message").textContent="Sua conta foi criada com sucesso!";mostrarMensagem("");
   }else{
    mostrarMensagem("Cadastro realizado! Verifique seu e-mail para confirmar a conta antes de entrar.");
    document.getElementById("register-form").reset();
   }
- }catch(error){
-  mostrarMensagem(traduzirErro(error.message),true);
- }finally{
-  botao.disabled=false;
-  botao.textContent="CRIAR MINHA CONTA";
- }
+ }catch(error){mostrarMensagem(traduzirErro(error.message),true)}
+ finally{botao.disabled=false;botao.textContent="CRIAR MINHA CONTA"}
 });
-
 document.getElementById("login-form").addEventListener("submit",async function(event){
  event.preventDefault();
-
- if(!supabaseClient){
-  mostrarMensagem("Não foi possível carregar a conexão com o Supabase.",true);
-  return;
- }
-
+ if(!supabaseClient){mostrarMensagem("Não foi possível carregar a conexão com o Supabase.",true);return}
  const email=document.getElementById("login-email").value.trim();
  const senha=document.getElementById("login-password").value;
  const botao=document.getElementById("login-submit");
-
- botao.disabled=true;
- botao.textContent="ENTRANDO...";
- mostrarMensagem("Verificando seus dados...");
-
+ botao.disabled=true;botao.textContent="ENTRANDO...";mostrarMensagem("Verificando seus dados...");
  try{
-  const {data,error}=await supabaseClient.auth.signInWithPassword({
-   email:email,
-   password:senha
-  });
-
+  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password:senha});
   if(error)throw error;
-
-  usuarioAtual=data.user;
-  atualizarInterfaceConta();
+  usuarioAtual=data.user;atualizarInterfaceConta();
   document.getElementById("login-form").reset();
   document.getElementById("profile-message").textContent="Login realizado com sucesso!";
- }catch(error){
-  mostrarMensagem(traduzirErro(error.message),true);
- }finally{
-  botao.disabled=false;
-  botao.textContent="ENTRAR NA CONTA";
- }
+ }catch(error){mostrarMensagem(traduzirErro(error.message),true)}
+ finally{botao.disabled=false;botao.textContent="ENTRAR NA CONTA"}
 });
-
 async function sairDaConta(){
  if(!supabaseClient)return;
-
  const botao=document.getElementById("logout-button");
- botao.disabled=true;
- botao.textContent="SAINDO...";
-
+ botao.disabled=true;botao.textContent="SAINDO...";
  try{
   const {error}=await supabaseClient.auth.signOut();
   if(error)throw error;
-
-  usuarioAtual=null;
-  atualizarInterfaceConta();
-  mostrarFormulario("login");
-  mostrarMensagem("Você saiu da sua conta.");
- }catch(error){
-  document.getElementById("profile-message").textContent="Não foi possível sair: "+error.message;
- }finally{
-  botao.disabled=false;
-  botao.textContent="SAIR DA CONTA";
- }
+  usuarioAtual=null;atualizarInterfaceConta();mostrarFormulario("login");mostrarMensagem("Você saiu da sua conta.");
+ }catch(error){document.getElementById("profile-message").textContent="Não foi possível sair: "+error.message}
+ finally{botao.disabled=false;botao.textContent="SAIR DA CONTA"}
 }
-
 function traduzirErro(mensagem){
  const texto=(mensagem||"").toLowerCase();
  if(texto.includes("invalid login credentials"))return "E-mail ou senha incorretos.";
@@ -1001,68 +686,40 @@ function traduzirErro(mensagem){
  if(texto.includes("rate limit"))return "Muitas tentativas. Aguarde um pouco e tente novamente.";
  return mensagem||"Ocorreu um erro. Tente novamente.";
 }
-
 async function iniciarAutenticacao(){
- if(!supabaseClient){
-  document.getElementById("account-button").textContent="CONTA";
-  return;
- }
-
+ if(!supabaseClient)return;
  try{
   const {data,error}=await supabaseClient.auth.getSession();
   if(error)throw error;
-
   usuarioAtual=data.session?.user||null;
   atualizarInterfaceConta();
-
   supabaseClient.auth.onAuthStateChange((evento,sessao)=>{
    usuarioAtual=sessao?.user||null;
    atualizarInterfaceConta();
   });
- }catch(error){
-  console.error("Erro ao iniciar autenticação:",error);
- }
+ }catch(error){console.error("Erro ao iniciar autenticação:",error)}
 }
-
-/* COMPARTILHAR LINK */
 async function compartilharLink(){
  const link=window.location.href;
-
  if(navigator.share){
-  try{
-   await navigator.share({
-    title:"DZ BET",
-    text:"Conheça a DZ BET!",
-    url:link
-   });
-   return;
-  }catch(erro){
-   if(erro&&erro.name==="AbortError")return;
-  }
+  try{await navigator.share({title:"DZ BET",text:"Conheça a DZ BET!",url:link});return}
+  catch(erro){if(erro&&erro.name==="AbortError")return}
  }
-
  await copiarLink(link);
 }
-
 async function copiarLink(link){
  try{
-  if(!navigator.clipboard||!window.isSecureContext){
-   throw new Error("Clipboard indisponível");
-  }
-
+  if(!navigator.clipboard||!window.isSecureContext)throw new Error("Clipboard indisponível");
   await navigator.clipboard.writeText(link);
   abrirModal("LINK COPIADO!","O endereço da DZ BET foi copiado. Agora você pode colar e compartilhar.");
-
  }catch(erro){
   abrirModal("COMPARTILHAR DZ BET","Copie o endereço desta página diretamente pela barra do navegador para compartilhar.");
  }
 }
 
-/* INICIALIZAÇÃO */
 carregarJogos();
 observarCatalogo();
 iniciarAutenticacao();
 </script>
-
 </body>
 </html>
