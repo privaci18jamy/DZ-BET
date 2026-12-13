@@ -4,20 +4,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080906">
-<title>DZ BET | Administração</title>
+<meta name="theme-color" content="#090909">
+<title>DZ BET | Central Administrativa</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
-  --bg:#080906;
-  --panel:#12130f;
-  --panel2:#191a14;
+  --bg:#090909;
+  --panel:#11110f;
+  --panel2:#181813;
   --gold:#d8b45a;
-  --gold2:#f0d58a;
-  --text:#f4f1e8;
-  --muted:#96958b;
-  --border:#29291f;
+  --gold-light:#f0d58a;
+  --text:#f5f2e9;
+  --muted:#99978e;
+  --border:#292820;
   --red:#c94a43;
   --green:#4da77a;
 }
@@ -30,280 +30,590 @@ body{
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
-.top{
-  padding:19px 5%;
+.hidden{display:none!important}
+
+.topbar{
+  height:68px;
+  background:#0d0d0b;
   border-bottom:1px solid var(--border);
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:12px;
-  background:#0c0d09;
+  padding:0 5%;
+  position:sticky;
+  top:0;
+  z-index:10;
 }
-.logo{
-  font-size:22px;
-  font-weight:900;
+.brand{
+  font-size:23px;
+  font-weight:950;
   letter-spacing:1px;
 }
-.logo span{color:var(--gold)}
-.top small{color:var(--muted)}
-.container{
-  width:min(1100px,92%);
-  margin:28px auto;
+.brand span{color:var(--gold)}
+.brand small{
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
 }
-h1{font-size:25px;margin:0 0 8px}
-.subtitle{color:var(--muted);font-size:14px;margin-bottom:25px}
-.card{
+.top-actions{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.online{
+  font-size:11px;
+  color:#83c49b;
+}
+.online:before{
+  content:"";
+  display:inline-block;
+  width:7px;
+  height:7px;
+  background:#55bd79;
+  border-radius:50%;
+  margin-right:6px;
+}
+.btn{
+  border:0;
+  border-radius:9px;
+  padding:12px 17px;
+  font-weight:800;
+  background:var(--gold);
+  color:#171309;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn-secondary{
+  background:#24241e;
+  border:1px solid #3b392e;
+  color:white;
+}
+.btn-danger{
+  background:#51231f;
+  color:#fff;
+}
+.btn-small{
+  padding:8px 11px;
+  font-size:12px;
+}
+.layout{
+  width:min(1250px,94%);
+  margin:30px auto;
+}
+.welcome{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:15px;
+  margin-bottom:25px;
+  flex-wrap:wrap;
+}
+.welcome h1{
+  font-size:28px;
+  margin:0 0 8px;
+}
+.welcome p{
+  color:var(--muted);
+  margin:0;
+  font-size:13px;
+}
+.eyebrow{
+  color:var(--gold);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin-bottom:8px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-bottom:23px;
+}
+.stat{
+  background:linear-gradient(145deg,#171711,#10100e);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:20px;
+  min-height:112px;
+}
+.stat-label{
+  color:var(--muted);
+  font-size:12px;
+}
+.stat-number{
+  color:var(--gold-light);
+  font-size:29px;
+  font-weight:900;
+  margin-top:12px;
+}
+.stat-note{
+  color:#77756c;
+  font-size:10px;
+  margin-top:4px;
+}
+.main-grid{
+  display:grid;
+  grid-template-columns:370px minmax(0,1fr);
+  gap:18px;
+  align-items:start;
+}
+.panel{
   background:var(--panel);
   border:1px solid var(--border);
   border-radius:14px;
-  padding:20px;
+  padding:21px;
   margin-bottom:18px;
 }
-.login{
-  width:min(410px,92%);
-  margin:75px auto;
+.panel-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:19px;
+}
+.panel-heading h2{
+  font-size:16px;
+  margin:0;
+}
+.panel-heading p{
+  color:var(--muted);
+  font-size:11px;
+  margin:5px 0 0;
+}
+.gold-line{
+  height:2px;
+  width:35px;
+  background:var(--gold);
+  margin-top:10px;
 }
 label{
   display:block;
-  font-size:13px;
   color:#c9c5b8;
-  margin:15px 0 7px;
+  font-size:12px;
+  font-weight:bold;
+  margin:16px 0 7px;
 }
 input,select{
   width:100%;
-  background:#090a07;
+  background:#090a08;
   color:white;
   border:1px solid #343428;
   border-radius:9px;
   padding:13px;
   outline:none;
 }
-input:focus,select:focus{border-color:var(--gold)}
-.btn{
-  border:0;
-  border-radius:9px;
-  padding:12px 16px;
-  font-weight:800;
-  background:var(--gold);
-  color:#171309;
+input:focus,select:focus{
+  border-color:var(--gold);
 }
-.btn:hover{filter:brightness(1.08)}
-.btn:disabled{opacity:.6;cursor:wait}
-.btn-full{width:100%;margin-top:18px}
-.btn-secondary{
-  background:#25251d;
-  border:1px solid #3a392d;
-  color:white;
-}
-.btn-danger{background:#572522;color:#fff}
-.btn-small{padding:8px 11px;font-size:12px}
-.header-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-  margin-bottom:18px;
-}
-.stat{
-  background:var(--panel);
-  border:1px solid var(--border);
-  padding:17px;
+input::placeholder{color:#66645b}
+.upload-area{
+  margin-top:8px;
+  border:1px dashed #65552e;
   border-radius:12px;
+  padding:17px;
+  background:#17150f;
+  text-align:center;
 }
-.stat strong{display:block;font-size:25px;color:var(--gold)}
-.stat span{font-size:12px;color:var(--muted)}
-.form-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:0 15px;
+.upload-area input{display:none}
+.upload-button{
+  display:inline-block;
+  background:#2a2619;
+  border:1px solid #68552b;
+  color:var(--gold-light);
+  padding:12px 16px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:bold;
+  cursor:pointer;
 }
-.check{
+.upload-area p{
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.5;
+  margin:10px 0 0;
+}
+.preview{
+  width:100%;
+  aspect-ratio:3/4;
+  max-height:260px;
+  background:#090909;
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:13px;
   display:flex;
   align-items:center;
-  gap:9px;
-  margin-top:17px;
-  color:#d6d1c4;
-  font-size:14px;
+  justify-content:center;
 }
-.check input{width:auto;accent-color:var(--gold)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.game{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  padding:13px 0;
-  border-bottom:1px solid var(--border);
-}
-.game:last-child{border-bottom:0}
-.game img{
-  width:58px;
-  height:72px;
+.preview img{
+  width:100%;
+  height:100%;
   object-fit:cover;
-  border-radius:7px;
-  background:#24241c;
 }
-.game-info{flex:1;min-width:0}
-.game-info strong{display:block;margin-bottom:5px}
-.game-info small{color:var(--muted);font-size:12px}
-.game-actions{display:flex;gap:7px;flex-wrap:wrap}
-.status{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.5;overflow-wrap:anywhere}
-.hidden{display:none!important}
-.notice{
-  background:#211e13;
-  border:1px solid #554626;
-  color:#e8d49e;
-  padding:12px;
-  border-radius:9px;
+.preview-placeholder{
+  color:#68665c;
+  font-size:12px;
+  text-align:center;
+  padding:20px;
+}
+.check-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:17px 0;
+  font-size:12px;
+  color:#d6d1c4;
+}
+.check-row input{
+  width:17px;
+  height:17px;
+  accent-color:var(--gold);
+}
+.form-actions{
+  display:flex;
+  gap:9px;
+  margin-top:18px;
+}
+.form-actions button{flex:1}
+.status{
+  color:var(--muted);
   font-size:12px;
   line-height:1.5;
-  margin-top:15px;
+  overflow-wrap:anywhere;
+  margin-top:12px;
 }
-.empty{color:var(--muted);text-align:center;padding:25px 5px}
+.catalog-toolbar{
+  display:flex;
+  gap:10px;
+  margin-bottom:17px;
+}
+.catalog-toolbar input{flex:1}
+.catalog-toolbar select{width:145px}
+.games-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+}
+.game-card{
+  min-width:0;
+  background:#171713;
+  border:1px solid #302f25;
+  border-radius:11px;
+  overflow:hidden;
+}
+.game-cover{
+  width:100%;
+  aspect-ratio:3/4;
+  background:#222;
+  position:relative;
+}
+.game-cover img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.no-cover{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100%;
+  color:#777;
+  font-size:11px;
+}
+.game-tag{
+  position:absolute;
+  top:8px;
+  left:8px;
+  background:var(--gold);
+  color:#171309;
+  border-radius:4px;
+  padding:5px 7px;
+  font-size:9px;
+  font-weight:900;
+}
+.game-info{padding:11px}
+.game-info strong{
+  display:block;
+  font-size:12px;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+.game-info small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:6px;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+.game-buttons{
+  display:flex;
+  gap:6px;
+  padding:0 9px 10px;
+}
+.game-buttons button{
+  flex:1;
+  padding:8px 3px;
+  font-size:10px;
+}
+.empty{
+  grid-column:1/-1;
+  padding:45px 10px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+.notice{
+  border:1px solid #514426;
+  background:#1b1912;
+  color:#d9c58f;
+  padding:13px;
+  border-radius:10px;
+  font-size:11px;
+  line-height:1.6;
+  margin-top:20px;
+}
+.login-wrap{
+  width:min(410px,92%);
+  margin:80px auto;
+}
+.login-logo{
+  font-size:30px;
+  font-weight:950;
+  margin-bottom:8px;
+}
+.login-logo span{color:var(--gold)}
+.login-sub{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:25px;
+}
+.login-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:25px;
+  border-radius:15px;
+}
+.login-card h1{
+  font-size:22px;
+  margin:0 0 8px;
+}
+.login-card .btn{width:100%;margin-top:20px}
+.footer{
+  text-align:center;
+  padding:25px;
+  color:#626057;
+  font-size:10px;
+}
+@media(max-width:900px){
+  .main-grid{grid-template-columns:1fr}
+  .games-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 @media(max-width:600px){
-  .form-grid{grid-template-columns:1fr}
-  .game{align-items:flex-start;flex-wrap:wrap}
-  .game-actions{width:100%;padding-left:71px}
-  .top{padding:16px 4%}
-  .container{margin-top:22px}
+  .topbar{height:60px;padding:0 4%}
+  .brand{font-size:19px}
+  .online{display:none}
+  .layout{margin:22px auto}
+  .welcome h1{font-size:24px}
+  .stats{gap:8px}
+  .stat{padding:13px;min-height:95px}
+  .stat-number{font-size:23px}
+  .stat-label{font-size:10px}
+  .games-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .panel{padding:15px}
+  .catalog-toolbar{flex-direction:column}
+  .catalog-toolbar select{width:100%}
+  .game-info{padding:8px}
+  .game-buttons{padding:0 6px 8px;gap:4px}
+  .game-buttons button{font-size:9px;padding:7px 2px}
+  .game-info strong{font-size:11px}
 }
 </style>
 </head>
 
 <body>
 
-<header class="top">
-  <div class="logo">DZ <span>BET</span> <small> / ADMIN</small></div>
-  <button id="logoutBtn" class="btn btn-secondary btn-small hidden" onclick="sair()">Sair</button>
+<header class="topbar">
+  <div class="brand">DZ <span>BET</span> <small>ADMIN</small></div>
+  <div class="top-actions">
+    <span class="online">Painel administrativo</span>
+    <button id="logoutBtn" class="btn btn-secondary btn-small hidden" onclick="sair()">Sair</button>
+  </div>
 </header>
 
-<section id="loginArea" class="login card">
-  <h1>Área administrativa</h1>
-  <p class="subtitle">Entre com sua conta autorizada.</p>
+<section id="loginArea" class="login-wrap">
+  <div class="login-logo">DZ <span>BET</span></div>
+  <p class="login-sub">CENTRAL DE ADMINISTRAÇÃO</p>
+  <div class="login-card">
+    <h1>Acessar painel</h1>
+    <p class="login-sub">Entre com sua conta autorizada.</p>
 
-  <form id="loginForm">
-    <label for="email">E-mail</label>
-    <input id="email" type="email" required autocomplete="username">
+    <form id="loginForm">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" required autocomplete="username">
 
-    <label for="senha">Senha</label>
-    <input id="senha" type="password" required autocomplete="current-password">
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" required autocomplete="current-password">
 
-    <button id="loginBtn" class="btn btn-full" type="submit">Entrar no painel</button>
-  </form>
-  <p id="loginStatus" class="status"></p>
+      <button id="loginBtn" class="btn" type="submit">ENTRAR NO PAINEL</button>
+    </form>
+    <p id="loginStatus" class="status"></p>
+  </div>
 </section>
 
-<main id="adminArea" class="container hidden">
-  <h1>Painel de controle</h1>
-  <p class="subtitle">Gerencie o catálogo visual de jogos do DZ BET.</p>
+<main id="adminArea" class="layout hidden">
 
-  <div class="stats">
-    <div class="stat">
-      <strong id="totalJogos">0</strong>
-      <span>Jogos cadastrados</span>
+  <div class="welcome">
+    <div>
+      <div class="eyebrow">DZ BET / CONTROLE</div>
+      <h1>Central administrativa</h1>
+      <p>Gerencie o catálogo visual da sua plataforma.</p>
     </div>
-    <div class="stat">
-      <strong id="totalPopulares">0</strong>
-      <span>Jogos em destaque</span>
-    </div>
+    <button class="btn btn-secondary" onclick="novoJogo()">+ Novo jogo</button>
   </div>
 
-  <section class="card" id="formCard">
-    <div class="header-row">
-      <h2 id="formTitle" style="font-size:18px;margin:0">Adicionar jogo</h2>
-      <button class="btn btn-secondary btn-small" onclick="limparFormulario()">Limpar</button>
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-label">TOTAL DE JOGOS</div>
+      <div class="stat-number" id="totalJogos">0</div>
+      <div class="stat-note">Itens no catálogo</div>
     </div>
+    <div class="stat">
+      <div class="stat-label">EM DESTAQUE</div>
+      <div class="stat-number" id="totalDestaques">0</div>
+      <div class="stat-note">Jogos destacados</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">CATEGORIAS</div>
+      <div class="stat-number" id="totalCategorias">0</div>
+      <div class="stat-note">Categorias utilizadas</div>
+    </div>
+  </section>
 
-    <form id="gameForm">
-      <input type="hidden" id="gameId">
+  <div class="main-grid">
 
-      <div class="form-grid">
+    <section class="panel" id="formCard">
+      <div class="panel-heading">
         <div>
-          <label for="nome">Nome do jogo</label>
-          <input id="nome" required maxlength="100" placeholder="Ex.: Fortune Tiger">
-        </div>
-        <div>
-          <label for="categoria">Categoria</label>
-          <select id="categoria" required>
-            <option value="Slots">Slots</option>
-            <option value="Cassino">Cassino</option>
-            <option value="Populares">Populares</option>
-            <option value="Outros">Outros</option>
-          </select>
-        </div>
-        <div>
-          <label for="fornecedor">Fornecedor</label>
-          <input id="fornecedor" required maxlength="80" placeholder="Ex.: Demo Games">
-        </div>
-        <div>
-          <label for="tag">Etiqueta</label>
-          <input id="tag" maxlength="40" placeholder="Ex.: NOVO">
+          <h2 id="formTitle">Adicionar jogo</h2>
+          <p>Cadastre uma nova capa no catálogo</p>
+          <div class="gold-line"></div>
         </div>
       </div>
 
-      <label for="imagem">URL da imagem</label>
-      <input id="imagem" type="url" placeholder="https://..." required>
+      <form id="gameForm">
+        <input type="hidden" id="gameId">
 
-      <label class="check">
-        <input type="checkbox" id="destaque">
-        Marcar como jogo em destaque
-      </label>
+        <label for="nome">Nome do jogo</label>
+        <input id="nome" required maxlength="100" placeholder="Ex.: Fortune Tiger">
 
-      <div class="actions">
-        <button type="submit" class="btn" id="saveBtn">Salvar jogo</button>
-        <button type="button" class="btn btn-secondary" onclick="limparFormulario()">Cancelar edição</button>
+        <label for="categoria">Categoria</label>
+        <select id="categoria" required>
+          <option value="Slots">Slots</option>
+          <option value="Cassino">Cassino</option>
+          <option value="Populares">Populares</option>
+          <option value="Outros">Outros</option>
+        </select>
+
+        <label for="fornecedor">Fornecedor</label>
+        <input id="fornecedor" required maxlength="80" placeholder="Ex.: Demo Games">
+
+        <label for="tag">Etiqueta</label>
+        <input id="tag" maxlength="40" placeholder="Ex.: NOVO">
+
+        <label>Imagem de capa</label>
+        <div class="upload-area">
+          <label for="imagemArquivo" class="upload-button">ESCOLHER DA GALERIA</label>
+          <input id="imagemArquivo" type="file" accept="image/jpeg,image/png,image/webp">
+          <p>Selecione uma foto do celular.<br>JPG, PNG ou WEBP · Máximo 5 MB.</p>
+        </div>
+
+        <div class="preview" id="preview">
+          <div class="preview-placeholder">A prévia da capa aparecerá aqui.</div>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="destaque">
+          Marcar como jogo em destaque
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn" id="saveBtn">SALVAR JOGO</button>
+          <button type="button" class="btn btn-secondary" onclick="limparFormulario()">Limpar</button>
+        </div>
+
+        <p id="formStatus" class="status"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Catálogo de jogos</h2>
+          <p>Visualize e organize os jogos cadastrados</p>
+          <div class="gold-line"></div>
+        </div>
+        <button class="btn btn-secondary btn-small" onclick="carregarJogos()">Atualizar</button>
       </div>
-      <p id="formStatus" class="status"></p>
-    </form>
-  </section>
 
-  <section class="card">
-    <div class="header-row">
-      <h2 style="font-size:18px;margin:0">Catálogo de jogos</h2>
-      <button class="btn btn-secondary btn-small" onclick="carregarJogos()">Atualizar lista</button>
-    </div>
-    <div id="listaJogos" style="margin-top:12px">
-      <p class="empty">Carregando jogos...</p>
-    </div>
-  </section>
+      <div class="catalog-toolbar">
+        <input id="busca" type="search" placeholder="Pesquisar jogo..." oninput="renderizarJogos()">
+        <select id="filtroCategoria" onchange="renderizarJogos()">
+          <option value="">Todas as categorias</option>
+          <option value="Slots">Slots</option>
+          <option value="Cassino">Cassino</option>
+          <option value="Populares">Populares</option>
+          <option value="Outros">Outros</option>
+        </select>
+      </div>
+
+      <div class="games-grid" id="listaJogos">
+        <div class="empty">Carregando catálogo...</div>
+      </div>
+    </section>
+
+  </div>
 
   <div class="notice">
-    Este painel gerencia somente o catálogo visual de demonstração. Não realiza apostas, depósitos, saques ou movimentações de dinheiro real.
+    <strong>Modo de demonstração:</strong> este painel administra somente o catálogo visual de jogos. Não realiza apostas, depósitos, saques ou movimentações de dinheiro real.
   </div>
+
 </main>
+
+<footer class="footer">DZ BET · CENTRAL ADMINISTRATIVA</footer>
 
 <script>
 const SUPABASE_URL = "https://ygnfcfouwkgwjlptulrf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_WsaT0QZfysb3Zyj-l8M6ZA_jx4CX7WT";
+const BUCKET = "capas-jogos";
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let usuarioAtual = null;
 let jogosCache = [];
+let imagemSelecionada = null;
+let imagemPreviewURL = null;
+let imagemAtual = "";
 
 const $ = id => document.getElementById(id);
 
-function mostrarStatus(id,mensagem,erro=false){
+function status(id,mensagem,erro=false){
   $(id).textContent = mensagem;
   $(id).style.color = erro ? "#e58b82" : "#a8cfae";
 }
 
 function escapar(valor){
-  return String(valor ?? "").replace(/[&<>"']/g,caractere=>({
+  return String(valor ?? "").replace(/[&<>"']/g,c=>({
     "&":"&amp;",
     "<":"&lt;",
     ">":"&gt;",
     '"':"&quot;",
     "'":"&#39;"
-  })[caractere]);
+  })[c]);
 }
 
 function mostrarLogin(){
@@ -322,13 +632,13 @@ function mostrarPainel(){
 async function verificarPermissao(usuario){
   if(!usuario || !usuario.id){
     mostrarLogin();
-    mostrarStatus("loginStatus","Não foi possível identificar sua sessão. Entre novamente.",true);
+    status("loginStatus","Não foi possível identificar sua conta.",true);
     return false;
   }
 
   usuarioAtual = usuario;
 
-  mostrarStatus("loginStatus","Verificando autorização administrativa...");
+  status("loginStatus","Verificando autorização...");
 
   const {data,error} = await db
     .from("administradores")
@@ -337,29 +647,18 @@ async function verificarPermissao(usuario){
     .maybeSingle();
 
   if(error){
-    mostrarLogin();
-    mostrarStatus(
-      "loginStatus",
-      "O login foi realizado, mas ocorreu um erro ao consultar a autorização: "+error.message,
-      true
-    );
+    status("loginStatus","Erro ao consultar administrador: "+error.message,true);
     return false;
   }
 
   if(!data){
     usuarioAtual = null;
     await db.auth.signOut();
-
     mostrarLogin();
-    mostrarStatus(
-      "loginStatus",
-      "Sua conta entrou, mas não está cadastrada como administradora na tabela administradores.",
-      true
-    );
+    status("loginStatus","Esta conta não possui autorização administrativa.",true);
     return false;
   }
 
-  mostrarStatus("loginStatus","Acesso autorizado!");
   mostrarPainel();
   return true;
 }
@@ -367,68 +666,49 @@ async function verificarPermissao(usuario){
 $("loginForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
-  const email = $("email").value.trim();
-  const senha = $("senha").value;
-
   $("loginBtn").disabled = true;
-  $("loginBtn").textContent = "Verificando...";
-  mostrarStatus("loginStatus","Conectando ao Supabase...");
+  $("loginBtn").textContent = "VERIFICANDO...";
+  status("loginStatus","Conectando ao Supabase...");
 
   try{
     const {data,error} = await db.auth.signInWithPassword({
-      email:email,
-      password:senha
+      email:$("email").value.trim(),
+      password:$("senha").value
     });
 
     if(error){
-      mostrarLogin();
-      mostrarStatus(
-        "loginStatus",
-        "Erro no login: "+error.message,
-        true
-      );
-      return;
-    }
-
-    if(!data.user){
-      mostrarLogin();
-      mostrarStatus("loginStatus","O Supabase não retornou os dados da conta.",true);
+      status("loginStatus","Erro no login: "+error.message,true);
       return;
     }
 
     await verificarPermissao(data.user);
 
   }catch(error){
-    mostrarLogin();
-    mostrarStatus(
-      "loginStatus",
-      "Erro inesperado: "+(error.message || String(error)),
-      true
-    );
+    status("loginStatus","Erro de conexão: "+error.message,true);
   }finally{
     $("loginBtn").disabled = false;
-    $("loginBtn").textContent = "Entrar no painel";
+    $("loginBtn").textContent = "ENTRAR NO PAINEL";
   }
 });
 
-async function iniciarPainel(){
+async function iniciar(){
   try{
     const {data,error} = await db.auth.getSession();
 
     if(error){
       mostrarLogin();
-      mostrarStatus("loginStatus","Erro ao recuperar sessão: "+error.message,true);
+      status("loginStatus","Erro ao recuperar sessão: "+error.message,true);
       return;
     }
 
-    if(data.session && data.session.user){
+    if(data.session){
       await verificarPermissao(data.session.user);
     }else{
       mostrarLogin();
     }
   }catch(error){
     mostrarLogin();
-    mostrarStatus("loginStatus","Erro de conexão: "+(error.message || String(error)),true);
+    status("loginStatus","Erro de conexão: "+error.message,true);
   }
 }
 
@@ -438,13 +718,94 @@ async function sair(){
   jogosCache = [];
   limparFormulario();
   mostrarLogin();
-  mostrarStatus("loginStatus","Você saiu do painel.");
+  status("loginStatus","Você saiu do painel.");
+}
+
+function mostrarPreview(url){
+  $("preview").innerHTML = `
+    <img src="${escapar(url)}" alt="Prévia da capa">
+  `;
+}
+
+$("imagemArquivo").addEventListener("change",event=>{
+  const arquivo = event.target.files[0];
+
+  if(!arquivo) return;
+
+  const tiposPermitidos = ["image/jpeg","image/png","image/webp"];
+
+  if(!tiposPermitidos.includes(arquivo.type)){
+    alert("Escolha uma imagem JPG, PNG ou WEBP.");
+    event.target.value = "";
+    return;
+  }
+
+  if(arquivo.size > 5 * 1024 * 1024){
+    alert("A imagem ultrapassa o limite de 5 MB.");
+    event.target.value = "";
+    return;
+  }
+
+  imagemSelecionada = arquivo;
+
+  if(imagemPreviewURL){
+    URL.revokeObjectURL(imagemPreviewURL);
+  }
+
+  imagemPreviewURL = URL.createObjectURL(arquivo);
+  mostrarPreview(imagemPreviewURL);
+  status("formStatus","Nova imagem selecionada. Ela será enviada ao salvar.");
+});
+
+async function enviarImagem(){
+  if(!imagemSelecionada) return imagemAtual;
+
+  const arquivo = imagemSelecionada;
+  const extensao = arquivo.type === "image/png" ? "png" :
+                   arquivo.type === "image/webp" ? "webp" : "jpg";
+
+  const nomeArquivo = "capa-" +
+    Date.now() + "-" +
+    Math.random().toString(36).slice(2,9) +
+    "." + extensao;
+
+  status("formStatus","Enviando imagem para o Supabase Storage...");
+
+  const {data,error} = await db.storage
+    .from(BUCKET)
+    .upload(nomeArquivo,arquivo,{
+      contentType:arquivo.type,
+      upsert:false
+    });
+
+  if(error){
+    throw new Error("Erro ao enviar imagem: "+error.message);
+  }
+
+  const {data:publicData} = db.storage
+    .from(BUCKET)
+    .getPublicUrl(data.path);
+
+  if(!publicData || !publicData.publicUrl){
+    throw new Error("Não foi possível obter o endereço da imagem.");
+  }
+
+  return publicData.publicUrl;
+}
+
+function atualizarEstatisticas(){
+  $("totalJogos").textContent = jogosCache.length;
+  $("totalDestaques").textContent =
+    jogosCache.filter(j=>j.destaque === true).length;
+
+  $("totalCategorias").textContent =
+    new Set(jogosCache.map(j=>j.categoria).filter(Boolean)).size;
 }
 
 async function carregarJogos(){
   if(!usuarioAtual) return;
 
-  $("listaJogos").innerHTML = '<p class="empty">Carregando jogos...</p>';
+  $("listaJogos").innerHTML = '<div class="empty">Carregando catálogo...</div>';
 
   const {data,error} = await db
     .from("jogos")
@@ -453,35 +814,49 @@ async function carregarJogos(){
 
   if(error){
     $("listaJogos").innerHTML =
-      '<p class="empty">Erro ao carregar jogos: '+escapar(error.message)+'</p>';
+      '<div class="empty">Erro ao carregar: '+escapar(error.message)+'</div>';
     return;
   }
 
   jogosCache = data || [];
+  atualizarEstatisticas();
+  renderizarJogos();
+}
 
-  $("totalJogos").textContent = jogosCache.length;
-  $("totalPopulares").textContent =
-    jogosCache.filter(j=>j.destaque === true || j.tag === "POPULAR").length;
+function renderizarJogos(){
+  const busca = $("busca").value.trim().toLowerCase();
+  const categoria = $("filtroCategoria").value;
 
-  if(!jogosCache.length){
-    $("listaJogos").innerHTML = '<p class="empty">Nenhum jogo cadastrado ainda.</p>';
+  const filtrados = jogosCache.filter(j=>{
+    const combinaNome = (j.nome || "").toLowerCase().includes(busca);
+    const combinaCategoria = !categoria || j.categoria === categoria;
+    return combinaNome && combinaCategoria;
+  });
+
+  if(!filtrados.length){
+    $("listaJogos").innerHTML =
+      '<div class="empty">Nenhum jogo encontrado.</div>';
     return;
   }
 
-  $("listaJogos").innerHTML = jogosCache.map(jogo=>`
-    <div class="game">
-      <img src="${escapar(jogo.imagem)}" alt=""
-        onerror="this.style.visibility='hidden'">
+  $("listaJogos").innerHTML = filtrados.map(j=>`
+    <article class="game-card">
+      <div class="game-cover">
+        ${j.imagem
+          ? `<img src="${escapar(j.imagem)}" alt="${escapar(j.nome)}" loading="lazy" onerror="this.style.display='none'">`
+          : '<div class="no-cover">Sem imagem</div>'}
+        ${j.destaque ? '<span class="game-tag">DESTAQUE</span>' : ''}
+      </div>
       <div class="game-info">
-        <strong>${escapar(jogo.nome)}</strong>
-        <small>${escapar(jogo.categoria)} · ${escapar(jogo.fornecedor)}</small>
-        ${jogo.destaque ? '<small style="color:#d8b45a"> · DESTAQUE</small>' : ''}
+        <strong>${escapar(j.nome)}</strong>
+        <small>${escapar(j.categoria)}</small>
+        <small>${escapar(j.fornecedor)}</small>
       </div>
-      <div class="game-actions">
-        <button class="btn btn-secondary btn-small" onclick="editarJogo(${Number(jogo.id)})">Editar</button>
-        <button class="btn btn-danger btn-small" onclick="excluirJogo(${Number(jogo.id)})">Excluir</button>
+      <div class="game-buttons">
+        <button class="btn btn-secondary" onclick="editarJogo(${Number(j.id)})">Editar</button>
+        <button class="btn btn-danger" onclick="excluirJogo(${Number(j.id)})">Excluir</button>
       </div>
-    </div>
+    </article>
   `).join("");
 }
 
@@ -489,32 +864,34 @@ $("gameForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
   if(!usuarioAtual){
-    mostrarStatus("formStatus","Faça login novamente.",true);
+    status("formStatus","Sua sessão expirou. Entre novamente.",true);
     return;
   }
 
   const id = $("gameId").value;
 
-  const jogo = {
-    nome:$("nome").value.trim(),
-    categoria:$("categoria").value,
-    fornecedor:$("fornecedor").value.trim(),
-    tag:$("tag").value.trim(),
-    imagem:$("imagem").value.trim(),
-    destaque:$("destaque").checked,
-    atualizado_em:new Date().toISOString()
-  };
-
-  if(!jogo.nome || !jogo.fornecedor || !jogo.imagem){
-    mostrarStatus("formStatus","Preencha todos os campos obrigatórios.",true);
-    return;
-  }
-
   $("saveBtn").disabled = true;
-  $("saveBtn").textContent = "Salvando...";
-  mostrarStatus("formStatus","Salvando no Supabase...");
+  $("saveBtn").textContent = "SALVANDO...";
 
   try{
+    let imagem = await enviarImagem();
+
+    if(!imagem){
+      throw new Error("Escolha uma imagem de capa antes de salvar.");
+    }
+
+    const jogo = {
+      nome:$("nome").value.trim(),
+      categoria:$("categoria").value,
+      fornecedor:$("fornecedor").value.trim(),
+      tag:$("tag").value.trim(),
+      imagem:imagem,
+      destaque:$("destaque").checked,
+      atualizado_em:new Date().toISOString()
+    };
+
+    status("formStatus","Salvando informações do jogo...");
+
     let resultado;
 
     if(id){
@@ -529,19 +906,18 @@ $("gameForm").addEventListener("submit",async event=>{
     }
 
     if(resultado.error){
-      mostrarStatus("formStatus","Erro ao salvar: "+resultado.error.message,true);
-      return;
+      throw new Error(resultado.error.message);
     }
 
     limparFormulario();
-    mostrarStatus("formStatus","Jogo salvo com sucesso!");
+    status("formStatus","Jogo salvo com sucesso!");
     await carregarJogos();
 
   }catch(error){
-    mostrarStatus("formStatus","Erro inesperado: "+error.message,true);
+    status("formStatus",error.message || String(error),true);
   }finally{
     $("saveBtn").disabled = false;
-    $("saveBtn").textContent = $("gameId").value ? "Atualizar jogo" : "Salvar jogo";
+    $("saveBtn").textContent = $("gameId").value ? "ATUALIZAR JOGO" : "SALVAR JOGO";
   }
 });
 
@@ -549,24 +925,58 @@ function editarJogo(id){
   const jogo = jogosCache.find(j=>Number(j.id)===Number(id));
   if(!jogo) return;
 
+  limparFormulario();
+
   $("gameId").value = jogo.id;
   $("nome").value = jogo.nome || "";
   $("categoria").value = jogo.categoria || "Slots";
   $("fornecedor").value = jogo.fornecedor || "";
   $("tag").value = jogo.tag || "";
-  $("imagem").value = jogo.imagem || "";
   $("destaque").checked = jogo.destaque === true;
-  $("formTitle").textContent = "Editar jogo";
-  $("saveBtn").textContent = "Atualizar jogo";
 
+  imagemAtual = jogo.imagem || "";
+
+  if(imagemAtual){
+    mostrarPreview(imagemAtual);
+  }
+
+  $("formTitle").textContent = "Editar jogo";
+  $("saveBtn").textContent = "ATUALIZAR JOGO";
+
+  status("formStatus","Você está editando: "+jogo.nome);
   $("formCard").scrollIntoView({behavior:"smooth"});
+}
+
+function novoJogo(){
+  limparFormulario();
+  $("formCard").scrollIntoView({behavior:"smooth"});
+}
+
+function limparFormulario(){
+  $("gameForm").reset();
+  $("gameId").value = "";
+  $("formTitle").textContent = "Adicionar jogo";
+  $("saveBtn").textContent = "SALVAR JOGO";
+
+  imagemSelecionada = null;
+  imagemAtual = "";
+
+  if(imagemPreviewURL){
+    URL.revokeObjectURL(imagemPreviewURL);
+    imagemPreviewURL = null;
+  }
+
+  $("preview").innerHTML =
+    '<div class="preview-placeholder">A prévia da capa aparecerá aqui.</div>';
+
+  status("formStatus","");
 }
 
 async function excluirJogo(id){
   const jogo = jogosCache.find(j=>Number(j.id)===Number(id));
   if(!jogo) return;
 
-  if(!confirm("Deseja excluir o jogo "+jogo.nome+"?")) return;
+  if(!confirm("Deseja realmente excluir "+jogo.nome+" do catálogo?")) return;
 
   const {error} = await db
     .from("jogos")
@@ -574,7 +984,7 @@ async function excluirJogo(id){
     .eq("id",Number(id));
 
   if(error){
-    alert("Não foi possível excluir: "+error.message);
+    alert("Erro ao excluir: "+error.message);
     return;
   }
 
@@ -585,14 +995,6 @@ async function excluirJogo(id){
   await carregarJogos();
 }
 
-function limparFormulario(){
-  $("gameForm").reset();
-  $("gameId").value = "";
-  $("formTitle").textContent = "Adicionar jogo";
-  $("saveBtn").textContent = "Salvar jogo";
-  mostrarStatus("formStatus","");
-}
-
 db.auth.onAuthStateChange((event,session)=>{
   if(event === "SIGNED_OUT"){
     usuarioAtual = null;
@@ -600,7 +1002,7 @@ db.auth.onAuthStateChange((event,session)=>{
   }
 });
 
-iniciarPainel();
+iniciar();
 </script>
 </body>
 </html>
