@@ -361,6 +361,7 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
    <option value="Spinplay">Spinplay</option>
    <option value="Playson">Playson</option>
    <option value="DZ BET">DZ BET</option>
+   <option value="Outro">Outro</option>
   </select>
   <button class="search-button" onclick="alternarBusca()" aria-label="Pesquisar">⌕</button>
  </div>
@@ -545,32 +546,82 @@ if(window.supabase && window.supabase.createClient){
  supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 }
 
+/* CATÁLOGO DEMONSTRATIVO INICIAL */
 const jogosIniciais=[
- {id:1,nome:"4 Pots Riches",categoria:"Slots",fornecedor:"Playson",tag:"POPULAR",imagem:"https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=600"},
- {id:2,nome:"3 Lucky Rainbows",categoria:"Premium",fornecedor:"Spinplay",tag:"EXCLUSIVO",imagem:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600"},
- {id:3,nome:"Gates of Olympus",categoria:"Slots",fornecedor:"Pragmatic",tag:"DESTAQUE",imagem:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600"},
- {id:4,nome:"Royal Cards",categoria:"Cartas",fornecedor:"DZ BET",tag:"",imagem:"https://images.unsplash.com/photo-1603481546238-487240415921?w=600"},
- {id:5,nome:"Diamond World",categoria:"Premium",fornecedor:"DZ BET",tag:"NOVO",imagem:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600"},
- {id:6,nome:"Fire Spin",categoria:"Roleta",fornecedor:"Pragmatic",tag:"",imagem:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600"},
- {id:7,nome:"Golden Crown",categoria:"Slots",fornecedor:"Playson",tag:"POPULAR",imagem:"https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=600"},
- {id:8,nome:"Royal Spin",categoria:"Roleta",fornecedor:"Spinplay",tag:"",imagem:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600"},
- {id:9,nome:"Star World",categoria:"Premium",fornecedor:"DZ BET",tag:"NOVO",imagem:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600"}
+ {id:1,nome:"4 Pots Riches",categoria:"Slots",fornecedor:"Playson",tag:"POPULAR",imagem:"https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=600",destaque:true},
+ {id:2,nome:"3 Lucky Rainbows",categoria:"Premium",fornecedor:"Spinplay",tag:"EXCLUSIVO",imagem:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600",destaque:false},
+ {id:3,nome:"Gates of Olympus",categoria:"Slots",fornecedor:"Pragmatic",tag:"DESTAQUE",imagem:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600",destaque:true},
+ {id:4,nome:"Royal Cards",categoria:"Cartas",fornecedor:"DZ BET",tag:"",imagem:"https://images.unsplash.com/photo-1603481546238-487240415921?w=600",destaque:false},
+ {id:5,nome:"Diamond World",categoria:"Premium",fornecedor:"DZ BET",tag:"NOVO",imagem:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600",destaque:false},
+ {id:6,nome:"Fire Spin",categoria:"Roleta",fornecedor:"Pragmatic",tag:"",imagem:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600",destaque:false},
+ {id:7,nome:"Golden Crown",categoria:"Slots",fornecedor:"Playson",tag:"POPULAR",imagem:"https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=600",destaque:true},
+ {id:8,nome:"Royal Spin",categoria:"Roleta",fornecedor:"Spinplay",tag:"",imagem:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600",destaque:false},
+ {id:9,nome:"Star World",categoria:"Premium",fornecedor:"DZ BET",tag:"NOVO",imagem:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600",destaque:false}
 ];
 
 let jogos=[];
 let categoriaAtual="Todos";
+let catalogoCarregadoDoBanco=false;
 
-function carregarJogos(){
- try{
-  const salvo=localStorage.getItem("dzbet_jogos");
-  const dados=salvo?JSON.parse(salvo):null;
-  jogos=Array.isArray(dados)?dados:jogosIniciais.map(j=>({...j}));
- }catch(e){
+/* CARREGAR JOGOS DO SUPABASE */
+async function carregarJogos(){
+ const container=document.getElementById("games-container");
+ container.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:25px;color:#aaa18d;font-size:12px">Carregando catálogo...</div>';
+
+ if(!supabaseClient){
   jogos=jogosIniciais.map(j=>({...j}));
+  renderizarJogos();
+  return;
  }
+
+ try{
+  const {data,error}=await supabaseClient
+   .from("jogos")
+   .select("id,nome,categoria,fornecedor,tag,imagem,destaque")
+   .order("id",{ascending:true});
+
+  if(error)throw error;
+
+  if(Array.isArray(data)&&data.length>0){
+   jogos=data.map(j=>({
+    id:j.id,
+    nome:j.nome||"Jogo demonstrativo",
+    categoria:j.categoria||"Slots",
+    fornecedor:j.fornecedor||"DZ BET",
+    tag:j.tag||"",
+    imagem:j.imagem||"",
+    destaque:!!j.destaque
+   }));
+   catalogoCarregadoDoBanco=true;
+  }else{
+   jogos=jogosIniciais.map(j=>({...j}));
+   catalogoCarregadoDoBanco=false;
+  }
+
+ }catch(error){
+  console.error("Erro ao carregar catálogo:",error);
+  jogos=jogosIniciais.map(j=>({...j}));
+  catalogoCarregadoDoBanco=false;
+ }
+
  renderizarJogos();
 }
 
+/* ATUALIZAR CATÁLOGO QUANDO HOUVER ALTERAÇÕES */
+function observarCatalogo(){
+ if(!supabaseClient)return;
+
+ supabaseClient
+  .channel("dzbet-catalogo-publico")
+  .on(
+   "postgres_changes",
+   {event:"*",schema:"public",table:"jogos"},
+   ()=>carregarJogos()
+  )
+  .subscribe();
+}
+
+/* RENDERIZAR JOGOS */
 function renderizarJogos(){
  const container=document.getElementById("games-container");
  const busca=document.getElementById("game-search").value.toLowerCase().trim();
@@ -580,7 +631,7 @@ function renderizarJogos(){
  const filtrados=jogos.filter(jogo=>{
   const categoriaOk=categoriaAtual==="Todos"||
    jogo.categoria===categoriaAtual||
-   (categoriaAtual==="Populares"&&jogo.tag==="POPULAR");
+   (categoriaAtual==="Populares"&&(jogo.destaque||jogo.tag==="POPULAR"));
   const buscaOk=(jogo.nome||"").toLowerCase().includes(busca);
   const fornecedorOk=fornecedor==="Todos"||jogo.fornecedor===fornecedor;
   return categoriaOk&&buscaOk&&fornecedorOk;
@@ -589,31 +640,41 @@ function renderizarJogos(){
  filtrados.forEach(jogo=>{
   const article=document.createElement("article");
   article.className="game";
+
   const cover=document.createElement("div");
   cover.className="game-cover";
-  const img=document.createElement("img");
-  img.src=jogo.imagem||"";
-  img.alt=jogo.nome||"Jogo demonstrativo";
-  img.loading="lazy";
-  img.onerror=()=>{img.style.opacity=".15"};
-  cover.appendChild(img);
 
-  if(jogo.tag){
+  if(jogo.imagem){
+   const img=document.createElement("img");
+   img.src=jogo.imagem;
+   img.alt=jogo.nome||"Jogo demonstrativo";
+   img.loading="lazy";
+   img.onerror=()=>{img.style.opacity=".15"};
+   cover.appendChild(img);
+  }
+
+  const etiqueta=jogo.tag||(jogo.destaque?"DESTAQUE":"");
+
+  if(etiqueta){
    const tag=document.createElement("span");
    tag.className="game-tag";
-   tag.textContent=jogo.tag;
+   tag.textContent=etiqueta;
    cover.appendChild(tag);
   }
 
   const info=document.createElement("div");
   info.className="game-info";
+
   const nome=document.createElement("h3");
   nome.textContent=jogo.nome||"Jogo demonstrativo";
+
   const fornecedorNome=document.createElement("p");
   fornecedorNome.textContent=jogo.fornecedor||"DZ BET";
+
   const botao=document.createElement("button");
   botao.textContent="JOGAR ▶";
   botao.onclick=()=>abrirAvisoJogo(jogo.nome||"Jogo demonstrativo");
+
   info.append(nome,fornecedorNome,botao);
   article.append(cover,info);
   container.appendChild(article);
@@ -997,7 +1058,9 @@ async function copiarLink(link){
  }
 }
 
+/* INICIALIZAÇÃO */
 carregarJogos();
+observarCatalogo();
 iniciarAutenticacao();
 </script>
 
