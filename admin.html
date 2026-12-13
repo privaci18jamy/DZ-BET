@@ -88,6 +88,7 @@ input:focus,select:focus{border-color:var(--gold)}
   color:#171309;
 }
 .btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.6;cursor:wait}
 .btn-full{width:100%;margin-top:18px}
 .btn-secondary{
   background:#25251d;
@@ -151,7 +152,7 @@ input:focus,select:focus{border-color:var(--gold)}
 .game-info strong{display:block;margin-bottom:5px}
 .game-info small{color:var(--muted);font-size:12px}
 .game-actions{display:flex;gap:7px;flex-wrap:wrap}
-.status{font-size:13px;color:var(--muted);margin-top:12px}
+.status{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.5;overflow-wrap:anywhere}
 .hidden{display:none!important}
 .notice{
   background:#211e13;
@@ -192,7 +193,7 @@ input:focus,select:focus{border-color:var(--gold)}
     <label for="senha">Senha</label>
     <input id="senha" type="password" required autocomplete="current-password">
 
-    <button class="btn btn-full" type="submit">Entrar no painel</button>
+    <button id="loginBtn" class="btn btn-full" type="submit">Entrar no painel</button>
   </form>
   <p id="loginStatus" class="status"></p>
 </section>
@@ -280,7 +281,7 @@ input:focus,select:focus{border-color:var(--gold)}
 const SUPABASE_URL = "https://ygnfcfouwkgwjlptulrf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_WsaT0QZfysb3Zyj-l8M6ZA_jx4CX7WT";
 
-const supabase = window.supabase.createClient(
+const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
@@ -290,46 +291,19 @@ let jogosCache = [];
 
 const $ = id => document.getElementById(id);
 
-function mostrarStatus(id, mensagem, erro=false){
+function mostrarStatus(id,mensagem,erro=false){
   $(id).textContent = mensagem;
   $(id).style.color = erro ? "#e58b82" : "#a8cfae";
 }
 
 function escapar(valor){
-  return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
+  return String(valor ?? "").replace(/[&<>"']/g,caractere=>({
     "&":"&amp;",
     "<":"&lt;",
     ">":"&gt;",
     '"':"&quot;",
     "'":"&#39;"
   })[caractere]);
-}
-
-async function verificarAdmin(){
-  const {data:{session},error} = await supabase.auth.getSession();
-
-  if(error || !session){
-    mostrarLogin();
-    return;
-  }
-
-  usuarioAtual = session.user;
-
-  const {data,error:adminError} = await supabase
-    .from("administradores")
-    .select("user_id")
-    .eq("user_id",usuarioAtual.id)
-    .maybeSingle();
-
-  if(adminError || !data){
-    await supabase.auth.signOut();
-    usuarioAtual = null;
-    mostrarLogin();
-    mostrarStatus("loginStatus","Esta conta não possui autorização de administrador.",true);
-    return;
-  }
-
-  mostrarPainel();
 }
 
 function mostrarLogin(){
@@ -345,65 +319,146 @@ function mostrarPainel(){
   carregarJogos();
 }
 
+async function verificarPermissao(usuario){
+  if(!usuario || !usuario.id){
+    mostrarLogin();
+    mostrarStatus("loginStatus","Não foi possível identificar sua sessão. Entre novamente.",true);
+    return false;
+  }
+
+  usuarioAtual = usuario;
+
+  mostrarStatus("loginStatus","Verificando autorização administrativa...");
+
+  const {data,error} = await db
+    .from("administradores")
+    .select("user_id")
+    .eq("user_id",usuario.id)
+    .maybeSingle();
+
+  if(error){
+    mostrarLogin();
+    mostrarStatus(
+      "loginStatus",
+      "O login foi realizado, mas ocorreu um erro ao consultar a autorização: "+error.message,
+      true
+    );
+    return false;
+  }
+
+  if(!data){
+    usuarioAtual = null;
+    await db.auth.signOut();
+
+    mostrarLogin();
+    mostrarStatus(
+      "loginStatus",
+      "Sua conta entrou, mas não está cadastrada como administradora na tabela administradores.",
+      true
+    );
+    return false;
+  }
+
+  mostrarStatus("loginStatus","Acesso autorizado!");
+  mostrarPainel();
+  return true;
+}
+
 $("loginForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
   const email = $("email").value.trim();
   const senha = $("senha").value;
 
-  mostrarStatus("loginStatus","Verificando acesso...");
+  $("loginBtn").disabled = true;
+  $("loginBtn").textContent = "Verificando...";
+  mostrarStatus("loginStatus","Conectando ao Supabase...");
 
-  const {data,error} = await supabase.auth.signInWithPassword({
-    email,
-    password:senha
-  });
+  try{
+    const {data,error} = await db.auth.signInWithPassword({
+      email:email,
+      password:senha
+    });
 
-  if(error){
-    mostrarStatus("loginStatus","Não foi possível entrar. Confira e-mail e senha.",true);
-    return;
+    if(error){
+      mostrarLogin();
+      mostrarStatus(
+        "loginStatus",
+        "Erro no login: "+error.message,
+        true
+      );
+      return;
+    }
+
+    if(!data.user){
+      mostrarLogin();
+      mostrarStatus("loginStatus","O Supabase não retornou os dados da conta.",true);
+      return;
+    }
+
+    await verificarPermissao(data.user);
+
+  }catch(error){
+    mostrarLogin();
+    mostrarStatus(
+      "loginStatus",
+      "Erro inesperado: "+(error.message || String(error)),
+      true
+    );
+  }finally{
+    $("loginBtn").disabled = false;
+    $("loginBtn").textContent = "Entrar no painel";
   }
-
-  usuarioAtual = data.user;
-
-  const {data:admin,error:adminError} = await supabase
-    .from("administradores")
-    .select("user_id")
-    .eq("user_id",usuarioAtual.id)
-    .maybeSingle();
-
-  if(adminError || !admin){
-    await supabase.auth.signOut();
-    usuarioAtual = null;
-    mostrarStatus("loginStatus","Conta sem permissão administrativa.",true);
-    return;
-  }
-
-  mostrarPainel();
 });
 
+async function iniciarPainel(){
+  try{
+    const {data,error} = await db.auth.getSession();
+
+    if(error){
+      mostrarLogin();
+      mostrarStatus("loginStatus","Erro ao recuperar sessão: "+error.message,true);
+      return;
+    }
+
+    if(data.session && data.session.user){
+      await verificarPermissao(data.session.user);
+    }else{
+      mostrarLogin();
+    }
+  }catch(error){
+    mostrarLogin();
+    mostrarStatus("loginStatus","Erro de conexão: "+(error.message || String(error)),true);
+  }
+}
+
 async function sair(){
-  await supabase.auth.signOut();
+  await db.auth.signOut();
   usuarioAtual = null;
   jogosCache = [];
   limparFormulario();
   mostrarLogin();
+  mostrarStatus("loginStatus","Você saiu do painel.");
 }
 
 async function carregarJogos(){
+  if(!usuarioAtual) return;
+
   $("listaJogos").innerHTML = '<p class="empty">Carregando jogos...</p>';
 
-  const {data,error} = await supabase
+  const {data,error} = await db
     .from("jogos")
     .select("*")
     .order("id",{ascending:false});
 
   if(error){
     $("listaJogos").innerHTML =
-      '<p class="empty">Erro ao carregar. Confira a tabela e as permissões do Supabase.</p>';
+      '<p class="empty">Erro ao carregar jogos: '+escapar(error.message)+'</p>';
     return;
   }
 
   jogosCache = data || [];
+
   $("totalJogos").textContent = jogosCache.length;
   $("totalPopulares").textContent =
     jogosCache.filter(j=>j.destaque === true || j.tag === "POPULAR").length;
@@ -459,30 +514,35 @@ $("gameForm").addEventListener("submit",async event=>{
   $("saveBtn").textContent = "Salvando...";
   mostrarStatus("formStatus","Salvando no Supabase...");
 
-  let resultado;
+  try{
+    let resultado;
 
-  if(id){
-    resultado = await supabase
-      .from("jogos")
-      .update(jogo)
-      .eq("id",Number(id));
-  }else{
-    resultado = await supabase
-      .from("jogos")
-      .insert(jogo);
+    if(id){
+      resultado = await db
+        .from("jogos")
+        .update(jogo)
+        .eq("id",Number(id));
+    }else{
+      resultado = await db
+        .from("jogos")
+        .insert(jogo);
+    }
+
+    if(resultado.error){
+      mostrarStatus("formStatus","Erro ao salvar: "+resultado.error.message,true);
+      return;
+    }
+
+    limparFormulario();
+    mostrarStatus("formStatus","Jogo salvo com sucesso!");
+    await carregarJogos();
+
+  }catch(error){
+    mostrarStatus("formStatus","Erro inesperado: "+error.message,true);
+  }finally{
+    $("saveBtn").disabled = false;
+    $("saveBtn").textContent = $("gameId").value ? "Atualizar jogo" : "Salvar jogo";
   }
-
-  $("saveBtn").disabled = false;
-  $("saveBtn").textContent = "Salvar jogo";
-
-  if(resultado.error){
-    mostrarStatus("formStatus","Erro ao salvar: "+resultado.error.message,true);
-    return;
-  }
-
-  limparFormulario();
-  mostrarStatus("formStatus","Jogo salvo com sucesso!");
-  carregarJogos();
 });
 
 function editarJogo(id){
@@ -508,7 +568,7 @@ async function excluirJogo(id){
 
   if(!confirm("Deseja excluir o jogo "+jogo.nome+"?")) return;
 
-  const {error} = await supabase
+  const {error} = await db
     .from("jogos")
     .delete()
     .eq("id",Number(id));
@@ -522,7 +582,7 @@ async function excluirJogo(id){
     limparFormulario();
   }
 
-  carregarJogos();
+  await carregarJogos();
 }
 
 function limparFormulario(){
@@ -530,16 +590,17 @@ function limparFormulario(){
   $("gameId").value = "";
   $("formTitle").textContent = "Adicionar jogo";
   $("saveBtn").textContent = "Salvar jogo";
+  mostrarStatus("formStatus","");
 }
 
-supabase.auth.onAuthStateChange((event,session)=>{
+db.auth.onAuthStateChange((event,session)=>{
   if(event === "SIGNED_OUT"){
     usuarioAtual = null;
     mostrarLogin();
   }
 });
 
-verificarAdmin();
+iniciarPainel();
 </script>
 </body>
 </html>
