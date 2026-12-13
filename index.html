@@ -248,17 +248,17 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
 }
 @media(max-width:600px){
  body{padding-bottom:75px}
- .header{height:67px;padding:0 9px;gap:6px}
- .menu-button{width:28px}
- .menu-button span{width:23px}
- .logo{font-size:23px;letter-spacing:-1.5px}
- .header-right{gap:5px}
- .balance{min-width:88px;padding:7px 6px;gap:4px}
- .balance-icon{font-size:15px}
- .balance-info small{font-size:6px}
- .balance-info strong{font-size:12px}
- .deposit-button{display:none}
- .account-button{padding:11px 10px;font-size:9px}
+ .header{height:67px;padding:0 7px;gap:4px}
+ .menu-button{width:25px;flex-shrink:0}
+ .menu-button span{width:21px}
+ .logo{font-size:21px;letter-spacing:-1.5px}
+ .header-right{gap:4px}
+ .balance{min-width:78px;padding:7px 5px;gap:4px}
+ .balance-icon{font-size:14px}
+ .balance-info small{font-size:5px}
+ .balance-info strong{font-size:11px}
+ .deposit-button{display:block;padding:10px 7px;font-size:8px}
+ .account-button{padding:10px 7px;font-size:8px}
  .main{padding:11px}
  .hero{height:235px;padding:17px;background-position:60% center;border-radius:13px}
  .hero-label{font-size:9px;letter-spacing:2px}
@@ -308,9 +308,12 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
  .mobile-nav a:first-child{color:var(--gold2)}
 }
 @media(max-width:360px){
- .logo{font-size:21px}
- .balance{min-width:82px}
- .account-button{padding:10px 7px;font-size:8px}
+ .logo{font-size:19px}
+ .balance{min-width:72px}
+ .balance-info small{font-size:4px}
+ .deposit-button{padding:9px 5px;font-size:7px}
+ .account-button{padding:9px 5px;font-size:7px}
+ .header-right{gap:3px}
  .games{gap:6px}
  .game-info h3{font-size:8px}
 }
@@ -333,7 +336,7 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
    </div>
   </div>
   <button class="account-button" id="account-button" onclick="abrirConta()">MINHA CONTA</button>
-  <button class="deposit-button" onclick="abrirDeposito()">▣ DEMONSTRAÇÃO</button>
+  <button class="deposit-button" onclick="abrirDeposito()">▣ DEPOSITAR</button>
  </div>
 </header>
 
@@ -656,8 +659,8 @@ function fecharModal(event){
 
 function abrirDeposito(){
  abrirModal(
-  "ÁREA DEMONSTRATIVA",
-  "Este botão é apenas ilustrativo. A DZ BET está em versão de demonstração e não recebe dinheiro nem processa pagamentos."
+  "DEPÓSITO · DEMONSTRAÇÃO",
+  "Esta opção é apenas ilustrativa. A DZ BET está em versão de demonstração e não recebe dinheiro nem processa pagamentos."
  );
 }
 
