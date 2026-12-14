@@ -8,544 +8,469 @@
 <meta name="description" content="DZ BET — Plataforma visual demonstrativa premium.">
 <title>DZ BET | Plataforma Premium</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root{
- --bg:#080906;--panel:#11130e;--panel2:#191a13;
- --gold:#e6b934;--gold2:#ffdc70;--gold3:#9e7620;
- --text:#fffaf0;--muted:#aaa18d;--line:#493817;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;padding-bottom:78px}
-button,input,select{font-family:inherit}
-button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-.header{height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:0 22px;background:linear-gradient(180deg,#11120b,#080906);border-bottom:1px solid var(--gold3);position:sticky;top:0;z-index:50;box-shadow:0 5px 25px #000b}
-.menu-button{width:42px;height:42px;border:0;background:transparent;display:flex;flex-direction:column;justify-content:center;gap:6px;flex-shrink:0}
-.menu-button span{width:29px;height:4px;border-radius:5px;background:var(--gold)}
-.logo{font-size:34px;font-weight:1000;letter-spacing:-2px;white-space:nowrap;color:#fff}
-.logo span{color:var(--gold)}
-.logo small{color:var(--gold2);font-size:13px;vertical-align:top}
-.header-right{display:flex;align-items:center;gap:10px}
-.balance{display:flex;align-items:center;gap:5px;padding:5px 2px;border:0;background:transparent;min-width:auto;justify-content:center}
-.balance-info small{display:block;font-size:8px;color:var(--muted);letter-spacing:1px}
-.balance-info strong{display:block;font-size:15px;color:var(--gold2);margin-top:2px}
-.deposit-button,.account-button,.withdraw-button{border-radius:20px;padding:10px 13px;font-size:10px;font-weight:1000;white-space:nowrap}
-.deposit-button{border:0;background:linear-gradient(135deg,#ffe16b,#e4a900);color:#1b1300}
-.withdraw-button{border:1px solid var(--gold);background:#17140b;color:var(--gold2)}
-.account-button{background:transparent;color:var(--gold2);border:1px solid #65501f}
-.account-button.logged{background:#28200c;border-color:var(--gold)}
-.menu-overlay{display:none;position:fixed;inset:0;background:#000b;z-index:80}
-.menu-overlay.show{display:block}
-.side-menu{width:280px;max-width:85%;height:100%;background:#10110b;border-right:1px solid var(--gold3);padding:22px 16px}
-.side-menu-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line)}
-.side-menu-top strong{font-size:22px;color:var(--gold)}
-.side-menu-top button{background:none;color:white;border:0;font-size:25px}
-.menu-label{color:var(--gold3);font-size:10px;letter-spacing:2px;font-weight:bold;margin:23px 8px 10px}
-.menu-link{display:block;padding:13px 12px;border-radius:7px;color:#ddd2b9;font-size:13px;margin-bottom:5px}
-.menu-link:hover{background:#292113;color:var(--gold2)}
-.main{max-width:1500px;margin:auto;padding:17px 20px}
-.hero{height:350px;border:1px solid var(--gold);border-radius:17px;overflow:hidden;position:relative;display:flex;align-items:center;padding:35px;background:linear-gradient(90deg,#080906 0%,#080906e8 30%,#08090635 75%,#08090620),url("https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=1600") center/cover;box-shadow:0 10px 35px #0009}
-.hero-content{position:relative;z-index:2;max-width:520px}
-.hero-label{color:var(--gold2);font-size:11px;font-weight:bold;letter-spacing:3px}
-.hero h1{font-size:clamp(38px,5vw,65px);line-height:.98;margin:15px 0;letter-spacing:-2px}
-.hero h1 span{color:var(--gold)}
-.hero p{max-width:390px;color:#e0d5bd;font-size:13px;line-height:1.7}
-.hero-button{margin-top:22px;padding:14px 28px;border:0;border-radius:30px;background:linear-gradient(135deg,#ffe16b,#dca000);color:#1b1300;font-weight:1000;font-size:12px}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:18px}
-.stat{background:linear-gradient(120deg,#191a13,#10110c);border:1px solid #40351e;border-radius:13px;padding:17px 20px}
-.stat-top{display:flex;justify-content:space-between;align-items:center}
-.stat strong{font-size:25px;color:var(--gold)}
-.stat small{background:var(--gold);color:#1c1400;padding:5px 10px;border-radius:20px;font-size:9px;font-weight:1000}
-.stat p{margin-top:7px;font-size:12px;color:#d5cbb8}
-.categories{display:flex;gap:14px;overflow-x:auto;padding:20px 2px 12px;scrollbar-width:none}
-.categories::-webkit-scrollbar{display:none}
-.category{flex:1;min-width:100px;text-align:center;cursor:pointer;color:#e4dcc9}
-.category-icon{width:75px;height:75px;border:2px solid #77591b;border-radius:50%;margin:0 auto 9px;display:flex;align-items:center;justify-content:center;font-size:31px;color:var(--gold);background:radial-gradient(circle,#33250d,#11110c 75%)}
-.category:hover .category-icon,.category.active .category-icon{border-color:var(--gold2);background:radial-gradient(circle,#63440d,#15120a 75%)}
-.category span{font-size:11px;font-weight:bold;white-space:nowrap}
-.tools{display:flex;gap:12px;align-items:center;margin:8px 0 28px}
-.provider-select{flex:1;min-width:0;height:52px;border:2px solid var(--gold3);border-radius:30px;background:#11120d;color:var(--gold2);font-size:13px;font-weight:bold;text-align:center;outline:none;padding:0 15px}
-.search-button{width:52px;height:52px;flex-shrink:0;border:2px solid var(--gold);border-radius:50%;background:linear-gradient(145deg,#30240c,#11110b);color:var(--gold);font-size:22px}
-.search-box{display:none;width:100%;margin-bottom:20px;padding:14px;border:1px solid var(--gold3);border-radius:8px;background:#15150f;color:white;outline:none}
-.search-box.show{display:block}
-.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:24px 0 15px}
-.section-title h2{font-size:20px;display:flex;align-items:center;gap:10px}
-.section-title h2:before{content:"";display:block;width:5px;height:28px;background:var(--gold);border-radius:5px}
-.section-title button{border:1px solid var(--gold3);border-radius:25px;padding:10px 15px;background:#11110b;color:var(--gold2);font-size:10px;font-weight:bold}
-.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.game{min-width:0;overflow:hidden;border:1px solid #40351e;border-radius:12px;background:linear-gradient(160deg,#191a13,#0e0f0a);transition:.25s}
-.game:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 10px 25px #0009}
-.game-cover{aspect-ratio:3/4;width:100%;position:relative;overflow:hidden;background:#211b10}
-.game-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
-.game:hover .game-cover img{transform:scale(1.06)}
-.game-tag{position:absolute;top:8px;left:7px;padding:5px 7px;border-radius:4px;background:linear-gradient(135deg,#ffe16b,#d69c13);color:#1c1300;font-size:8px;font-weight:1000}
-.game-info{padding:11px}
-.game-info h3{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.game-info p{margin-top:5px;font-size:10px;color:var(--muted)}
-.game-info button{width:100%;margin-top:11px;padding:11px 5px;border:0;border-radius:25px;background:linear-gradient(135deg,#ffe16b,#dca000);color:#1b1300;font-weight:1000;font-size:10px}
-.empty-state{display:none;padding:35px 10px;text-align:center;border:1px dashed var(--gold3);border-radius:8px;color:var(--muted);font-size:13px}
-.feature{margin-top:30px;min-height:145px;padding:25px;border:1px solid var(--gold);border-radius:13px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:radial-gradient(circle at 90% 30%,#8b611d55,transparent 35%),linear-gradient(110deg,#30220b,#11110b 65%,#34240c)}
-.feature h2{color:var(--gold2);font-size:25px}
-.feature p{color:#d0c2a3;font-size:12px;margin-top:8px;line-height:1.7;max-width:480px}
-.feature-icon{font-size:65px;color:var(--gold)}
-.disclaimer{margin:23px 0;color:#a69b83;font-size:10px;line-height:1.8;text-align:center}
-.share-section{display:flex;justify-content:center;margin:18px 0 25px}
-.share-button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:340px;padding:15px 22px;border:1px solid var(--gold);border-radius:30px;background:linear-gradient(135deg,#29200d,#11110b);color:var(--gold2);font-size:11px;font-weight:1000;letter-spacing:1px}
-.share-button span{font-size:19px}
-footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:#8e846f;font-size:10px}
-footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
-.modal{display:none;position:fixed;inset:0;z-index:100;background:#000d;align-items:center;justify-content:center;padding:18px}
-.modal.show{display:flex}
-.modal-box{width:100%;max-width:380px;padding:25px;border:1px solid var(--gold);border-radius:14px;background:#13130d;text-align:center;box-shadow:0 20px 70px #000}
-.modal-box h2{color:var(--gold2);font-size:21px;margin-bottom:12px}
-.modal-box p{color:#c5b99f;font-size:12px;line-height:1.7}
-.modal-box button{margin-top:20px;padding:12px 25px;border:0;border-radius:25px;background:var(--gold);color:#171006;font-weight:bold}
-.unlock-modal{display:none;position:fixed;inset:0;z-index:110;background:#000e;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
-.unlock-modal.show{display:flex}
-.unlock-box{width:100%;max-width:390px;padding:28px 24px;border:1px solid var(--gold);border-radius:16px;background:linear-gradient(160deg,#1b190f,#0d0e09 75%);box-shadow:0 20px 80px #000;text-align:center}
-.unlock-symbol{width:65px;height:65px;margin:0 auto 17px;display:flex;align-items:center;justify-content:center;border:1px solid var(--gold3);border-radius:50%;background:#29200d;color:var(--gold2);font-size:29px}
-.unlock-label{font-size:9px;letter-spacing:3px;color:var(--gold3);font-weight:bold}
-.unlock-box h2{font-size:23px;color:var(--gold2);margin:12px 0}
-.unlock-game-name{font-size:13px;color:#e7dcc5;margin-bottom:18px}
-.unlock-price{font-size:36px;font-weight:1000;color:var(--gold2);margin:15px 0 5px}
-.unlock-caption{font-size:10px;color:#a99e87}
-.unlock-description{font-size:12px;line-height:1.7;color:#c5b99f;margin:20px 0}
-.unlock-button{width:100%;padding:15px;border:0;border-radius:25px;background:linear-gradient(135deg,#ffe16b,#dca000);color:#1b1300;font-weight:1000;font-size:11px}
-.unlock-close{width:100%;margin-top:12px;padding:12px;border:1px solid #65501f;border-radius:25px;background:transparent;color:#d9cba9;font-weight:bold;font-size:11px}
-.unlock-notice{font-size:9px;color:#8f856f;line-height:1.6;margin-top:17px}
-.account-modal{display:none;position:fixed;inset:0;z-index:120;background:#000e;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
-.account-modal.show{display:flex}
-.account-box{width:100%;max-width:410px;background:#11120c;border:1px solid var(--gold);border-radius:15px;padding:25px;box-shadow:0 20px 70px #000;position:relative}
-.account-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.account-top h2{color:var(--gold2);font-size:23px}
-.account-close{background:none;border:0;color:#fff;font-size:27px}
-.account-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
-.account-tabs button{padding:12px;border:1px solid var(--gold3);border-radius:7px;background:#191a13;color:#bdb29a;font-size:11px;font-weight:bold}
-.account-tabs button.active{background:var(--gold);color:#171006;border-color:var(--gold)}
-.account-form{display:none}
-.account-form.active{display:block}
-.account-form label{display:block;color:var(--gold2);font-size:11px;margin:13px 0 7px}
-.account-form input{width:100%;height:46px;padding:0 13px;border-radius:7px;border:1px solid #59451d;background:#090a07;color:white;outline:none;font-size:13px}
-.account-form input:focus{border-color:var(--gold)}
-.account-submit{width:100%;margin-top:20px;padding:14px;border:0;border-radius:25px;background:linear-gradient(135deg,#ffe16b,#dca000);color:#1b1300;font-size:12px;font-weight:1000}
-.account-message{font-size:12px;line-height:1.6;margin-top:14px;text-align:center;min-height:18px;color:var(--gold2)}
-.account-description{font-size:11px;line-height:1.6;color:#bdb29a;margin-bottom:15px}
-.account-user{text-align:center;padding:12px 0}
-.account-avatar{width:65px;height:65px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 13px;color:var(--gold2);font-size:27px;background:#25200f}
-.account-user h3{font-size:19px;color:var(--gold2);margin-bottom:7px}
-.account-user p{font-size:12px;color:#bdb29a;overflow-wrap:anywhere}
-.logout-button{width:100%;margin-top:22px;padding:13px;border:1px solid #76501d;border-radius:25px;background:#24170c;color:#ffcf9c;font-weight:bold}
-.withdraw-modal{display:none;position:fixed;inset:0;z-index:130;background:#000e;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
-.withdraw-modal.show{display:flex}
-.withdraw-box{width:100%;max-width:420px;padding:25px 22px;border:1px solid var(--gold);border-radius:15px;background:linear-gradient(160deg,#1b190f,#0d0e09);box-shadow:0 20px 70px #000}
-.withdraw-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.withdraw-top h2{font-size:22px;color:var(--gold2)}
-.withdraw-close{background:none;border:0;color:#fff;font-size:27px}
-.withdraw-description{font-size:12px;color:#c5b99f;line-height:1.6;margin-bottom:17px}
-.withdraw-box label{display:block;color:var(--gold2);font-size:11px;font-weight:bold;margin:14px 0 7px}
-.withdraw-box input,.withdraw-box select{width:100%;height:47px;padding:0 13px;border:1px solid #59451d;border-radius:7px;background:#090a07;color:white;outline:none;font-size:13px}
-.withdraw-box input:focus,.withdraw-box select:focus{border-color:var(--gold)}
-.withdraw-action{width:100%;padding:14px;margin-top:17px;border:0;border-radius:25px;background:linear-gradient(135deg,#ffe16b,#dca000);color:#1b1300;font-size:12px;font-weight:1000}
-.withdraw-secondary{width:100%;padding:12px;margin-top:10px;border:1px solid #65501f;border-radius:25px;background:transparent;color:#d9cba9;font-size:11px;font-weight:bold}
-.withdraw-message{min-height:18px;margin-top:13px;text-align:center;font-size:12px;line-height:1.6;color:var(--gold2)}
-.pix-registration{display:none;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
-.pix-registration.show{display:block}
-.pix-registration h3{font-size:16px;color:var(--gold2);margin-bottom:8px}
-.pix-registration p{font-size:11px;color:#bdb29a;line-height:1.6;margin-bottom:12px}
-.withdraw-notice{font-size:9px;color:#8f856f;line-height:1.6;margin-top:16px;text-align:center}
+:root{--bg:#080906;--panel:#11130e;--gold:#e6b934;--gold2:#ffdc70;--gold3:#8d681d;--text:#fffaf0;--muted:#aaa18d;--line:#493817}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;padding-bottom:88px}button,input,select{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}
+.header{height:72px;display:grid;grid-template-columns:55px 1fr 55px;align-items:center;padding:0 17px;background:linear-gradient(#12130d,#080906);border:1px solid var(--gold3);border-radius:0 0 25px 25px;position:sticky;top:0;z-index:50;box-shadow:0 5px 22px #000b}
+.menu-button{width:42px;height:42px;border:0;background:none;display:flex;flex-direction:column;justify-content:center;gap:6px}.menu-button span{height:5px;width:29px;background:var(--gold2);border-radius:8px}
+.logo-wrap{text-align:center;white-space:nowrap}.logo{font-family:Georgia,serif;font-size:clamp(27px,5vw,42px);font-weight:1000;font-style:italic;letter-spacing:-2px;color:#ffe9a0;text-shadow:0 2px 2px #8d5b08,0 0 16px #e6b93488}.logo span{color:#dca82c}.demo-badge{display:inline-block;vertical-align:middle;margin-left:8px;padding:6px 10px;border:1px solid #31c94f;border-radius:12px;background:linear-gradient(#16852d,#064d1c);color:#c8ffd0;font-size:12px;font-weight:1000;letter-spacing:.5px}
+.profile-button{width:48px;height:48px;border:2px solid var(--gold2);border-radius:50%;background:radial-gradient(circle,#34270d,#080906);color:var(--gold2);font-size:27px;display:grid;place-items:center}
+.wallet-bar{max-width:1500px;margin:0 auto 12px;padding:12px 18px;min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--gold3);border-radius:0 0 22px 22px;background:linear-gradient(100deg,#15150e,#080906 70%);box-shadow:0 6px 18px #0008}
+.wallet-info{display:flex;align-items:center;gap:12px;min-width:0}.wallet-icon{font-size:31px;color:var(--gold2)}.wallet-info small{display:block;color:#c9bda2;font-size:11px;letter-spacing:.6px}.wallet-info strong{display:block;color:var(--gold2);font-size:clamp(20px,4vw,29px);margin-top:3px}
+.deposit-button{border:0;border-radius:30px;padding:14px 23px;background:linear-gradient(135deg,#ffe77c,#e4a900);color:#1a1200;font-weight:1000;font-size:14px;white-space:nowrap;box-shadow:0 0 16px #e6b93455}
+.main{max-width:1500px;margin:auto;padding:0 18px}
+.hero{height:clamp(230px,38vw,390px);position:relative;overflow:hidden;border:1px solid var(--gold);border-radius:22px;background:#120e07;box-shadow:0 8px 28px #000a}
+.hero-slide{position:absolute;inset:0;display:flex;align-items:center;padding:clamp(18px,4vw,48px);opacity:0;visibility:hidden;transition:opacity .45s;background-position:center;background-size:cover}
+.hero-slide.active{opacity:1;visibility:visible}
+.hero-slide:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080906f5 0%,#080906d9 34%,#08090640 75%,#08090620)}
+.hero-content{position:relative;z-index:1;max-width:520px}.hero-crown{font-size:23px;color:var(--gold2)}.hero h1{font-family:Georgia,serif;font-size:clamp(31px,6vw,66px);font-style:italic;line-height:.98;color:#ffe9a0;text-shadow:0 3px 10px #000;margin:8px 0}.hero h1 span{display:block;color:var(--gold2);font-family:Arial,sans-serif;font-style:normal;text-transform:uppercase;font-size:.72em;letter-spacing:-1px}.hero p{max-width:390px;color:#fff1d0;font-size:clamp(10px,1.6vw,14px);font-weight:bold;line-height:1.5;text-transform:uppercase}
+.hero-button{margin-top:18px;padding:12px 22px;border:0;border-radius:28px;background:linear-gradient(135deg,#ffe77c,#e4a900);color:#1a1200;font-weight:1000;font-size:12px;box-shadow:0 4px 15px #0008}
+.hero-arrow{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:42px;height:52px;border:1px solid #d8ae43;border-radius:25px;background:#080906aa;color:white;font-size:29px}.hero-arrow.prev{left:10px}.hero-arrow.next{right:10px}.hero-dots{position:absolute;z-index:4;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:9px}.hero-dots button{width:10px;height:10px;border:0;border-radius:50%;background:#888}.hero-dots button.active{background:var(--gold2);box-shadow:0 0 9px var(--gold)}
+.category-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:17px 0 29px;border:1px solid var(--gold3);border-radius:20px;overflow:hidden;background:linear-gradient(110deg,#191911,#090a07);box-shadow:0 5px 18px #0008}
+.category{min-width:0;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:0;border-right:1px solid #4b3a19;background:transparent;color:#e9d7a5}.category:last-child{border-right:0}.category-icon{width:68px;height:68px;display:grid;place-items:center;font-size:35px;color:var(--gold2);filter:drop-shadow(0 0 6px #ffbd35cc) drop-shadow(0 2px 2px #000);background:radial-gradient(circle at 50% 35%,#4a330d66,transparent 70%)}.category-icon svg{width:58px;height:58px;display:block;overflow:visible}.category-icon svg .metal{fill:url(#metal)}.category-icon svg .edge{fill:none;stroke:#fff0a0;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.category-icon svg .dark{fill:#241606}.category-icon svg .glint{fill:#fff6bd;filter:drop-shadow(0 0 3px #fff0a0)}.category span{font-size:11px;font-weight:1000;white-space:nowrap}.category.active,.category:hover{background:linear-gradient(#38290d88,#1a160c)}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:24px 0 15px}.section-title h2{display:flex;align-items:center;gap:10px;font-size:clamp(17px,3vw,26px);color:var(--gold2)}.section-title h2:before{content:"";height:30px;width:7px;border-radius:8px;background:var(--gold)}.section-title button{border:0;background:none;color:var(--gold2);font-weight:1000;font-size:12px;white-space:nowrap}
+.tools{display:flex;gap:10px;margin:0 0 18px}.provider-select,.search-box{height:43px;border:1px solid var(--gold3);border-radius:25px;background:#11120d;color:var(--gold2);padding:0 14px;outline:none}.provider-select{flex:1}.search-button{width:44px;border:1px solid var(--gold);border-radius:50%;background:#211a0b;color:var(--gold2);font-size:22px}.search-box{display:none;width:100%;margin-bottom:16px}.search-box.show{display:block}
+.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.game{min-width:0;overflow:hidden;border:1px solid #76591f;border-radius:14px;background:linear-gradient(160deg,#191a13,#0e0f0a);box-shadow:0 4px 13px #0008}.game-cover{aspect-ratio:3/4;position:relative;overflow:hidden;background:#211b10}.game-cover img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .3s}.game:hover img{transform:scale(1.05)}.game-tag{position:absolute;top:6px;left:6px;padding:4px 6px;border-radius:5px;background:linear-gradient(135deg,#ffe16b,#d69c13);color:#1c1300;font-size:8px;font-weight:1000}.game-info{padding:9px}.game-info h3{font-size:clamp(9px,1.2vw,14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.game-info p{font-size:9px;color:var(--muted);margin-top:4px}.game-info button{width:100%;margin-top:9px;padding:9px 3px;border:0;border-radius:22px;background:linear-gradient(135deg,#ffe77c,#dca000);color:#1b1300;font-size:10px;font-weight:1000}
+.empty-state{display:none;padding:30px;text-align:center;border:1px dashed var(--gold3);border-radius:10px;color:var(--muted)}
+.feature{margin-top:26px;min-height:145px;padding:20px 25px;border:1px solid var(--gold);border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:15px;background:radial-gradient(circle at 90% 30%,#8b611d77,transparent 35%),linear-gradient(110deg,#30220b,#11110b 65%,#34240c)}.feature h2{font-family:Georgia,serif;font-size:clamp(25px,5vw,42px);font-style:italic;color:#ffe9a0}.feature h3{font-size:clamp(16px,3vw,25px);color:var(--gold2);margin-top:2px}.feature p{font-size:11px;color:#d0c2a3;margin-top:7px}.feature-icon{font-size:clamp(42px,8vw,75px);color:var(--gold2)}
+.disclaimer{margin:20px 0;color:#a69b83;font-size:10px;line-height:1.7;text-align:center}.share-section{display:flex;justify-content:center;margin:18px 0 25px}.share-button{width:100%;max-width:340px;padding:14px;border:1px solid var(--gold);border-radius:30px;background:#19150b;color:var(--gold2);font-size:11px;font-weight:1000}
+footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:#8e846f;font-size:10px}footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
 .mobile-nav{display:none}
-@media(max-width:900px){.hero{height:300px}.main{padding:14px}.games{gap:11px}}
+.menu-overlay,.modal,.unlock-modal,.account-modal,.withdraw-modal{display:none;position:fixed;inset:0;background:#000d;z-index:100;align-items:center;justify-content:center;padding:16px;overflow-y:auto}.menu-overlay.show,.modal.show,.unlock-modal.show,.account-modal.show,.withdraw-modal.show{display:flex}.menu-overlay{z-index:90;justify-content:flex-start;padding:0}.side-menu{width:285px;max-width:85%;height:100%;background:#10110b;border-right:1px solid var(--gold3);padding:22px 16px}.side-menu-top,.account-top,.withdraw-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:15px;border-bottom:1px solid var(--line)}.side-menu-top strong{font-size:22px;color:var(--gold)}.side-menu-top button,.account-close,.withdraw-close{background:none;color:white;border:0;font-size:27px}.menu-label{color:var(--gold3);font-size:10px;letter-spacing:2px;font-weight:bold;margin:22px 8px 10px}.menu-link{display:block;padding:13px 12px;border-radius:7px;color:#ddd2b9;font-size:13px;margin-bottom:5px}.menu-link:hover{background:#292113;color:var(--gold2)}
+.modal-box,.unlock-box,.account-box,.withdraw-box{width:100%;max-width:410px;padding:24px;border:1px solid var(--gold);border-radius:15px;background:linear-gradient(160deg,#1b190f,#0d0e09);box-shadow:0 20px 70px #000}.modal-box{text-align:center}.modal-box h2,.unlock-box h2{color:var(--gold2);margin-bottom:12px}.modal-box p,.unlock-box p{font-size:12px;line-height:1.7;color:#c5b99f}.modal-box button{margin-top:18px;padding:12px 25px;border:0;border-radius:25px;background:var(--gold);font-weight:bold}
+.unlock-box{text-align:center}.unlock-symbol,.account-avatar{width:62px;height:62px;border:1px solid var(--gold3);border-radius:50%;display:grid;place-items:center;margin:0 auto 13px;background:#29200d;color:var(--gold2);font-size:28px}.unlock-label{font-size:9px;letter-spacing:2px;color:var(--gold3)}.unlock-game-name{margin:10px 0}.unlock-price{font-size:32px;color:var(--gold2);font-weight:1000;margin:14px}.unlock-caption,.unlock-notice,.withdraw-notice{font-size:10px;color:#9b9079;line-height:1.6}.unlock-button,.account-submit,.withdraw-action{width:100%;margin-top:17px;padding:14px;border:0;border-radius:25px;background:linear-gradient(135deg,#ffe16b,#dca000);color:#1b1300;font-weight:1000}.account-top{margin-bottom:18px}.account-top h2,.withdraw-top h2{color:var(--gold2);font-size:22px}.account-description,.withdraw-description{font-size:11px;line-height:1.6;color:#bdb29a;margin-bottom:14px}.account-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}.account-tabs button{padding:11px;border:1px solid var(--gold3);border-radius:7px;background:#191a13;color:#bdb29a;font-size:11px;font-weight:bold}.account-tabs button.active{background:var(--gold);color:#171006}.account-form{display:none}.account-form.active{display:block}.account-form label,.withdraw-box label{display:block;color:var(--gold2);font-size:11px;margin:13px 0 7px}.account-form input,.withdraw-box input,.withdraw-box select{width:100%;height:44px;padding:0 12px;border-radius:7px;border:1px solid #59451d;background:#090a07;color:white;outline:none;font-size:13px}.account-message,.withdraw-message{font-size:12px;line-height:1.6;margin-top:12px;text-align:center;min-height:18px;color:var(--gold2)}.account-user{text-align:center;padding:12px 0}.account-user h3{color:var(--gold2);margin-bottom:7px}.account-user p{font-size:12px;color:#bdb29a;overflow-wrap:anywhere}.logout-button{width:100%;margin-top:20px;padding:13px;border:1px solid #76501d;border-radius:25px;background:#24170c;color:#ffcf9c;font-weight:bold}
+.withdraw-top{margin-bottom:16px}.pix-registration{display:none;margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}.pix-registration.show{display:block}.pix-registration h3{font-size:16px;color:var(--gold2);margin-bottom:8px}.pix-registration p{font-size:11px;color:#bdb29a;line-height:1.6}
 @media(max-width:600px){
- body{padding-bottom:75px}
- .header{height:67px;padding:0 7px;gap:4px}
- .menu-button{width:25px;flex-shrink:0}
- .menu-button span{width:21px}
- .logo{font-size:21px;letter-spacing:-1.5px}
- .header-right{gap:4px}
- .balance{min-width:0;padding:4px 2px}
- .balance-info small{font-size:6px;letter-spacing:.3px}
- .balance-info strong{font-size:11px}
- .deposit-button,.account-button,.withdraw-button{padding:8px 6px;font-size:7px;border-radius:15px}
- .account-button .desktop-label{display:none}
- .account-button .mobile-label{display:inline}
- .main{padding:11px}
- .hero{height:235px;padding:17px;background-position:60% center;border-radius:13px}
- .hero-label{font-size:9px;letter-spacing:2px}
- .hero h1{font-size:35px;margin:12px 0}
- .hero p{font-size:10px;max-width:220px}
- .hero-button{padding:12px 17px;font-size:10px}
- .stats{gap:9px;margin-top:12px}
- .stat{padding:12px 10px;border-radius:12px}
- .stat strong{font-size:17px}
- .stat small{font-size:7px;padding:4px 6px}
- .stat p{font-size:9px;line-height:1.4}
- .categories{gap:13px;padding-top:17px}
- .category{min-width:83px}
- .category-icon{width:62px;height:62px;font-size:25px}
- .category span{font-size:9px}
- .tools{gap:9px;margin:7px 0 22px}
- .provider-select{height:47px;font-size:11px}
- .search-button{width:47px;height:47px}
- .section-title{margin:22px 0 12px}
- .section-title h2{font-size:15px;gap:7px}
- .section-title h2:before{height:23px}
- .section-title button{padding:9px 10px;font-size:8px}
- .games{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
- .game{border-radius:9px}
- .game-info{padding:8px 5px}
- .game-info h3{font-size:9px}
- .game-info p{font-size:8px}
- .game-info button{padding:9px 2px;font-size:8px;margin-top:8px}
- .game-tag{font-size:6px;padding:4px}
- .feature{padding:17px;min-height:110px}
- .feature h2{font-size:17px}
- .feature p{font-size:10px}
- .feature-icon{font-size:40px}
- .share-section{margin:15px 0 20px}
- .share-button{max-width:100%;padding:14px;font-size:10px}
- .mobile-nav{display:flex;height:68px;position:fixed;bottom:0;left:0;width:100%;z-index:60;align-items:center;justify-content:space-around;background:#0c0d08;border-top:1px solid var(--gold3);box-shadow:0 -7px 25px #000b}
- .mobile-nav a,.mobile-nav button{flex:1;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;color:#a99d82;font-size:8px;background:transparent;border:0}
- .mobile-nav b{font-size:20px}
- .mobile-nav a:first-child{color:var(--gold2)}
- .unlock-box{padding:25px 19px}
- .withdraw-box{padding:22px 17px}
+ body{padding-bottom:78px}.header{height:63px;grid-template-columns:39px 1fr 42px;padding:0 10px}.menu-button{width:30px}.menu-button span{width:25px;height:4px}.logo{font-size:30px}.demo-badge{font-size:9px;padding:5px 7px;margin-left:4px}.profile-button{width:39px;height:39px;font-size:22px}
+ .wallet-bar{min-height:67px;margin-bottom:10px;padding:9px 11px;border-radius:0 0 17px 17px}.wallet-icon{font-size:25px}.wallet-info{gap:8px}.wallet-info small{font-size:8px}.wallet-info strong{font-size:21px}.deposit-button{padding:12px 14px;font-size:11px}
+ .main{padding:0 10px}.hero{height:235px;border-radius:16px}.hero-slide{padding:15px}.hero-slide:before{background:linear-gradient(90deg,#080906f2,#080906bd 48%,#08090638)}.hero-content{max-width:72%}.hero-crown{font-size:17px}.hero h1{font-size:35px;margin:8px 0}.hero p{font-size:9px}.hero-button{padding:10px 14px;font-size:9px;margin-top:13px}.hero-arrow{width:30px;height:40px;font-size:22px}.hero-arrow.prev{left:5px}.hero-arrow.next{right:5px}.hero-dots{bottom:8px}
+ .category-strip{margin:12px 0 23px;border-radius:15px}.category{min-height:83px;gap:5px}.category-icon{width:49px;height:49px}.category-icon svg{width:46px;height:46px}.category span{font-size:8px}
+ .section-title{margin:19px 0 11px}.section-title h2{font-size:15px;gap:7px}.section-title h2:before{height:24px;width:5px}.section-title button{font-size:9px}
+ .tools{gap:7px;margin-bottom:13px}.provider-select{height:39px;font-size:10px}.search-button{width:39px;font-size:19px}
+ .games{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.game{border-radius:9px}.game-info{padding:6px 4px}.game-info h3{font-size:8px}.game-info p{font-size:7px}.game-info button{font-size:8px;padding:8px 1px;margin-top:7px}.game-tag{font-size:6px;top:4px;left:3px;padding:3px}
+ .feature{min-height:105px;padding:14px;border-radius:14px}.feature h2{font-size:24px}.feature h3{font-size:14px}.feature p{font-size:9px}.mobile-nav{display:flex;height:70px;position:fixed;bottom:0;left:0;width:100%;z-index:60;align-items:center;justify-content:space-around;background:#0c0d08;border:1px solid var(--gold3);border-radius:20px 20px 0 0;box-shadow:0 -7px 25px #000b}.mobile-nav a,.mobile-nav button{flex:1;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;color:#b8aa8b;font-size:9px;background:transparent;border:0}.mobile-nav b{font-size:21px;color:var(--gold2)}.mobile-nav a:first-child{background:linear-gradient(#3c2d0d66,transparent);color:var(--gold2)}
 }
-@media(min-width:601px){.account-button .mobile-label{display:none}}
-@media(max-width:360px){
- .logo{font-size:18px}
- .header{padding:0 4px;gap:2px}
- .header-right{gap:2px}
- .balance-info small{font-size:5px}
- .balance-info strong{font-size:9px}
- .deposit-button,.account-button,.withdraw-button{padding:8px 4px;font-size:6px}
- .games{gap:6px}
- .game-info h3{font-size:8px}
-}
+@media(max-width:360px){.wallet-info small{font-size:7px}.deposit-button{padding:11px 9px;font-size:10px}.logo{font-size:26px}.category span{font-size:7px}.games{gap:4px}.game-info h3{font-size:7px}}
 </style>
 </head>
 <body>
-
 <header class="header">
  <button class="menu-button" onclick="abrirMenu()" aria-label="Abrir menu"><span></span><span></span><span></span></button>
- <div class="logo">DZ<span>BET</span><small>♛</small></div>
- <div class="header-right">
-  <div class="balance"><div class="balance-info"><small>SALDO DEMONSTRATIVO</small><strong>R$ 0,00</strong></div></div>
-  <button class="account-button" id="account-button" onclick="abrirConta()"><span class="desktop-label">MINHA CONTA</span><span class="mobile-label">CONTA</span></button>
-  <button class="deposit-button" onclick="abrirDeposito()">DEPOSITAR</button>
-  <button class="withdraw-button" onclick="abrirSaque()">SACAR</button>
- </div>
+ <div class="logo-wrap"><span class="logo">DZ<span>BET</span></span><span class="demo-badge">DEMO</span></div>
+ <button class="profile-button" onclick="abrirConta()" aria-label="Minha conta">♙</button>
 </header>
-
+<div class="wallet-bar">
+ <div class="wallet-info"><span class="wallet-icon">▣</span><div><small>SALDO DEMONSTRATIVO</small><strong>R$ 0,00</strong></div></div>
+ <button class="deposit-button" onclick="abrirDeposito()">▣ &nbsp; DEPOSITAR</button>
+</div>
 <div class="menu-overlay" id="menu-overlay" onclick="fecharMenu(event)">
- <aside class="side-menu">
-  <div class="side-menu-top"><strong>DZ BET ♛</strong><button onclick="fecharMenu()">×</button></div>
-  <div class="menu-label">MENU PRINCIPAL</div>
-  <a class="menu-link" href="#inicio" onclick="fecharMenu()">⌂ &nbsp; Início</a>
-  <a class="menu-link" href="#categorias" onclick="fecharMenu()">▦ &nbsp; Categorias</a>
-  <a class="menu-link" href="#jogos" onclick="fecharMenu()">🎮 &nbsp; Todos os jogos</a>
-  <a class="menu-link" href="#jogos" onclick="fecharMenu()">🔥 &nbsp; Populares</a>
-  <div class="menu-label">EXPERIÊNCIA</div>
-  <a class="menu-link" href="#destaque" onclick="fecharMenu()">♛ &nbsp; DZ Premium</a>
-  <a class="menu-link" href="#suporte" onclick="fecharMenu()">◉ &nbsp; Suporte</a>
+ <aside class="side-menu"><div class="side-menu-top"><strong>DZ BET ♛</strong><button onclick="fecharMenu()">×</button></div>
+ <div class="menu-label">MENU PRINCIPAL</div>
+ <a class="menu-link" href="#inicio" onclick="fecharMenu()">⌂ &nbsp; Início</a><a class="menu-link" href="#categorias" onclick="fecharMenu()">▦ &nbsp; Categorias</a><a class="menu-link" href="#jogos" onclick="fecharMenu()">🎮 &nbsp; Todos os jogos</a><a class="menu-link" href="#destaque" onclick="fecharMenu()">♛ &nbsp; Destaques</a>
+ <div class="menu-label">CONTA E DEMONSTRAÇÃO</div><a class="menu-link" href="#" onclick="abrirConta();fecharMenu()">♙ &nbsp; Minha conta</a><a class="menu-link" href="#" onclick="abrirSaque();fecharMenu()">↗ &nbsp; Saque demonstrativo</a><a class="menu-link" href="#suporte" onclick="fecharMenu()">◉ &nbsp; Suporte</a>
  </aside>
 </div>
-
 <main class="main" id="inicio">
- <section class="hero">
-  <div class="hero-content">
-   <div class="hero-label">♛ &nbsp; BEM-VINDO À DZ BET</div>
-   <h1>SUA PLATAFORMA<br><span>PREMIUM.</span></h1>
-   <p>Explore uma experiência visual exclusiva, com jogos demonstrativos e uma identidade feita para impressionar.</p>
-   <button class="hero-button" onclick="irParaJogos()">EXPLORAR JOGOS &nbsp; ▶</button>
-  </div>
+ <section class="hero" aria-label="Destaques DZ BET">
+  <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=1600')"><div class="hero-content"><div class="hero-crown">♛</div><h1>DZ BET<span>SUA PLATAFORMA PREMIUM</span></h1><p>JOGUE, EXPLORE E DIVIRTA-SE!</p><button class="hero-button" onclick="irParaJogos()">EXPLORAR JOGOS ▶</button></div></div>
+  <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1600')"><div class="hero-content"><div class="hero-crown">✦</div><h1>EXPERIÊNCIA<span>VISUAL EXCLUSIVA</span></h1><p>DESCUBRA O CATÁLOGO DEMONSTRATIVO DZ BET.</p><button class="hero-button" onclick="irParaJogos()">VER CATÁLOGO ▶</button></div></div>
+  <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=1600')"><div class="hero-content"><div class="hero-crown">💎</div><h1>DZ PREMIUM<span>UM NOVO VISUAL</span></h1><p>UMA PLATAFORMA FEITA PARA IMPRESSIONAR.</p><button class="hero-button" onclick="irParaJogos()">CONHECER ▶</button></div></div>
+  <button class="hero-arrow prev" onclick="mudarSlide(-1)" aria-label="Banner anterior">‹</button><button class="hero-arrow next" onclick="mudarSlide(1)" aria-label="Próximo banner">›</button>
+  <div class="hero-dots" id="hero-dots"><button class="active" onclick="irSlide(0)" aria-label="Banner 1"></button><button onclick="irSlide(1)" aria-label="Banner 2"></button><button onclick="irSlide(2)" aria-label="Banner 3"></button></div>
  </section>
-
- <section class="stats">
-  <div class="stat"><div class="stat-top"><strong>23.894.358 R$</strong><small>7D</small></div><p>Exemplo demonstrativo de movimentação</p></div>
-  <div class="stat"><div class="stat-top"><strong>62.602</strong><small>DEMO</small></div><p>Indicador ilustrativo de usuários</p></div>
- </section>
-
- <section id="categorias">
-  <div class="categories">
-   <div class="category active" data-category="Todos" onclick="filtrarCategoria(this,'Todos')"><div class="category-icon">✦</div><span>TODOS</span></div>
-   <div class="category" data-category="Slots" onclick="filtrarCategoria(this,'Slots')"><div class="category-icon">🎰</div><span>SLOTS</span></div>
-   <div class="category" data-category="Roleta" onclick="filtrarCategoria(this,'Roleta')"><div class="category-icon">🎡</div><span>ROLETA</span></div>
-   <div class="category" data-category="Cartas" onclick="filtrarCategoria(this,'Cartas')"><div class="category-icon">🃏</div><span>CARTAS</span></div>
-   <div class="category" data-category="Premium" onclick="filtrarCategoria(this,'Premium')"><div class="category-icon">💎</div><span>PREMIUM</span></div>
-   <div class="category" data-category="Populares" onclick="filtrarCategoria(this,'Populares')"><div class="category-icon">🔥</div><span>POPULARES</span></div>
-  </div>
- </section>
-
- <div class="tools">
-  <select class="provider-select" id="provider-select" onchange="renderizarJogos()">
-   <option value="Todos">FORNECEDORES · TODOS</option>
-   <option value="Pragmatic">Pragmatic</option>
-   <option value="Spinplay">Spinplay</option>
-   <option value="Playson">Playson</option>
-   <option value="DZ BET">DZ BET</option>
-   <option value="Outro">Outro</option>
-  </select>
-  <button class="search-button" onclick="alternarBusca()" aria-label="Pesquisar">⌕</button>
- </div>
+ <section id="categorias"><div class="category-strip">
+  <button class="category active" data-category="Slots" onclick="filtrarCategoria(this,'Slots')"><b class="category-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8c7"/><stop offset=".28" stop-color="#ffd34e"/><stop offset=".62" stop-color="#bd7109"/><stop offset="1" stop-color="#fff0a0"/></linearGradient></defs><rect x="8" y="12" width="45" height="41" rx="6" class="metal" stroke="#fff0a0" stroke-width="2"/><rect x="13" y="19" width="35" height="26" rx="3" class="dark" stroke="#a96608" stroke-width="2"/><g fill="#fff1a0" stroke="#a75b08" stroke-width="1"><rect x="16" y="23" width="9" height="18" rx="1"/><rect x="26" y="23" width="9" height="18" rx="1"/><rect x="36" y="23" width="9" height="18" rx="1"/></g><g font-size="12" font-weight="900" fill="#9b4e05"><text x="17" y="37">7</text><text x="27" y="37">7</text><text x="37" y="37">7</text></g><path d="M17 8h28l-3 4H20Z" class="metal"/><path d="M54 23v20" stroke="#ffd34e" stroke-width="4" stroke-linecap="round"/><circle cx="55" cy="18" r="4" class="metal"/><path d="M16 57h30" class="edge"/><path d="M13 15 47 15" class="edge"/></svg></b><span>SLOTS</span></button>
+  <button class="category" data-category="Roleta" onclick="filtrarCategoria(this,'Roleta')"><b class="category-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8c7"/><stop offset=".35" stop-color="#ffd34e"/><stop offset=".7" stop-color="#b96b08"/><stop offset="1" stop-color="#fff0a0"/></linearGradient></defs><circle cx="32" cy="32" r="26" class="metal" stroke="#fff0a0" stroke-width="2"/><circle cx="32" cy="32" r="21" fill="#241606" stroke="#e6a51c" stroke-width="2"/><circle cx="32" cy="32" r="15" fill="none" stroke="#ffd95d" stroke-width="2"/><circle cx="32" cy="32" r="8" class="metal" stroke="#fff0a0" stroke-width="2"/><circle cx="32" cy="32" r="3" class="dark"/><g stroke="#ffe27a" stroke-width="2"><path d="M32 7v10M32 47v10M7 32h10M47 32h10M14 14l7 7M43 43l7 7M50 14l-7 7M21 43l-7 7"/></g><path d="m32 6 4 8h-8Z" class="glint"/></svg></b><span>ROLETA</span></button>
+  <button class="category" data-category="Cartas" onclick="filtrarCategoria(this,'Cartas')"><b class="category-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8c7"/><stop offset=".3" stop-color="#ffd34e"/><stop offset=".7" stop-color="#bd7109"/><stop offset="1" stop-color="#fff0a0"/></linearGradient></defs><g transform="rotate(-12 24 32)"><rect x="7" y="9" width="31" height="46" rx="4" class="metal" stroke="#fff0a0" stroke-width="2"/><text x="11" y="23" font-size="12" font-weight="900" fill="#542d05">A</text><path d="M23 27c-7-9-15 1 0 14 15-13 7-23 0-14Z" class="dark"/></g><g transform="rotate(12 42 32)"><rect x="27" y="8" width="30" height="46" rx="4" class="metal" stroke="#fff0a0" stroke-width="2"/><text x="31" y="22" font-size="12" font-weight="900" fill="#542d05">A</text><path d="M42 26c-7-9-15 1 0 14 15-13 7-23 0-14Z" class="dark"/></g></svg></b><span>CARTAS</span></button>
+  <button class="category" data-category="Crash" onclick="filtrarCategoria(this,'Crash')"><b class="category-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8c7"/><stop offset=".3" stop-color="#ffd34e"/><stop offset=".7" stop-color="#bd7109"/><stop offset="1" stop-color="#fff0a0"/></linearGradient></defs><path d="M39 5C26 10 17 23 14 38l12 12C41 46 54 35 59 21c2-7 1-12-2-16-5-2-11-2-18 0Z" class="metal" stroke="#fff0a0" stroke-width="2"/><circle cx="41" cy="24" r="7" class="dark" stroke="#fff0a0" stroke-width="3"/><path d="m17 36-10 5-2 13 14-6 5-8M29 48l-4 10 13 1 7-14" class="metal" stroke="#e6a51c" stroke-width="2"/><path d="m9 24-5 10 10-3M26 56l-4 6 12-3" fill="#e78a0b"/><path d="m47 8 8-5" class="edge"/></svg></b><span>CRASH</span></button>
+  <button class="category" data-category="Premium" onclick="filtrarCategoria(this,'Premium')"><b class="category-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8c7"/><stop offset=".3" stop-color="#ffd34e"/><stop offset=".7" stop-color="#bd7109"/><stop offset="1" stop-color="#fff0a0"/></linearGradient></defs><path d="m8 20 11-12h26l11 12-24 37Z" class="metal" stroke="#fff0a0" stroke-width="2.5" stroke-linejoin="round"/><path d="m8 20 24 0 0 37M56 20H32l0 37M19 8l13 12 13-12M19 8l8 12 5 37M45 8 32 20" fill="none" stroke="#fff4b0" stroke-width="2"/><path d="m19 8 26 0-13 12Z" fill="#fff8c7" opacity=".8"/></svg></b><span>PREMIUM</span></button>
+  <button class="category" data-category="Populares" onclick="filtrarCategoria(this,'Populares')"><b class="category-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8c7"/><stop offset=".3" stop-color="#ffd34e"/><stop offset=".7" stop-color="#bd7109"/><stop offset="1" stop-color="#fff0a0"/></linearGradient></defs><path d="M34 4c5 13-5 17 0 26 4-6 9-10 8-17 12 11 17 23 12 34-4 9-12 14-23 14S9 55 8 43c-1-11 6-21 16-30-1 12 2 17 5 20 5-9 2-18 5-29Z" class="metal" stroke="#fff0a0" stroke-width="2"/><path d="M33 34c6 8-1 11 3 16 3-3 5-6 5-10 7 8 4 17-5 20-9 2-16-5-14-13 1-5 6-9 11-13Z" fill="#fff1a0" opacity=".8"/></svg></b><span>POPULARES</span></button>
+ </div></section>
+ <div class="section-title"><h2>♛ &nbsp; JOGOS EM DESTAQUE</h2><button onclick="mostrarTodos()">VER TODOS →</button></div>
+ <div class="tools"><select class="provider-select" id="provider-select" onchange="renderizarJogos()"><option value="Todos">FORNECEDORES · TODOS</option><option value="Pragmatic">Pragmatic</option><option value="Spinplay">Spinplay</option><option value="Playson">Playson</option><option value="DZ BET">DZ BET</option><option value="Outro">Outro</option></select><button class="search-button" onclick="alternarBusca()" aria-label="Pesquisar">⌕</button></div>
  <input class="search-box" id="game-search" placeholder="Pesquisar jogos demonstrativos..." oninput="renderizarJogos()">
-
- <section id="jogos">
-  <div class="section-title"><h2>♛ &nbsp; SELEÇÃO DA DZ BET</h2><button onclick="mostrarTodos()">MOSTRAR MAIS →</button></div>
-  <div class="games" id="games-container"></div>
-  <div class="empty-state" id="empty-state">Nenhum título encontrado nesta categoria.</div>
- </section>
-
- <section class="feature" id="destaque">
-  <div><h2>DZ BET PREMIUM ♛</h2><p>Uma plataforma demonstrativa com identidade visual exclusiva, catálogo organizado e uma experiência digital diferenciada.</p></div>
-  <div class="feature-icon">🏆</div>
- </section>
-
+ <section id="jogos"><div class="games" id="games-container"></div><div class="empty-state" id="empty-state">Nenhum título encontrado nesta categoria.</div></section>
+ <section class="feature" id="destaque"><div><h2>DZ BET</h2><h3>EXPERIÊNCIA PREMIUM</h3><p>UMA PLATAFORMA FEITA PARA VOCÊ!</p></div><div class="feature-icon">🏆</div></section>
  <p class="disclaimer">DZ BET — PROJETO DEMONSTRATIVO. O saldo, os indicadores e os jogos são ilustrativos. Não há apostas, depósitos, saques, prêmios ou movimentação de dinheiro real.</p>
-
- <div class="share-section"><button class="share-button" onclick="compartilharLink()"><span>↗</span> COMPARTILHAR LINK DA DZ BET</button></div>
+ <div class="share-section"><button class="share-button" onclick="compartilharLink()">↗ &nbsp; COMPARTILHAR LINK DA DZ BET</button></div>
 </main>
-
-<nav class="mobile-nav">
- <a href="#inicio"><b>⌂</b>Início</a><a href="#categorias"><b>▦</b>Categorias</a><a href="#jogos"><b>🎮</b>Jogos</a><a href="#destaque"><b>♛</b>Destaques</a><button onclick="abrirConta()"><b>♙</b>Conta</button>
-</nav>
-
+<nav class="mobile-nav"><a href="#inicio"><b>⌂</b>Início</a><a href="#categorias"><b>▦</b>Categorias</a><a href="#jogos"><b>🎮</b>Jogos</a><a href="#destaque"><b>♛</b>Destaques</a><a href="#suporte"><b>♧</b>Suporte</a></nav>
 <footer id="suporte"><strong>DZ BET ♛</strong><br><br>Plataforma visual demonstrativa · © 2026</footer>
-
-<div class="modal" id="demo-modal" onclick="fecharModal(event)">
- <div class="modal-box"><h2 id="modal-title">DZ BET · DEMONSTRAÇÃO</h2><p id="modal-text">Esta função faz parte de uma demonstração visual.</p><button onclick="fecharModal()">ENTENDI</button></div>
-</div>
-
-<div class="unlock-modal" id="unlock-modal" onclick="fecharDesbloqueioFora(event)">
- <div class="unlock-box">
-  <div class="unlock-symbol">♛</div><div class="unlock-label">DZ BET · ACESSO DEMONSTRATIVO</div>
-  <h2>JOGO BLOQUEADO</h2><p class="unlock-game-name" id="unlock-game-name">Nome do jogo</p>
-  <div class="unlock-price">R$ 20,00</div><div class="unlock-caption">VALOR ILUSTRATIVO DE DESBLOQUEIO</div>
-  <p class="unlock-description">Este jogo está bloqueado nesta demonstração. O valor exibido é fictício e serve apenas para apresentar o visual da plataforma.</p>
-  <button class="unlock-button" onclick="confirmarDesbloqueioDemo()">DESBLOQUEAR · DEMONSTRAÇÃO</button>
-  <button class="unlock-close" onclick="fecharDesbloqueio()">VOLTAR AOS JOGOS</button>
-  <p class="unlock-notice">Nenhum pagamento é solicitado ou realizado. Esta versão não recebe depósitos nem movimenta dinheiro real.</p>
- </div>
-</div>
-
-<div class="account-modal" id="account-modal" onclick="fecharContaFora(event)">
- <div class="account-box">
-  <div class="account-top"><h2>DZ BET ♛</h2><button class="account-close" onclick="fecharConta()">×</button></div>
-  <div id="account-auth">
-   <p class="account-description">Entre na sua conta ou crie seu cadastro para acessar sua área pessoal demonstrativa.</p>
-   <div class="account-tabs"><button id="tab-login" class="active" onclick="mostrarFormulario('login')">ENTRAR</button><button id="tab-register" onclick="mostrarFormulario('register')">CRIAR CONTA</button></div>
-   <form id="login-form" class="account-form active">
-    <label for="login-email">E-MAIL</label><input id="login-email" type="email" placeholder="Seu e-mail" autocomplete="email" required>
-    <label for="login-password">SENHA</label><input id="login-password" type="password" placeholder="Sua senha" autocomplete="current-password" required minlength="6">
-    <button class="account-submit" id="login-submit" type="submit">ENTRAR NA CONTA</button>
-   </form>
-   <form id="register-form" class="account-form">
-    <label for="register-name">NOME</label><input id="register-name" type="text" placeholder="Seu nome" autocomplete="name" required maxlength="80">
-    <label for="register-email">E-MAIL</label><input id="register-email" type="email" placeholder="Seu e-mail" autocomplete="email" required>
-    <label for="register-password">CRIAR SENHA</label><input id="register-password" type="password" placeholder="Mínimo de 6 caracteres" autocomplete="new-password" required minlength="6">
-    <button class="account-submit" id="register-submit" type="submit">CRIAR MINHA CONTA</button>
-   </form>
-   <div class="account-message" id="account-message" role="status"></div>
-  </div>
-  <div id="account-profile" style="display:none">
-   <div class="account-user"><div class="account-avatar">♙</div><h3 id="profile-name">Usuário</h3><p id="profile-email"></p><p style="margin-top:13px;color:#d7bd75">Conta demonstrativa conectada</p></div>
-   <button class="logout-button" id="logout-button" onclick="sairDaConta()">SAIR DA CONTA</button><div class="account-message" id="profile-message"></div>
-  </div>
- </div>
-</div>
-
-<div class="withdraw-modal" id="withdraw-modal" onclick="fecharSaqueFora(event)">
- <div class="withdraw-box">
-  <div class="withdraw-top"><h2>SACAR · DZ BET</h2><button class="withdraw-close" onclick="fecharSaque()">×</button></div>
-  <p class="withdraw-description">Informe um valor a partir de R$ 10,00 para visualizar a etapa demonstrativa de cadastro da conta PIX.</p>
-  <div id="withdraw-step-amount">
-   <label for="withdraw-amount">VALOR DO SAQUE (R$)</label><input id="withdraw-amount" type="number" min="10" step="0.01" inputmode="decimal" placeholder="Mínimo R$ 10,00">
-   <button class="withdraw-action" type="button" onclick="continuarSaque()">CONTINUAR</button><div class="withdraw-message" id="withdraw-amount-message" role="status"></div>
-  </div>
-  <div class="pix-registration" id="pix-registration">
-   <h3>CADASTRAR CONTA PIX</h3><p>Preencha os campos abaixo para visualizar o cadastro demonstrativo. Não utilize dados bancários verdadeiros nesta versão.</p>
-   <form id="pix-form">
-    <label for="pix-fullname">NOME COMPLETO</label><input id="pix-fullname" type="text" placeholder="Digite seu nome completo" maxlength="100" required>
-    <label for="pix-type">TIPO DE CHAVE PIX</label><select id="pix-type" required><option value="">Selecione o tipo de chave</option><option value="E-mail">E-mail</option><option value="CPF">CPF</option><option value="Telefone">Número de telefone</option></select>
-    <label for="pix-key">CHAVE PIX</label><input id="pix-key" type="text" placeholder="Digite uma chave fictícia" maxlength="120" required>
-    <button class="withdraw-action" type="submit">SALVAR CADASTRO DEMONSTRATIVO</button>
-   </form>
-   <div class="withdraw-message" id="pix-message" role="status"></div>
-  </div>
-  <p class="withdraw-notice">Demonstração visual: nenhum saque será solicitado ou processado. Os dados digitados não são salvos nem enviados.</p>
-  <button class="withdraw-secondary" onclick="fecharSaque()">FECHAR</button>
- </div>
-</div>
-
+<div class="modal" id="demo-modal" onclick="fecharModal(event)"><div class="modal-box"><h2 id="modal-title">DZ BET · DEMONSTRAÇÃO</h2><p id="modal-text"></p><button onclick="fecharModal()">ENTENDI</button></div></div>
+<div class="unlock-modal" id="unlock-modal" onclick="fecharDesbloqueioFora(event)"><div class="unlock-box"><div class="unlock-symbol">♛</div><div class="unlock-label">DZ BET · ACESSO DEMONSTRATIVO</div><h2>JOGO BLOQUEADO</h2><p class="unlock-game-name" id="unlock-game-name"></p><div class="unlock-price">R$ 20,00</div><div class="unlock-caption">VALOR ILUSTRATIVO DE DESBLOQUEIO</div><p>Este valor é fictício e serve apenas para apresentar o visual da plataforma.</p><button class="unlock-button" onclick="confirmarDesbloqueioDemo()">DESBLOQUEAR · DEMONSTRAÇÃO</button><button class="unlock-close" onclick="fecharDesbloqueio()">VOLTAR AOS JOGOS</button><p class="unlock-notice">Nenhum pagamento é solicitado ou realizado. Esta versão não movimenta dinheiro real.</p></div></div>
+<div class="account-modal" id="account-modal" onclick="fecharContaFora(event)"><div class="account-box"><div class="account-top"><h2>DZ BET ♛</h2><button class="account-close" onclick="fecharConta()">×</button></div><div id="account-auth"><p class="account-description">Entre na sua conta ou crie seu cadastro demonstrativo.</p><div class="account-tabs"><button id="tab-login" class="active" onclick="mostrarFormulario('login')">ENTRAR</button><button id="tab-register" onclick="mostrarFormulario('register')">CRIAR CONTA</button></div>
+<form id="login-form" class="account-form active"><label for="login-email">E-MAIL</label><input id="login-email" type="email" placeholder="Seu e-mail" autocomplete="email" required><label for="login-password">SENHA</label><input id="login-password" type="password" placeholder="Sua senha" autocomplete="current-password" required minlength="6"><button class="account-submit" id="login-submit">ENTRAR NA CONTA</button></form>
+<form id="register-form" class="account-form"><label for="register-name">NOME</label><input id="register-name" type="text" placeholder="Seu nome" autocomplete="name" required maxlength="80"><label for="register-email">E-MAIL</label><input id="register-email" type="email" placeholder="Seu e-mail" autocomplete="email" required><label for="register-password">CRIAR SENHA</label><input id="register-password" type="password" placeholder="Mínimo de 6 caracteres" autocomplete="new-password" required minlength="6"><button class="account-submit" id="register-submit">CRIAR MINHA CONTA</button></form><div class="account-message" id="account-message" role="status"></div></div>
+<div id="account-profile" style="display:none"><div class="account-user"><div class="account-avatar">♙</div><h3 id="profile-name">Usuário</h3><p id="profile-email"></p><p style="margin-top:13px;color:#d7bd75">Conta demonstrativa conectada</p></div><button class="logout-button" id="logout-button" onclick="sairDaConta()">SAIR DA CONTA</button><div class="account-message" id="profile-message"></div></div></div></div>
+<div class="withdraw-modal" id="withdraw-modal" onclick="fecharSaqueFora(event)"><div class="withdraw-box"><div class="withdraw-top"><h2>SACAR · DEMO</h2><button class="withdraw-close" onclick="fecharSaque()">×</button></div><p class="withdraw-description">Esta é apenas uma simulação visual. Informe um valor fictício a partir de R$ 10,00 para visualizar o formulário.</p><div id="withdraw-step-amount"><label for="withdraw-amount">VALOR DEMONSTRATIVO (R$)</label><input id="withdraw-amount" type="number" min="10" step="0.01" placeholder="Mínimo R$ 10,00"><button class="withdraw-action" type="button" onclick="continuarSaque()">CONTINUAR</button><div class="withdraw-message" id="withdraw-amount-message"></div></div><div class="pix-registration" id="pix-registration"><h3>CADASTRO PIX FICTÍCIO</h3><p>Não informe dados bancários verdadeiros. Os campos servem somente para demonstrar a interface.</p><form id="pix-form"><label for="pix-fullname">NOME COMPLETO</label><input id="pix-fullname" type="text" placeholder="Nome fictício" maxlength="100" required><label for="pix-type">TIPO DE CHAVE</label><select id="pix-type" required><option value="">Selecione</option><option>E-mail</option><option>CPF</option><option>Telefone</option></select><label for="pix-key">CHAVE FICTÍCIA</label><input id="pix-key" type="text" placeholder="Chave de exemplo" maxlength="120" required><button class="withdraw-action">SALVAR DEMONSTRAÇÃO</button></form><div class="withdraw-message" id="pix-message"></div></div><p class="withdraw-notice">Nenhum saque será solicitado ou processado. Os dados não são salvos nem enviados.</p><button class="withdraw-secondary" onclick="fecharSaque()">FECHAR</button></div></div>
 <script>
 "use strict";
-
 const SUPABASE_URL="https://ygnfcfouwkgwjlptulrf.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_WsaT0QZfysb3Zyj-l8M6ZA_jx4CX7WT";
-const supabaseClient=window.supabase?.createClient
- ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)
- : null;
-
-let usuarioAtual=null;
-let jogos=[];
-let categoriaAtual="Todos";
-let canalCatalogo=null;
-let carregandoCatalogo=false;
+const supabaseClient=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+let usuarioAtual=null,jogos=[],categoriaAtual="Todos",canalCatalogo=null,canalBanners=null,slideAtual=0,timerBanner=null,bannersCarregados=false;
 
 const jogosIniciais=[
- {id:"demo-1",nome:"4 Pots Riches",categoria:"Slots",fornecedor:"Playson",tag:"POPULAR",imagem:"https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=600",destaque:true},
- {id:"demo-2",nome:"3 Lucky Rainbows",categoria:"Premium",fornecedor:"Spinplay",tag:"EXCLUSIVO",imagem:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600",destaque:false},
- {id:"demo-3",nome:"Gates of Olympus",categoria:"Slots",fornecedor:"Pragmatic",tag:"DESTAQUE",imagem:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600",destaque:true},
- {id:"demo-4",nome:"Royal Cards",categoria:"Cartas",fornecedor:"DZ BET",tag:"",imagem:"https://images.unsplash.com/photo-1603481546238-487240415921?w=600",destaque:false},
- {id:"demo-5",nome:"Diamond World",categoria:"Premium",fornecedor:"DZ BET",tag:"NOVO",imagem:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600",destaque:false},
- {id:"demo-6",nome:"Fire Spin",categoria:"Roleta",fornecedor:"Pragmatic",tag:"",imagem:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600",destaque:false},
- {id:"demo-7",nome:"Golden Crown",categoria:"Slots",fornecedor:"Playson",tag:"POPULAR",imagem:"https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=600",destaque:true},
- {id:"demo-8",nome:"Royal Spin",categoria:"Roleta",fornecedor:"Spinplay",tag:"",imagem:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600",destaque:false},
- {id:"demo-9",nome:"Star World",categoria:"Premium",fornecedor:"DZ BET",tag:"NOVO",imagem:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600",destaque:false}
+{id:"demo-1",nome:"Fortune Dragon",categoria:"Slots",fornecedor:"Playson",tag:"POPULAR",imagem:"https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=600",destaque:true},
+{id:"demo-2",nome:"Wild West Gold",categoria:"Slots",fornecedor:"Spinplay",tag:"DESTAQUE",imagem:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600",destaque:true},
+{id:"demo-3",nome:"Diamond Rush",categoria:"Premium",fornecedor:"Pragmatic",tag:"NOVO",imagem:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600",destaque:true},
+{id:"demo-4",nome:"Joker Win",categoria:"Slots",fornecedor:"DZ BET",tag:"POPULAR",imagem:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600",destaque:true},
+{id:"demo-5",nome:"Royal Cards",categoria:"Cartas",fornecedor:"DZ BET",tag:"",imagem:"https://images.unsplash.com/photo-1603481546238-487240415921?w=600",destaque:false},
+{id:"demo-6",nome:"Fire Spin",categoria:"Roleta",fornecedor:"Pragmatic",tag:"",imagem:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600",destaque:false},
+{id:"demo-7",nome:"Rocket Crash",categoria:"Crash",fornecedor:"Outro",tag:"NOVO",imagem:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600",destaque:false},
+{id:"demo-8",nome:"Golden Crown",categoria:"Premium",fornecedor:"Playson",tag:"POPULAR",imagem:"https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=600",destaque:true}
 ];
 
 function renderizarJogos(){
- const container=document.getElementById("games-container");
- const busca=document.getElementById("game-search").value.toLowerCase().trim();
- const fornecedor=document.getElementById("provider-select").value;
+ const container=document.getElementById("games-container"),busca=document.getElementById("game-search").value.toLowerCase().trim(),fornecedor=document.getElementById("provider-select").value;
  container.replaceChildren();
-
- const filtrados=jogos.filter(jogo=>{
-  const popular=jogo.destaque===true||String(jogo.tag||"").toUpperCase()==="POPULAR";
-  const categoriaOk=categoriaAtual==="Todos"||
-   jogo.categoria===categoriaAtual||
-   (categoriaAtual==="Populares"&&popular);
-  const buscaOk=(jogo.nome||"").toLowerCase().includes(busca);
-  const fornecedorOk=fornecedor==="Todos"||jogo.fornecedor===fornecedor;
-  return categoriaOk&&buscaOk&&fornecedorOk;
+ const filtrados=jogos.filter(j=>{const popular=j.destaque===true||String(j.tag||"").toUpperCase()==="POPULAR";const cat=categoriaAtual==="Todos"||j.categoria===categoriaAtual||(categoriaAtual==="Populares"&&popular);return cat&&(j.nome||"").toLowerCase().includes(busca)&&(fornecedor==="Todos"||j.fornecedor===fornecedor)});
+ filtrados.forEach(j=>{
+  const article=document.createElement("article");article.className="game";const cover=document.createElement("div");cover.className="game-cover";
+  if(j.imagem){const img=document.createElement("img");img.src=j.imagem;img.alt=j.nome||"Jogo demonstrativo";img.loading="lazy";img.onerror=()=>img.style.opacity=".15";cover.appendChild(img)}
+  const tag=j.tag||(j.destaque?"DESTAQUE":"");if(tag){const t=document.createElement("span");t.className="game-tag";t.textContent=tag;cover.appendChild(t)}
+  const info=document.createElement("div");info.className="game-info";const h=document.createElement("h3");h.textContent=j.nome||"Jogo demonstrativo";const p=document.createElement("p");p.textContent=j.fornecedor||"DZ BET";const b=document.createElement("button");b.textContent="JOGAR ›";b.onclick=()=>abrirAvisoJogo(j.nome||"Jogo demonstrativo");info.append(h,p,b);article.append(cover,info);container.appendChild(article)
  });
-
- filtrados.forEach(jogo=>{
-  const article=document.createElement("article");
-  article.className="game";
-  const cover=document.createElement("div");
-  cover.className="game-cover";
-
-  if(jogo.imagem){
-   const img=document.createElement("img");
-   img.src=jogo.imagem;
-   img.alt=jogo.nome||"Jogo demonstrativo";
-   img.loading="lazy";
-   img.onerror=()=>{img.style.opacity=".15"};
-   cover.appendChild(img);
-  }
-
-  const etiqueta=jogo.tag||(jogo.destaque?"DESTAQUE":"");
-  if(etiqueta){
-   const tag=document.createElement("span");
-   tag.className="game-tag";
-   tag.textContent=etiqueta;
-   cover.appendChild(tag);
-  }
-
-  const info=document.createElement("div");
-  info.className="game-info";
-  const nome=document.createElement("h3");
-  nome.textContent=jogo.nome||"Jogo demonstrativo";
-  const fornecedorNome=document.createElement("p");
-  fornecedorNome.textContent=jogo.fornecedor||"DZ BET";
-  const botao=document.createElement("button");
-  botao.textContent="JOGAR ▶";
-  botao.onclick=()=>abrirAvisoJogo(jogo.nome||"Jogo demonstrativo");
-  info.append(nome,fornecedorNome,botao);
-  article.append(cover,info);
-  container.appendChild(article);
- });
-
  document.getElementById("empty-state").style.display=filtrados.length?"none":"block";
 }
 
 async function carregarJogos(){
- if(carregandoCatalogo)return;
- carregandoCatalogo=true;
+ try{
+  if(!supabaseClient)throw Error("Supabase indisponível");
+  const{data,error}=await supabaseClient.from("jogos").select("id,nome,categoria,fornecedor,tag,imagem,destaque").order("id",{ascending:true});
+  if(error)throw error;
+  jogos=Array.isArray(data)&&data.length?data.map(j=>({id:j.id,nome:j.nome||"Jogo demonstrativo",categoria:j.categoria||"Slots",fornecedor:j.fornecedor||"DZ BET",tag:j.tag||"",imagem:j.imagem||"",destaque:j.destaque===true})):jogosIniciais.map(j=>({...j}));
+ }catch(e){
+  console.error("Catálogo:",e);
+  jogos=jogosIniciais.map(j=>({...j}));
+ }
+ renderizarJogos();
+}
+
+function observarCatalogo(){
+ if(!supabaseClient||canalCatalogo)return;
+ canalCatalogo=supabaseClient.channel("dzbet-catalogo-publico").on("postgres_changes",{event:"*",schema:"public",table:"jogos"},carregarJogos).subscribe();
+}
+
+/* TELÃO DE ANÚNCIOS — SUPABASE */
+function obterSlides(){return Array.from(document.querySelectorAll(".hero-slide"))}
+
+function reiniciarTimerBanner(){
+ if(timerBanner)clearTimeout(timerBanner);
+ const slides=obterSlides();
+ if(slides.length<2)return;
+ const slide=slides[slideAtual];
+ const duracao=Number(slide?.dataset.duracao||6);
+ const tempo=Math.min(60,Math.max(3,duracao))*1000;
+ timerBanner=setTimeout(()=>mudarSlide(1),tempo);
+}
+
+function atualizarBolinhas(){
+ const dots=document.getElementById("hero-dots");
+ const slides=obterSlides();
+ dots.replaceChildren();
+ slides.forEach((slide,index)=>{
+  const b=document.createElement("button");
+  b.type="button";
+  b.setAttribute("aria-label","Banner "+(index+1));
+  if(index===slideAtual)b.classList.add("active");
+  b.addEventListener("click",()=>irSlide(index));
+  dots.appendChild(b);
+ });
+}
+
+function irSlide(n){
+ const slides=obterSlides();
+ if(!slides.length)return;
+ slideAtual=((n%slides.length)+slides.length)%slides.length;
+ slides.forEach((s,i)=>s.classList.toggle("active",i===slideAtual));
+ atualizarBolinhas();
+ reiniciarTimerBanner();
+}
+
+function mudarSlide(d){
+ const slides=obterSlides();
+ if(slides.length<2)return;
+ irSlide(slideAtual+d);
+}
+
+function criarSlideAnuncio(banner){
+ const slide=document.createElement("div");
+ slide.className="hero-slide";
+ slide.dataset.duracao=String(Math.min(60,Math.max(3,Number(banner.duracao_segundos)||6)));
+
+ let endereco;
+ try{
+  endereco=new URL(String(banner.imagem||""));
+  if(!["https:","http:"].includes(endereco.protocol))return null;
+ }catch(e){return null}
+
+ slide.style.backgroundImage='url("'+endereco.href.replace(/"/g,"%22")+'")';
+
+ const conteudo=document.createElement("div");
+ conteudo.className="hero-content";
+
+ const coroa=document.createElement("div");
+ coroa.className="hero-crown";
+ coroa.textContent="♛";
+
+ const titulo=document.createElement("h1");
+ titulo.textContent=(banner.titulo||"DZ BET").trim();
+ const subtitulo=document.createElement("span");
+ subtitulo.textContent="ANÚNCIO";
+ titulo.appendChild(subtitulo);
+
+ const descricao=document.createElement("p");
+ descricao.textContent="CONTEÚDO DEMONSTRATIVO DZ BET.";
+
+ conteudo.append(coroa,titulo,descricao);
+ slide.appendChild(conteudo);
+ return slide;
+}
+
+async function carregarBanners(){
+ if(!supabaseClient)return;
 
  try{
-  if(!supabaseClient)throw new Error("Supabase indisponível");
-
-  const {data,error}=await supabaseClient
-   .from("jogos")
-   .select("id,nome,categoria,fornecedor,tag,imagem,destaque")
+  const{data,error}=await supabaseClient
+   .from("banners")
+   .select("id,titulo,imagem,ativo,ordem,duracao_segundos")
+   .eq("ativo",true)
+   .order("ordem",{ascending:true})
    .order("id",{ascending:true});
 
   if(error)throw error;
 
-  if(Array.isArray(data)&&data.length>0){
-   jogos=data.map(j=>({
-    id:j.id,
-    nome:j.nome||"Jogo demonstrativo",
-    categoria:j.categoria||"Slots",
-    fornecedor:j.fornecedor||"DZ BET",
-    tag:j.tag||"",
-    imagem:j.imagem||"",
-    destaque:j.destaque===true
-   }));
-  }else{
-   jogos=jogosIniciais.map(j=>({...j}));
+  const anuncios=(Array.isArray(data)?data:[])
+   .filter(b=>b.ativo===true&&b.imagem)
+   .map(criarSlideAnuncio)
+   .filter(Boolean);
+
+  if(!anuncios.length){
+   if(bannersCarregados){
+    console.info("Nenhum anúncio ativo. Mantendo os banners demonstrativos.");
+    restaurarBannersPadrao();
+   }
+   return;
   }
- }catch(error){
-  console.error("Erro ao carregar catálogo:",error);
-  jogos=jogosIniciais.map(j=>({...j}));
- }finally{
-  carregandoCatalogo=false;
-  renderizarJogos();
+
+  const hero=document.querySelector(".hero");
+  const fragmento=document.createDocumentFragment();
+  anuncios.forEach((slide,index)=>{
+   if(index===0)slide.classList.add("active");
+   fragmento.appendChild(slide);
+  });
+
+  hero.querySelectorAll(".hero-slide").forEach(slide=>slide.remove());
+  const primeiroControle=hero.querySelector(".hero-arrow.prev");
+  hero.insertBefore(fragmento,primeiroControle);
+
+  slideAtual=0;
+  bannersCarregados=true;
+  atualizarBolinhas();
+  reiniciarTimerBanner();
+  console.info("Anúncios carregados:",anuncios.length);
+
+ }catch(e){
+  console.error("Não foi possível carregar os anúncios:",e);
+  if(!obterSlides().length)restaurarBannersPadrao();
  }
 }
 
-function observarCatalogo(){
- if(!supabaseClient)return;
- if(canalCatalogo)return;
+function restaurarBannersPadrao(){
+ const hero=document.querySelector(".hero");
+ const padroes=[
+  {imagem:"https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=1600",titulo:"DZ BET",sub:"SUA PLATAFORMA PREMIUM",texto:"JOGUE, EXPLORE E DIVIRTA-SE!",botao:"EXPLORAR JOGOS ▶"},
+  {imagem:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1600",titulo:"EXPERIÊNCIA",sub:"VISUAL EXCLUSIVA",texto:"DESCUBRA O CATÁLOGO DEMONSTRATIVO DZ BET.",botao:"VER CATÁLOGO ▶"},
+  {imagem:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=1600",titulo:"DZ PREMIUM",sub:"UM NOVO VISUAL",texto:"UMA PLATAFORMA FEITA PARA IMPRESSIONAR.",botao:"CONHECER ▶"}
+ ];
 
- canalCatalogo=supabaseClient
-  .channel("dzbet-catalogo-publico")
-  .on("postgres_changes",{event:"*",schema:"public",table:"jogos"},()=>{
-   carregarJogos();
-  })
+ hero.querySelectorAll(".hero-slide").forEach(slide=>slide.remove());
+ const fragmento=document.createDocumentFragment();
+
+ padroes.forEach((item,index)=>{
+  const slide=document.createElement("div");
+  slide.className="hero-slide"+(index===0?" active":"");
+  slide.dataset.duracao="6";
+  slide.style.backgroundImage='url("'+item.imagem+'")';
+
+  const conteudo=document.createElement("div");
+  conteudo.className="hero-content";
+  const coroa=document.createElement("div");
+  coroa.className="hero-crown";
+  coroa.textContent=index===0?"♛":index===1?"✦":"💎";
+
+  const titulo=document.createElement("h1");
+  titulo.textContent=item.titulo;
+  const span=document.createElement("span");
+  span.textContent=item.sub;
+  titulo.appendChild(span);
+
+  const texto=document.createElement("p");
+  texto.textContent=item.texto;
+
+  const botao=document.createElement("button");
+  botao.className="hero-button";
+  botao.textContent=item.botao;
+  botao.addEventListener("click",irParaJogos);
+
+  conteudo.append(coroa,titulo,texto,botao);
+  slide.appendChild(conteudo);
+  fragmento.appendChild(slide);
+ });
+
+ const primeiroControle=hero.querySelector(".hero-arrow.prev");
+ hero.insertBefore(fragmento,primeiroControle);
+ slideAtual=0;
+ bannersCarregados=false;
+ atualizarBolinhas();
+ reiniciarTimerBanner();
+}
+
+function observarBanners(){
+ if(!supabaseClient||canalBanners)return;
+ canalBanners=supabaseClient
+  .channel("dzbet-banners-publicos")
+  .on("postgres_changes",{event:"*",schema:"public",table:"banners"},carregarBanners)
   .subscribe();
 }
 
-function filtrarCategoria(element,categoria){
- categoriaAtual=categoria;
- document.querySelectorAll(".category").forEach(item=>item.classList.remove("active"));
- element.classList.add("active");
+function filtrarCategoria(el,c){
+ categoriaAtual=c;
+ document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===el));
  renderizarJogos();
+ document.getElementById("jogos").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function mostrarTodos(){
  categoriaAtual="Todos";
- document.querySelectorAll(".category").forEach(item=>item.classList.toggle("active",item.dataset.category==="Todos"));
+ document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
  document.getElementById("provider-select").value="Todos";
  document.getElementById("game-search").value="";
  renderizarJogos();
  document.getElementById("jogos").scrollIntoView({behavior:"smooth"});
 }
 function alternarBusca(){
- const busca=document.getElementById("game-search");
- busca.classList.toggle("show");
- if(busca.classList.contains("show"))busca.focus();
+ const b=document.getElementById("game-search");
+ b.classList.toggle("show");
+ if(b.classList.contains("show"))b.focus();
 }
 function irParaJogos(){document.getElementById("jogos").scrollIntoView({behavior:"smooth"})}
+
 function abrirMenu(){document.getElementById("menu-overlay").classList.add("show")}
-function fecharMenu(event){
- if(event&&event.target!==document.getElementById("menu-overlay"))return;
- document.getElementById("menu-overlay").classList.remove("show");
+function fecharMenu(e){if(e&&e.target!==document.getElementById("menu-overlay"))return;document.getElementById("menu-overlay").classList.remove("show")}
+function abrirModal(t,m){document.getElementById("modal-title").textContent=t;document.getElementById("modal-text").textContent=m;document.getElementById("demo-modal").classList.add("show")}
+function fecharModal(e){if(e&&e.target!==document.getElementById("demo-modal"))return;document.getElementById("demo-modal").classList.remove("show")}
+function abrirDeposito(){abrirModal("DEPÓSITO · DEMONSTRAÇÃO","Esta opção é apenas ilustrativa. A DZ BET não recebe dinheiro nem processa pagamentos.")}
+function abrirAvisoJogo(n){document.getElementById("unlock-game-name").textContent=n;document.getElementById("unlock-modal").classList.add("show")}
+function fecharDesbloqueio(){document.getElementById("unlock-modal").classList.remove("show")}
+function fecharDesbloqueioFora(e){if(e.target===document.getElementById("unlock-modal"))fecharDesbloqueio()}
+function confirmarDesbloqueioDemo(){fecharDesbloqueio();abrirModal("DEMONSTRAÇÃO","Esta é apenas uma simulação visual. Nenhum pagamento foi realizado ou será solicitado.")}
+function abrirConta(){document.getElementById("account-modal").classList.add("show");atualizarInterfaceConta()}
+function fecharConta(){document.getElementById("account-modal").classList.remove("show")}
+function fecharContaFora(e){if(e.target===document.getElementById("account-modal"))fecharConta()}
+function mostrarFormulario(t){
+ document.getElementById("login-form").classList.toggle("active",t==="login");
+ document.getElementById("register-form").classList.toggle("active",t==="register");
+ document.getElementById("tab-login").classList.toggle("active",t==="login");
+ document.getElementById("tab-register").classList.toggle("active",t==="register");
+ mostrarMensagem("");
 }
-function abrirModal(titulo,texto){
- document.getElementById("modal-title").textContent=titulo;
- document.getElementById("modal-text").textContent=texto;
- document.getElementById("demo-modal").classList.add("show");
+function mostrarMensagem(t,erro=false){
+ const e=document.getElementById("account-message");
+ e.textContent=t;
+ e.style.color=erro?"#ff9b86":"#ffdc70";
 }
-function fecharModal(event){
- if(event&&event.target!==document.getElementById("demo-modal"))return;
- document.getElementById("demo-modal").classList.remove("show");
+function atualizarInterfaceConta(){
+ const auth=document.getElementById("account-auth"),profile=document.getElementById("account-profile"),botao=document.querySelector(".profile-button");
+ if(usuarioAtual){
+  auth.style.display="none";
+  profile.style.display="block";
+  document.getElementById("profile-name").textContent=usuarioAtual.user_metadata?.nome||usuarioAtual.email?.split("@")[0]||"Usuário";
+  document.getElementById("profile-email").textContent=usuarioAtual.email||"";
+  botao.style.background="#30250d";
+ }else{
+  auth.style.display="block";
+  profile.style.display="none";
+  botao.style.background="";
+ }
 }
-function abrirDeposito(){
- abrirModal("DEPÓSITO · DEMONSTRAÇÃO","Esta opção é apenas ilustrativa. A DZ BET está em versão de demonstração e não recebe dinheiro nem processa pagamentos.");
+
+document.getElementById("register-form").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!supabaseClient){mostrarMensagem("Conexão com Supabase indisponível.",true);return}
+ const nome=document.getElementById("register-name").value.trim(),email=document.getElementById("register-email").value.trim(),senha=document.getElementById("register-password").value,b=document.getElementById("register-submit");
+ if(nome.length<2){mostrarMensagem("Digite seu nome.",true);return}
+ b.disabled=true;b.textContent="CRIANDO...";
+ try{
+  const{data,error}=await supabaseClient.auth.signUp({email,password:senha,options:{data:{nome}}});
+  if(error)throw error;
+  if(data.session){
+   usuarioAtual=data.user;
+   atualizarInterfaceConta();
+   e.target.reset();
+   document.getElementById("profile-message").textContent="Conta criada com sucesso!";
+  }else{
+   mostrarMensagem("Cadastro realizado! Verifique seu e-mail para confirmar a conta.");
+   e.target.reset();
+  }
+ }catch(err){mostrarMensagem(traduzirErro(err.message),true)}
+ finally{b.disabled=false;b.textContent="CRIAR MINHA CONTA"}
+});
+
+document.getElementById("login-form").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!supabaseClient){mostrarMensagem("Conexão com Supabase indisponível.",true);return}
+ const email=document.getElementById("login-email").value.trim(),senha=document.getElementById("login-password").value,b=document.getElementById("login-submit");
+ b.disabled=true;b.textContent="ENTRANDO...";
+ try{
+  const{data,error}=await supabaseClient.auth.signInWithPassword({email,password:senha});
+  if(error)throw error;
+  usuarioAtual=data.user;
+  atualizarInterfaceConta();
+  e.target.reset();
+  document.getElementById("profile-message").textContent="Login realizado com sucesso!";
+ }catch(err){mostrarMensagem(traduzirErro(err.message),true)}
+ finally{b.disabled=false;b.textContent="ENTRAR NA CONTA"}
+});
+
+async function sairDaConta(){
+ if(!supabaseClient)return;
+ const b=document.getElementById("logout-button");
+ b.disabled=true;
+ try{
+  const{error}=await supabaseClient.auth.signOut();
+  if(error)throw error;
+  usuarioAtual=null;
+  atualizarInterfaceConta();
+  mostrarFormulario("login");
+  mostrarMensagem("Você saiu da sua conta.");
+ }catch(e){document.getElementById("profile-message").textContent="Não foi possível sair: "+e.message}
+ finally{b.disabled=false}
 }
+
+function traduzirErro(m){
+ const t=(m||"").toLowerCase();
+ if(t.includes("invalid login credentials"))return"E-mail ou senha incorretos.";
+ if(t.includes("user already registered"))return"Este e-mail já possui uma conta. Tente entrar.";
+ if(t.includes("email not confirmed"))return"Confirme seu e-mail antes de entrar.";
+ if(t.includes("rate limit"))return"Muitas tentativas. Aguarde um pouco.";
+ return m||"Ocorreu um erro. Tente novamente.";
+}
+
+async function iniciarAutenticacao(){
+ if(!supabaseClient)return;
+ try{
+  const{data,error}=await supabaseClient.auth.getSession();
+  if(error)throw error;
+  usuarioAtual=data.session?.user||null;
+  atualizarInterfaceConta();
+  supabaseClient.auth.onAuthStateChange((evento,sessao)=>{
+   usuarioAtual=sessao?.user||null;
+   atualizarInterfaceConta();
+  });
+ }catch(e){console.error("Autenticação:",e)}
+}
+
 function abrirSaque(){
  document.getElementById("withdraw-modal").classList.add("show");
  document.getElementById("withdraw-step-amount").style.display="block";
@@ -556,170 +481,49 @@ function abrirSaque(){
  document.getElementById("pix-form").reset();
 }
 function fecharSaque(){document.getElementById("withdraw-modal").classList.remove("show")}
-function fecharSaqueFora(event){if(event.target===document.getElementById("withdraw-modal"))fecharSaque()}
+function fecharSaqueFora(e){if(e.target===document.getElementById("withdraw-modal"))fecharSaque()}
 function continuarSaque(){
- const campo=document.getElementById("withdraw-amount");
- const mensagem=document.getElementById("withdraw-amount-message");
- const valor=Number(campo.value);
- if(!campo.value||!Number.isFinite(valor)||valor<=0){
-  mensagem.textContent="Digite um valor válido.";mensagem.style.color="#ff9b86";return;
+ const c=document.getElementById("withdraw-amount"),m=document.getElementById("withdraw-amount-message"),v=Number(c.value);
+ if(!c.value||!Number.isFinite(v)||v<10){
+  m.textContent="Digite um valor demonstrativo de pelo menos R$ 10,00.";
+  m.style.color="#ff9b86";
+  return;
  }
- if(valor<10){
-  mensagem.textContent="O valor mínimo demonstrativo é R$ 10,00.";mensagem.style.color="#ff9b86";return;
- }
- mensagem.textContent="Valor aceito na demonstração. Preencha o cadastro PIX fictício abaixo.";
- mensagem.style.color="#ffdc70";
+ m.textContent="Valor fictício aceito. Veja o formulário demonstrativo.";
+ m.style.color="#ffdc70";
  document.getElementById("pix-registration").classList.add("show");
- document.getElementById("pix-registration").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-document.getElementById("pix-form").addEventListener("submit",function(event){
- event.preventDefault();
- const nome=document.getElementById("pix-fullname").value.trim();
- const tipo=document.getElementById("pix-type").value;
- const chave=document.getElementById("pix-key").value.trim();
- const mensagem=document.getElementById("pix-message");
- if(nome.split(/\s+/).length<2){mensagem.textContent="Informe nome e sobrenome para continuar.";mensagem.style.color="#ff9b86";return}
- if(!tipo||!chave){mensagem.textContent="Preencha todos os campos.";mensagem.style.color="#ff9b86";return}
- mensagem.textContent="Cadastro demonstrativo concluído! Nenhum dado foi salvo ou enviado e nenhum saque foi realizado.";
- mensagem.style.color="#ffdc70";
- document.getElementById("pix-form").reset();
-});
-function abrirAvisoJogo(nome){
- document.getElementById("unlock-game-name").textContent=nome;
- document.getElementById("unlock-modal").classList.add("show");
-}
-function fecharDesbloqueio(){document.getElementById("unlock-modal").classList.remove("show")}
-function fecharDesbloqueioFora(event){if(event.target===document.getElementById("unlock-modal"))fecharDesbloqueio()}
-function confirmarDesbloqueioDemo(){
- fecharDesbloqueio();
- abrirModal("DESBLOQUEIO DEMONSTRATIVO","Esta é apenas uma simulação visual da DZ BET. Nenhum pagamento foi realizado ou será solicitado. O jogo continua sendo demonstrativo.");
-}
-function abrirConta(){
- document.getElementById("account-modal").classList.add("show");
- atualizarInterfaceConta();
-}
-function fecharConta(){document.getElementById("account-modal").classList.remove("show")}
-function fecharContaFora(event){if(event.target===document.getElementById("account-modal"))fecharConta()}
-function mostrarFormulario(tipo){
- document.getElementById("login-form").classList.toggle("active",tipo==="login");
- document.getElementById("register-form").classList.toggle("active",tipo==="register");
- document.getElementById("tab-login").classList.toggle("active",tipo==="login");
- document.getElementById("tab-register").classList.toggle("active",tipo==="register");
- mostrarMensagem("");
-}
-function mostrarMensagem(texto,erro=false){
- const elemento=document.getElementById("account-message");
- elemento.textContent=texto;
- elemento.style.color=erro?"#ff9b86":"#ffdc70";
-}
-function atualizarInterfaceConta(){
- const auth=document.getElementById("account-auth");
- const profile=document.getElementById("account-profile");
- const botao=document.getElementById("account-button");
- if(usuarioAtual){
-  auth.style.display="none";profile.style.display="block";
-  const nome=usuarioAtual.user_metadata?.nome||usuarioAtual.email?.split("@")[0]||"Usuário";
-  document.getElementById("profile-name").textContent=nome;
-  document.getElementById("profile-email").textContent=usuarioAtual.email||"";
-  botao.classList.add("logged");
- }else{
-  auth.style.display="block";profile.style.display="none";botao.classList.remove("logged");
+
+document.getElementById("pix-form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const nome=document.getElementById("pix-fullname").value.trim(),tipo=document.getElementById("pix-type").value,chave=document.getElementById("pix-key").value.trim(),m=document.getElementById("pix-message");
+ if(nome.split(/\s+/).length<2||!tipo||!chave){
+  m.textContent="Preencha os campos para continuar.";
+  m.style.color="#ff9b86";
+  return;
  }
-}
-document.getElementById("register-form").addEventListener("submit",async function(event){
- event.preventDefault();
- if(!supabaseClient){mostrarMensagem("Não foi possível carregar a conexão com o Supabase.",true);return}
- const nome=document.getElementById("register-name").value.trim();
- const email=document.getElementById("register-email").value.trim();
- const senha=document.getElementById("register-password").value;
- const botao=document.getElementById("register-submit");
- if(nome.length<2){mostrarMensagem("Digite um nome com pelo menos 2 caracteres.",true);return}
- if(senha.length<6){mostrarMensagem("A senha precisa ter pelo menos 6 caracteres.",true);return}
- botao.disabled=true;botao.textContent="CRIANDO CONTA...";mostrarMensagem("Estamos criando sua conta...");
- try{
-  const {data,error}=await supabaseClient.auth.signUp({email,password:senha,options:{data:{nome}}});
-  if(error)throw error;
-  if(data.session){
-   usuarioAtual=data.user;atualizarInterfaceConta();document.getElementById("register-form").reset();
-   document.getElementById("profile-message").textContent="Sua conta foi criada com sucesso!";mostrarMensagem("");
-  }else{
-   mostrarMensagem("Cadastro realizado! Verifique seu e-mail para confirmar a conta antes de entrar.");
-   document.getElementById("register-form").reset();
-  }
- }catch(error){mostrarMensagem(traduzirErro(error.message),true)}
- finally{botao.disabled=false;botao.textContent="CRIAR MINHA CONTA"}
+ m.textContent="Demonstração concluída. Nenhum dado foi salvo ou enviado e nenhum saque foi realizado.";
+ m.style.color="#ffdc70";
+ e.target.reset();
 });
-document.getElementById("login-form").addEventListener("submit",async function(event){
- event.preventDefault();
- if(!supabaseClient){mostrarMensagem("Não foi possível carregar a conexão com o Supabase.",true);return}
- const email=document.getElementById("login-email").value.trim();
- const senha=document.getElementById("login-password").value;
- const botao=document.getElementById("login-submit");
- botao.disabled=true;botao.textContent="ENTRANDO...";mostrarMensagem("Verificando seus dados...");
- try{
-  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password:senha});
-  if(error)throw error;
-  usuarioAtual=data.user;atualizarInterfaceConta();
-  document.getElementById("login-form").reset();
-  document.getElementById("profile-message").textContent="Login realizado com sucesso!";
- }catch(error){mostrarMensagem(traduzirErro(error.message),true)}
- finally{botao.disabled=false;botao.textContent="ENTRAR NA CONTA"}
-});
-async function sairDaConta(){
- if(!supabaseClient)return;
- const botao=document.getElementById("logout-button");
- botao.disabled=true;botao.textContent="SAINDO...";
- try{
-  const {error}=await supabaseClient.auth.signOut();
-  if(error)throw error;
-  usuarioAtual=null;atualizarInterfaceConta();mostrarFormulario("login");mostrarMensagem("Você saiu da sua conta.");
- }catch(error){document.getElementById("profile-message").textContent="Não foi possível sair: "+error.message}
- finally{botao.disabled=false;botao.textContent="SAIR DA CONTA"}
-}
-function traduzirErro(mensagem){
- const texto=(mensagem||"").toLowerCase();
- if(texto.includes("invalid login credentials"))return "E-mail ou senha incorretos.";
- if(texto.includes("user already registered"))return "Este e-mail já possui uma conta. Tente entrar.";
- if(texto.includes("password should be"))return "A senha não atende aos requisitos mínimos.";
- if(texto.includes("unable to validate email"))return "Digite um endereço de e-mail válido.";
- if(texto.includes("email not confirmed"))return "Confirme seu e-mail antes de entrar.";
- if(texto.includes("rate limit"))return "Muitas tentativas. Aguarde um pouco e tente novamente.";
- return mensagem||"Ocorreu um erro. Tente novamente.";
-}
-async function iniciarAutenticacao(){
- if(!supabaseClient)return;
- try{
-  const {data,error}=await supabaseClient.auth.getSession();
-  if(error)throw error;
-  usuarioAtual=data.session?.user||null;
-  atualizarInterfaceConta();
-  supabaseClient.auth.onAuthStateChange((evento,sessao)=>{
-   usuarioAtual=sessao?.user||null;
-   atualizarInterfaceConta();
-  });
- }catch(error){console.error("Erro ao iniciar autenticação:",error)}
-}
+
 async function compartilharLink(){
  const link=window.location.href;
  if(navigator.share){
   try{await navigator.share({title:"DZ BET",text:"Conheça a DZ BET!",url:link});return}
-  catch(erro){if(erro&&erro.name==="AbortError")return}
+  catch(e){if(e?.name==="AbortError")return}
  }
- await copiarLink(link);
-}
-async function copiarLink(link){
  try{
-  if(!navigator.clipboard||!window.isSecureContext)throw new Error("Clipboard indisponível");
   await navigator.clipboard.writeText(link);
-  abrirModal("LINK COPIADO!","O endereço da DZ BET foi copiado. Agora você pode colar e compartilhar.");
- }catch(erro){
-  abrirModal("COMPARTILHAR DZ BET","Copie o endereço desta página diretamente pela barra do navegador para compartilhar.");
- }
+  abrirModal("LINK COPIADO!","O endereço da DZ BET foi copiado para compartilhar.");
+ }catch(e){abrirModal("COMPARTILHAR DZ BET","Copie o endereço desta página pela barra do navegador.")}
 }
 
 carregarJogos();
 observarCatalogo();
 iniciarAutenticacao();
+carregarBanners();
+observarBanners();
 </script>
 </body>
 </html>
