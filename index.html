@@ -97,6 +97,27 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
 
 .menu-overlay,.modal,.unlock-modal,.account-modal,.withdraw-modal,.statement-modal{display:none;position:fixed;inset:0;background:#000d;z-index:100;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
 .menu-overlay.show,.modal.show,.unlock-modal.show,.account-modal.show,.withdraw-modal.show,.statement-modal.show{display:flex}
+.deposit-modal{display:none;position:fixed;inset:0;background:#000e;z-index:110;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.deposit-modal.show{display:flex}
+.deposit-box{width:100%;max-width:430px;max-height:92vh;overflow:auto;padding:22px;border:1px solid var(--gold);border-radius:18px;background:linear-gradient(160deg,#1b190f,#0d0e09);box-shadow:0 20px 70px #000;text-align:center}
+.deposit-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.deposit-top h2{color:var(--gold2);font-size:19px;text-align:left}
+.deposit-close{border:0;background:none;color:white;font-size:28px}
+.deposit-intro{margin:14px 0;color:#c5b99f;font-size:12px;line-height:1.6}
+.deposit-offer{padding:13px;border:1px solid var(--gold3);border-radius:12px;background:linear-gradient(110deg,#38290d,#17140b);color:var(--gold2);font-size:15px;font-weight:1000}
+.deposit-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}
+.deposit-option{padding:12px 5px;border:1px solid var(--gold3);border-radius:9px;background:#17170f;color:var(--gold2);font-weight:1000}
+.deposit-option.active{background:linear-gradient(135deg,#ffe77c,#dca000);border-color:#ffe77c;color:#1b1300}
+.deposit-box label{display:block;margin:13px 0 7px;text-align:left;color:var(--gold2);font-size:11px}
+.deposit-box input{width:100%;height:45px;padding:0 12px;border:1px solid #59451d;border-radius:8px;background:#090a07;color:white;outline:none}
+.deposit-summary{display:grid;gap:9px;margin-top:15px;padding:14px;border:1px solid #493817;border-radius:12px;background:#11120d}
+.deposit-row{display:flex;justify-content:space-between;gap:10px;color:#c5b99f;font-size:12px}
+.deposit-row strong{color:var(--gold2);text-align:right}
+.deposit-row.total{padding-top:9px;border-top:1px solid var(--line);font-size:14px;font-weight:1000}
+.deposit-confirm{width:100%;margin-top:15px;padding:14px;border:0;border-radius:25px;background:linear-gradient(135deg,#ffe77c,#dca000);color:#1b1300;font-weight:1000}
+.deposit-confirm:disabled{opacity:.45;cursor:not-allowed}
+.deposit-notice{margin-top:12px;color:#a99d83;font-size:10px;line-height:1.6}
+
 .menu-overlay{z-index:90;justify-content:flex-start;padding:0}
 .side-menu{width:285px;max-width:85%;height:100%;background:#10110b;border-right:1px solid var(--gold3);padding:22px 16px}
 .side-menu-top,.account-top,.withdraw-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:15px;border-bottom:1px solid var(--line)}
@@ -295,6 +316,30 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
 
 <div class="modal" id="demo-modal" onclick="fecharModal(event)">
  <div class="modal-box"><h2 id="modal-title">DZ BET · DEMONSTRAÇÃO</h2><p id="modal-text"></p><button onclick="fecharModal()">ENTENDI</button></div>
+</div>
+
+<div class="deposit-modal" id="deposit-modal" onclick="fecharDepositoFora(event)">
+ <div class="deposit-box">
+  <div class="deposit-top"><h2>BÔNUS DE 15% · DEMONSTRAÇÃO</h2><button class="deposit-close" type="button" onclick="fecharDeposito()">×</button></div>
+  <p class="deposit-intro">Escolha um valor ilustrativo para visualizar como seria o cálculo do bônus de primeiro depósito.</p>
+  <div class="deposit-offer">15% DE BÔNUS NO PRIMEIRO DEPÓSITO</div>
+  <div class="deposit-options" aria-label="Valores ilustrativos">
+   <button class="deposit-option active" type="button" onclick="selecionarValorDeposito(10)">R$ 10</button>
+   <button class="deposit-option" type="button" onclick="selecionarValorDeposito(20)">R$ 20</button>
+   <button class="deposit-option" type="button" onclick="selecionarValorDeposito(25)">R$ 25</button>
+   <button class="deposit-option" type="button" onclick="selecionarValorDeposito(30)">R$ 30</button>
+   <button class="deposit-option" type="button" onclick="selecionarValorDeposito(50)">R$ 50</button>
+  </div>
+  <label for="deposit-custom-value">OU DIGITE OUTRO VALOR (R$)</label>
+  <input id="deposit-custom-value" type="number" min="0.01" step="0.01" value="10" inputmode="decimal" placeholder="Digite um valor" oninput="atualizarBonusDeposito()">
+  <div class="deposit-summary">
+   <div class="deposit-row"><span>Depósito ilustrativo</span><strong id="deposit-amount-display">R$ 10,00</strong></div>
+   <div class="deposit-row"><span>Bônus demonstrativo (15%)</span><strong id="deposit-bonus-display">R$ 1,50</strong></div>
+   <div class="deposit-row total"><span>Total ilustrativo</span><strong id="deposit-total-display">R$ 11,50</strong></div>
+  </div>
+  <button class="deposit-confirm" id="deposit-confirm-button" type="button" onclick="confirmarBonusDeposito()">SIMULAR BÔNUS</button>
+  <p class="deposit-notice">ATENÇÃO: esta é somente uma demonstração visual. Nenhum depósito ou pagamento será realizado, nenhum bônus real será concedido e nenhum valor será creditado no saldo ou no extrato. Não informe dados bancários ou chave Pix.</p>
+ </div>
 </div>
 
 <div class="unlock-modal" id="unlock-modal" onclick="fecharDesbloqueioFora(event)">
@@ -513,8 +558,60 @@ function fecharModal(e){
 }
 
 function abrirDeposito(){
- registrarMovimentoDemo("Depósito demonstrativo",0,"Não realizado · simulação");
- abrirModal("DEPÓSITO · DEMONSTRAÇÃO","Esta opção é apenas ilustrativa. A DZ BET não recebe dinheiro nem processa pagamentos. A tentativa demonstrativa foi registrada no extrato como não realizada.");
+ const campo=document.getElementById("deposit-custom-value");
+ campo.value="10";
+ atualizarBonusDeposito();
+ document.getElementById("deposit-modal").classList.add("show");
+}
+
+function fecharDeposito(){
+ document.getElementById("deposit-modal").classList.remove("show");
+}
+
+function fecharDepositoFora(e){
+ if(e.target===document.getElementById("deposit-modal"))fecharDeposito();
+}
+
+function formatarRealDemo(valor){
+ return Number(valor).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+}
+
+function selecionarValorDeposito(valor){
+ document.getElementById("deposit-custom-value").value=String(valor);
+ document.querySelectorAll(".deposit-option").forEach(botao=>{
+  const selecionado=Number(botao.textContent.replace("R$","").replace(",",".").trim())===Number(valor);
+  botao.classList.toggle("active",selecionado);
+ });
+ atualizarBonusDeposito();
+}
+
+function atualizarBonusDeposito(){
+ const campo=document.getElementById("deposit-custom-value");
+ const valor=Number(campo.value);
+ const valido=campo.value.trim()!==""&&Number.isFinite(valor)&&valor>0;
+ const bonus=valido?valor*0.15:0;
+ document.getElementById("deposit-amount-display").textContent=valido?formatarRealDemo(valor):"—";
+ document.getElementById("deposit-bonus-display").textContent=valido?formatarRealDemo(bonus):"—";
+ document.getElementById("deposit-total-display").textContent=valido?formatarRealDemo(valor+bonus):"—";
+ document.getElementById("deposit-confirm-button").disabled=!valido;
+ if(!valido||![10,20,25,30,50].includes(valor)){
+  document.querySelectorAll(".deposit-option").forEach(botao=>botao.classList.remove("active"));
+ }
+}
+
+function confirmarBonusDeposito(){
+ const valor=Number(document.getElementById("deposit-custom-value").value);
+ if(!Number.isFinite(valor)||valor<=0){
+  atualizarBonusDeposito();
+  return;
+ }
+ const bonus=valor*0.15;
+ const total=valor+bonus;
+ fecharDeposito();
+ abrirModal(
+  "SIMULAÇÃO CONCLUÍDA",
+  "Depósito ilustrativo: "+formatarRealDemo(valor)+". Bônus demonstrativo de 15%: "+formatarRealDemo(bonus)+". Total ilustrativo: "+formatarRealDemo(total)+".\n\nNenhum pagamento ou depósito foi realizado. Nenhum bônus real foi concedido e nenhum valor foi creditado na carteira ou no extrato."
+ );
 }
 
 function abrirAvisoJogo(n){
