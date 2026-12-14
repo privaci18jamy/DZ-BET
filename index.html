@@ -127,6 +127,24 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
 .menu-link{display:block;padding:13px 12px;border-radius:7px;color:#ddd2b9;font-size:13px;margin-bottom:5px}
 .menu-link:hover{background:#292113;color:var(--gold2)}
 
+
+.bonus-modal{display:none;position:fixed;inset:0;z-index:115;background:#000e;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.bonus-modal.show{display:flex}
+.bonus-box{width:100%;max-width:430px;padding:22px;border:1px solid var(--gold);border-radius:20px;background:linear-gradient(160deg,#1b190f,#0d0e09);box-shadow:0 20px 70px #000;text-align:center}
+.bonus-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.bonus-top h2{color:var(--gold2);font-size:20px;text-align:left}
+.bonus-close{border:0;background:none;color:white;font-size:28px}
+.bonus-emblem{width:72px;height:72px;margin:17px auto 10px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#57400f,#171208);color:var(--gold2);font-size:37px}
+.bonus-value{font-size:34px;font-weight:1000;color:var(--gold2);margin:8px 0}
+.bonus-copy{font-size:12px;line-height:1.65;color:#c9bda2}
+.bonus-progress{height:12px;margin:17px 0 9px;border:1px solid #59451d;border-radius:20px;background:#080906;overflow:hidden}
+.bonus-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#b57b0a,#ffe77c);transition:width .25s}
+.bonus-count{font-size:12px;color:#f4e4bb;font-weight:bold}
+.bonus-status{margin:13px 0;padding:12px;border:1px solid #493817;border-radius:11px;background:#11120d;color:#ffdc70;font-size:12px;line-height:1.6}
+.bonus-share-button{width:100%;margin-top:12px;padding:14px;border:0;border-radius:25px;background:linear-gradient(135deg,#ffe77c,#dca000);color:#1b1300;font-weight:1000}
+.bonus-share-button:disabled{opacity:.5;cursor:not-allowed}
+.bonus-notice{margin-top:13px;color:#a99d83;font-size:10px;line-height:1.65}
+
 .statement-box{width:100%;max-width:520px;max-height:85vh;overflow:auto;padding:22px;border:1px solid var(--gold);border-radius:20px;background:linear-gradient(160deg,#1b190f,#0d0e09);box-shadow:0 20px 70px #000}
 .statement-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:15px;border-bottom:1px solid var(--line)}
 .statement-heading h2{color:var(--gold2);font-size:21px}
@@ -260,6 +278,7 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
   <div class="menu-label">CONTA E DEMONSTRAÇÃO</div>
   <a class="menu-link" href="#" onclick="abrirConta();fecharMenu()">♙ &nbsp; Minha conta</a>
   <a class="menu-link" href="#" onclick="abrirExtrato();fecharMenu()">▤ &nbsp; Extrato</a>
+  <a class="menu-link" href="#" onclick="abrirBonus();fecharMenu();return false">🎁 &nbsp; Bônus de compartilhamento</a>
   <a class="menu-link" href="#" onclick="abrirSaque();fecharMenu()">↗ &nbsp; Saque demonstrativo</a>
   <a class="menu-link" href="#suporte" onclick="fecharMenu()">◉ &nbsp; Suporte</a>
  </aside>
@@ -404,6 +423,20 @@ footer strong{color:var(--gold2);font-size:17px;letter-spacing:2px}
   </div>
   <p class="withdraw-notice">Nenhum saque será solicitado ou processado. Os dados não são salvos nem enviados.</p>
   <button class="withdraw-secondary" onclick="fecharSaque()">FECHAR</button>
+ </div>
+</div>
+
+<div class="bonus-modal" id="bonus-modal" onclick="fecharBonusFora(event)">
+ <div class="bonus-box">
+  <div class="bonus-top"><h2>BÔNUS DE COMPARTILHAMENTO</h2><button class="bonus-close" type="button" onclick="fecharBonus()" aria-label="Fechar">×</button></div>
+  <div class="bonus-emblem">🎁</div>
+  <div class="bonus-value">R$ 4,00</div>
+  <p class="bonus-copy">Complete 5 compartilhamentos iniciados pelo botão abaixo para liberar uma recompensa ilustrativa. A promoção aparece apenas uma vez nesta demonstração.</p>
+  <div class="bonus-progress"><div class="bonus-progress-fill" id="bonus-progress-fill"></div></div>
+  <div class="bonus-count" id="bonus-count">0 de 5 compartilhamentos</div>
+  <div class="bonus-status" id="bonus-status">Faltam 5 compartilhamentos para completar a demonstração.</div>
+  <button class="bonus-share-button" id="bonus-share-button" type="button" onclick="compartilharParaBonus()">COMPARTILHAR LINK</button>
+  <p class="bonus-notice">Demonstração visual: o navegador não consegue confirmar que a mensagem foi realmente enviada a cinco pessoas. Ao concluir, os R$ 4,00 serão apenas uma recompensa fictícia exibida nesta tela. Não serão adicionados ao saldo, ao extrato ou a qualquer conta real.</p>
  </div>
 </div>
 
@@ -886,6 +919,68 @@ document.getElementById("pix-form").addEventListener("submit",e=>{
  m.style.color="#ffdc70";
  e.target.reset();
 });
+
+const CHAVE_BONUS_COMPARTILHAMENTO="dzbet_bonus_compartilhamento_demo_v1";
+function lerBonusCompartilhamento(){
+ try{
+  const salvo=JSON.parse(localStorage.getItem(CHAVE_BONUS_COMPARTILHAMENTO)||"{}");
+  return {contagem:Math.max(0,Math.min(5,Number(salvo.contagem)||0)),resgatado:salvo.resgatado===true};
+ }catch(e){return {contagem:0,resgatado:false}}
+}
+function salvarBonusCompartilhamento(dados){
+ try{localStorage.setItem(CHAVE_BONUS_COMPARTILHAMENTO,JSON.stringify(dados))}catch(e){console.warn("Bônus demonstrativo não pôde ser salvo",e)}
+}
+function abrirBonus(){
+ atualizarBonusCompartilhamento();
+ document.getElementById("bonus-modal").classList.add("show");
+}
+function fecharBonus(){document.getElementById("bonus-modal").classList.remove("show")}
+function fecharBonusFora(e){if(e.target===document.getElementById("bonus-modal"))fecharBonus()}
+function atualizarBonusCompartilhamento(){
+ const dados=lerBonusCompartilhamento();
+ const percentual=(dados.contagem/5)*100;
+ document.getElementById("bonus-progress-fill").style.width=percentual+"%";
+ document.getElementById("bonus-count").textContent=dados.contagem+" de 5 compartilhamentos";
+ const status=document.getElementById("bonus-status");
+ const botao=document.getElementById("bonus-share-button");
+ if(dados.resgatado){
+  status.textContent="Recompensa demonstrativa concluída! Você já usou esta oferta única neste navegador.";
+  botao.disabled=true;
+  botao.textContent="OFERTA JÁ CONCLUÍDA";
+ }else if(dados.contagem>=5){
+  status.textContent="Parabéns! Você completou a demonstração e liberou R$ 4,00 fictícios. Isso não altera seu saldo.";
+  botao.disabled=true;
+  botao.textContent="DEMONSTRAÇÃO CONCLUÍDA";
+ }else{
+  status.textContent="Faltam "+(5-dados.contagem)+" compartilhamento(s) para completar a demonstração.";
+  botao.disabled=false;
+  botao.textContent="COMPARTILHAR LINK";
+ }
+}
+async function compartilharParaBonus(){
+ const dados=lerBonusCompartilhamento();
+ if(dados.resgatado||dados.contagem>=5){atualizarBonusCompartilhamento();return}
+ const link=window.location.href;
+ try{
+  if(!navigator.share){
+   if(navigator.clipboard&&navigator.clipboard.writeText){
+    await navigator.clipboard.writeText(link);
+    document.getElementById("bonus-status").textContent="Link copiado. Para esta demonstração, use um dispositivo/navegador com compartilhamento para registrar uma tentativa de compartilhamento.";
+   }else{
+    document.getElementById("bonus-status").textContent="Use a opção de compartilhar do navegador para enviar o link.";
+   }
+   return;
+  }
+  await navigator.share({title:"DZ BET",text:"Conheça a demonstração DZ BET!",url:link});
+  dados.contagem=Math.min(5,dados.contagem+1);
+  if(dados.contagem===5)dados.resgatado=true;
+  salvarBonusCompartilhamento(dados);
+  atualizarBonusCompartilhamento();
+ }catch(e){
+  if(e&&e.name==="AbortError")return;
+  document.getElementById("bonus-status").textContent="Não foi possível abrir o compartilhamento. Tente novamente.";
+ }
+}
 
 async function compartilharLink(){
  const link=window.location.href;
