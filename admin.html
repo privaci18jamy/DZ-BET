@@ -409,9 +409,114 @@ input::placeholder{color:#66645b}
   color:#626057;
   font-size:10px;
 }
+
+/* TELÃO DE ANÚNCIOS */
+.banner-section{
+  margin-top:5px;
+}
+.banner-layout{
+  display:grid;
+  grid-template-columns:350px minmax(0,1fr);
+  gap:18px;
+  align-items:start;
+}
+.banner-preview{
+  width:100%;
+  aspect-ratio:16/9;
+  background:#080808;
+  border:1px solid var(--border);
+  border-radius:11px;
+  overflow:hidden;
+  margin-top:13px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.banner-preview img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.banner-placeholder{
+  color:#777;
+  font-size:12px;
+  text-align:center;
+  padding:15px;
+}
+.banner-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.banner-card{
+  min-width:0;
+  background:#171713;
+  border:1px solid #302f25;
+  border-radius:11px;
+  overflow:hidden;
+}
+.banner-image{
+  width:100%;
+  aspect-ratio:16/9;
+  background:#080808;
+}
+.banner-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.banner-info{
+  padding:11px;
+}
+.banner-info strong{
+  display:block;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+.banner-meta{
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.6;
+  margin-top:7px;
+}
+.banner-actions{
+  display:flex;
+  gap:6px;
+  padding:0 9px 10px;
+}
+.banner-actions button{
+  flex:1;
+  min-width:0;
+  padding:9px 4px;
+  font-size:10px;
+}
+.banner-status{
+  display:inline-block;
+  margin-top:8px;
+  padding:5px 8px;
+  border-radius:5px;
+  font-size:9px;
+  font-weight:bold;
+}
+.banner-active{
+  color:#a5e0b7;
+  background:#173523;
+}
+.banner-inactive{
+  color:#e4a09a;
+  background:#45201e;
+}
+.banner-note{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  margin-top:12px;
+}
 @media(max-width:900px){
   .main-grid{grid-template-columns:1fr}
   .games-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .banner-layout{grid-template-columns:1fr}
 }
 @media(max-width:600px){
   .topbar{height:60px;padding:0 4%}
@@ -431,6 +536,10 @@ input::placeholder{color:#66645b}
   .game-buttons{padding:0 6px 8px;gap:4px}
   .game-buttons button{font-size:9px;padding:7px 2px}
   .game-info strong{font-size:11px}
+  .banner-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .banner-actions{padding:0 6px 8px;gap:4px}
+  .banner-actions button{font-size:9px;padding:8px 2px}
+  .banner-info{padding:8px}
 }
 </style>
 </head>
@@ -578,8 +687,80 @@ input::placeholder{color:#66645b}
 
   </div>
 
+  <!-- GERENCIAMENTO DO TELÃO -->
+  <section class="panel banner-section">
+    <div class="panel-heading">
+      <div>
+        <h2>Telão de anúncios</h2>
+        <p>Adicione imagens promocionais que poderão aparecer em sequência na página inicial.</p>
+        <div class="gold-line"></div>
+      </div>
+      <button class="btn btn-secondary btn-small" onclick="carregarBanners()">Atualizar</button>
+    </div>
+
+    <div class="banner-layout">
+
+      <section>
+        <form id="bannerForm">
+          <input type="hidden" id="bannerId">
+
+          <label for="bannerTitulo">Título do anúncio</label>
+          <input id="bannerTitulo" maxlength="100" placeholder="Ex.: Promoção especial">
+
+          <label>Imagem do anúncio</label>
+          <div class="upload-area">
+            <label for="bannerArquivo" class="upload-button">ESCOLHER IMAGEM DA GALERIA</label>
+            <input id="bannerArquivo" type="file" accept="image/jpeg,image/png,image/webp">
+            <p>Escolha uma imagem do celular.<br>JPG, PNG ou WEBP · Máximo 5 MB.</p>
+          </div>
+
+          <div class="banner-preview" id="bannerPreview">
+            <div class="banner-placeholder">A imagem do anúncio aparecerá aqui.</div>
+          </div>
+
+          <label for="bannerDuracao">Tempo na tela (segundos)</label>
+          <input id="bannerDuracao" type="number" min="3" max="30" value="6" required>
+
+          <label for="bannerOrdem">Ordem de exibição</label>
+          <input id="bannerOrdem" type="number" min="0" value="0">
+
+          <label class="check-row">
+            <input type="checkbox" id="bannerAtivo" checked>
+            Anúncio ativo
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn" id="bannerSaveBtn">SALVAR ANÚNCIO</button>
+            <button type="button" class="btn btn-secondary" onclick="limparBannerForm()">Limpar</button>
+          </div>
+
+          <p id="bannerFormStatus" class="status"></p>
+        </form>
+
+        <div class="banner-note">
+          <strong>Como funciona:</strong> cadastre várias imagens. Os anúncios ativos poderão ser exibidos automaticamente em sequência no telão da página inicial. O tempo é definido individualmente para cada imagem.
+        </div>
+      </section>
+
+      <section>
+        <div class="panel-heading">
+          <div>
+            <h2>Anúncios cadastrados</h2>
+            <p>Edite, ative, desative ou exclua suas imagens.</p>
+          </div>
+        </div>
+
+        <div class="banner-list" id="listaBanners">
+          <div class="empty">Carregando anúncios...</div>
+        </div>
+        <p id="bannerListStatus" class="status"></p>
+      </section>
+
+    </div>
+  </section>
+
   <div class="notice">
-    <strong>Modo de demonstração:</strong> este painel administra somente o catálogo visual de jogos. Não realiza apostas, depósitos, saques ou movimentações de dinheiro real.
+    <strong>Modo de demonstração:</strong> este painel administra somente o catálogo visual de jogos e imagens promocionais. Não realiza apostas, depósitos, saques ou movimentações de dinheiro real.
   </div>
 
 </main>
@@ -598,6 +779,11 @@ let jogosCache = [];
 let imagemSelecionada = null;
 let imagemPreviewURL = null;
 let imagemAtual = "";
+
+let bannersCache = [];
+let bannerImagemSelecionada = null;
+let bannerPreviewURL = null;
+let bannerImagemAtual = "";
 
 const $ = id => document.getElementById(id);
 
@@ -627,6 +813,7 @@ function mostrarPainel(){
   $("adminArea").classList.remove("hidden");
   $("logoutBtn").classList.remove("hidden");
   carregarJogos();
+  carregarBanners();
 }
 
 async function verificarPermissao(usuario){
@@ -716,7 +903,9 @@ async function sair(){
   await db.auth.signOut();
   usuarioAtual = null;
   jogosCache = [];
+  bannersCache = [];
   limparFormulario();
+  limparBannerForm();
   mostrarLogin();
   status("loginStatus","Você saiu do painel.");
 }
@@ -960,6 +1149,7 @@ function limparFormulario(){
 
   imagemSelecionada = null;
   imagemAtual = "";
+  $("imagemArquivo").value = "";
 
   if(imagemPreviewURL){
     URL.revokeObjectURL(imagemPreviewURL);
@@ -993,6 +1183,340 @@ async function excluirJogo(id){
   }
 
   await carregarJogos();
+}
+
+/* =====================================
+   TELÃO DE ANÚNCIOS
+===================================== */
+
+function mostrarBannerPreview(url){
+  $("bannerPreview").innerHTML = `
+    <img src="${escapar(url)}" alt="Prévia do anúncio">
+  `;
+}
+
+$("bannerArquivo").addEventListener("change",event=>{
+  const arquivo = event.target.files[0];
+
+  if(!arquivo) return;
+
+  const tiposPermitidos = ["image/jpeg","image/png","image/webp"];
+
+  if(!tiposPermitidos.includes(arquivo.type)){
+    alert("Escolha uma imagem JPG, PNG ou WEBP.");
+    event.target.value = "";
+    return;
+  }
+
+  if(arquivo.size > 5 * 1024 * 1024){
+    alert("A imagem ultrapassa o limite de 5 MB.");
+    event.target.value = "";
+    return;
+  }
+
+  bannerImagemSelecionada = arquivo;
+
+  if(bannerPreviewURL){
+    URL.revokeObjectURL(bannerPreviewURL);
+  }
+
+  bannerPreviewURL = URL.createObjectURL(arquivo);
+  mostrarBannerPreview(bannerPreviewURL);
+
+  status("bannerFormStatus","Imagem selecionada. Salve o anúncio para enviar.");
+});
+
+async function enviarImagemBanner(){
+  if(!bannerImagemSelecionada) return bannerImagemAtual;
+
+  const arquivo = bannerImagemSelecionada;
+
+  const extensao = arquivo.type === "image/png" ? "png" :
+                   arquivo.type === "image/webp" ? "webp" : "jpg";
+
+  const nomeArquivo = "banner-" +
+    Date.now() + "-" +
+    Math.random().toString(36).slice(2,9) +
+    "." + extensao;
+
+  status("bannerFormStatus","Enviando imagem do anúncio...");
+
+  const {data,error} = await db.storage
+    .from(BUCKET)
+    .upload(nomeArquivo,arquivo,{
+      contentType:arquivo.type,
+      upsert:false
+    });
+
+  if(error){
+    throw new Error("Erro ao enviar imagem do anúncio: "+error.message);
+  }
+
+  const {data:publicData} = db.storage
+    .from(BUCKET)
+    .getPublicUrl(data.path);
+
+  if(!publicData || !publicData.publicUrl){
+    throw new Error("Não foi possível obter o endereço público da imagem.");
+  }
+
+  return publicData.publicUrl;
+}
+
+async function carregarBanners(){
+  if(!usuarioAtual) return;
+
+  $("listaBanners").innerHTML =
+    '<div class="empty">Carregando anúncios...</div>';
+
+  status("bannerListStatus","");
+
+  const {data,error} = await db
+    .from("banners")
+    .select("*")
+    .order("ordem",{ascending:true})
+    .order("id",{ascending:true});
+
+  if(error){
+    bannersCache = [];
+    $("listaBanners").innerHTML =
+      '<div class="empty">Não foi possível carregar os anúncios.</div>';
+
+    status(
+      "bannerListStatus",
+      "Erro na tabela banners: "+error.message,
+      true
+    );
+    return;
+  }
+
+  bannersCache = data || [];
+  renderizarBanners();
+}
+
+function renderizarBanners(){
+  if(!bannersCache.length){
+    $("listaBanners").innerHTML =
+      '<div class="empty">Nenhum anúncio cadastrado ainda.</div>';
+    return;
+  }
+
+  $("listaBanners").innerHTML = bannersCache.map(b=>{
+    const ativo = b.ativo === true;
+
+    return `
+      <article class="banner-card">
+        <div class="banner-image">
+          <img
+            src="${escapar(b.imagem)}"
+            alt="${escapar(b.titulo || "Anúncio")}"
+            loading="lazy"
+            onerror="this.style.display='none'"
+          >
+        </div>
+
+        <div class="banner-info">
+          <strong>${escapar(b.titulo || "Anúncio sem título")}</strong>
+
+          <div class="banner-meta">
+            Tempo: ${Number(b.duracao_segundos) || 6} segundos<br>
+            Ordem: ${Number(b.ordem) || 0}
+          </div>
+
+          <span class="banner-status ${ativo ? "banner-active" : "banner-inactive"}">
+            ${ativo ? "ATIVO" : "DESATIVADO"}
+          </span>
+        </div>
+
+        <div class="banner-actions">
+          <button
+            class="btn btn-secondary"
+            onclick="editarBanner(${Number(b.id)})"
+          >Editar</button>
+
+          <button
+            class="btn btn-secondary"
+            onclick="alternarBanner(${Number(b.id)})"
+          >${ativo ? "Desativar" : "Ativar"}</button>
+
+          <button
+            class="btn btn-danger"
+            onclick="excluirBanner(${Number(b.id)})"
+          >Excluir</button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+$("bannerForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  if(!usuarioAtual){
+    status("bannerFormStatus","Sua sessão expirou. Entre novamente.",true);
+    return;
+  }
+
+  const id = $("bannerId").value;
+  const duracao = Number($("bannerDuracao").value);
+  const ordem = Number($("bannerOrdem").value);
+
+  if(!Number.isInteger(duracao) || duracao < 3 || duracao > 30){
+    status("bannerFormStatus","O tempo deve ser entre 3 e 30 segundos.",true);
+    return;
+  }
+
+  if(!Number.isFinite(ordem) || ordem < 0){
+    status("bannerFormStatus","Informe uma ordem válida.",true);
+    return;
+  }
+
+  $("bannerSaveBtn").disabled = true;
+  $("bannerSaveBtn").textContent = "SALVANDO...";
+
+  try{
+    const imagem = await enviarImagemBanner();
+
+    if(!imagem){
+      throw new Error("Escolha uma imagem para o anúncio.");
+    }
+
+    const banner = {
+      titulo:$("bannerTitulo").value.trim(),
+      imagem:imagem,
+      ativo:$("bannerAtivo").checked,
+      ordem:ordem,
+      duracao_segundos:duracao
+    };
+
+    status("bannerFormStatus","Salvando anúncio...");
+
+    let resultado;
+
+    if(id){
+      resultado = await db
+        .from("banners")
+        .update(banner)
+        .eq("id",Number(id));
+    }else{
+      resultado = await db
+        .from("banners")
+        .insert(banner);
+    }
+
+    if(resultado.error){
+      throw new Error("Erro ao salvar anúncio: "+resultado.error.message);
+    }
+
+    limparBannerForm();
+    status("bannerFormStatus","Anúncio salvo com sucesso!");
+    await carregarBanners();
+
+  }catch(error){
+    status("bannerFormStatus",error.message || String(error),true);
+  }finally{
+    $("bannerSaveBtn").disabled = false;
+    $("bannerSaveBtn").textContent =
+      $("bannerId").value ? "ATUALIZAR ANÚNCIO" : "SALVAR ANÚNCIO";
+  }
+});
+
+function editarBanner(id){
+  const banner = bannersCache.find(b=>Number(b.id)===Number(id));
+  if(!banner) return;
+
+  limparBannerForm();
+
+  $("bannerId").value = banner.id;
+  $("bannerTitulo").value = banner.titulo || "";
+  $("bannerDuracao").value = banner.duracao_segundos || 6;
+  $("bannerOrdem").value = banner.ordem || 0;
+  $("bannerAtivo").checked = banner.ativo === true;
+
+  bannerImagemAtual = banner.imagem || "";
+
+  if(bannerImagemAtual){
+    mostrarBannerPreview(bannerImagemAtual);
+  }
+
+  $("bannerSaveBtn").textContent = "ATUALIZAR ANÚNCIO";
+
+  status(
+    "bannerFormStatus",
+    "Editando: "+(banner.titulo || "Anúncio sem título")
+  );
+
+  $("bannerForm").scrollIntoView({behavior:"smooth"});
+}
+
+function limparBannerForm(){
+  $("bannerForm").reset();
+
+  $("bannerId").value = "";
+  $("bannerDuracao").value = 6;
+  $("bannerOrdem").value = 0;
+  $("bannerAtivo").checked = true;
+  $("bannerArquivo").value = "";
+
+  bannerImagemSelecionada = null;
+  bannerImagemAtual = "";
+
+  if(bannerPreviewURL){
+    URL.revokeObjectURL(bannerPreviewURL);
+    bannerPreviewURL = null;
+  }
+
+  $("bannerPreview").innerHTML =
+    '<div class="banner-placeholder">A imagem do anúncio aparecerá aqui.</div>';
+
+  $("bannerSaveBtn").textContent = "SALVAR ANÚNCIO";
+
+  status("bannerFormStatus","");
+}
+
+async function alternarBanner(id){
+  const banner = bannersCache.find(b=>Number(b.id)===Number(id));
+  if(!banner) return;
+
+  const novoEstado = !banner.ativo;
+
+  const {error} = await db
+    .from("banners")
+    .update({ativo:novoEstado})
+    .eq("id",Number(id));
+
+  if(error){
+    alert("Erro ao alterar anúncio: "+error.message);
+    return;
+  }
+
+  await carregarBanners();
+}
+
+async function excluirBanner(id){
+  const banner = bannersCache.find(b=>Number(b.id)===Number(id));
+  if(!banner) return;
+
+  const nome = banner.titulo || "este anúncio";
+
+  if(!confirm("Deseja realmente excluir "+nome+"?")) return;
+
+  const {error} = await db
+    .from("banners")
+    .delete()
+    .eq("id",Number(id));
+
+  if(error){
+    alert("Erro ao excluir anúncio: "+error.message);
+    return;
+  }
+
+  if(Number($("bannerId").value) === Number(id)){
+    limparBannerForm();
+  }
+
+  await carregarBanners();
+  status("bannerListStatus","Anúncio excluído com sucesso!");
 }
 
 db.auth.onAuthStateChange((event,session)=>{
